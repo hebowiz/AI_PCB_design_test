@@ -939,3 +939,11 @@ R-0036〜R-0040の承認済み再配線に伴い、比較ツールへ`--allow-mo
 未解決：全基板のGND形状候補、基板とノウハウの人間判定、寄生容量・発振・EMC実測。包括項目の保留は維持。再現以外の応用・予防・汎用化は未検証。[検証証跡](https://github.com/hebowiz/AI_PCB_design_test/blob/5516d0db5df7ad627c789a8b54e471d61bc49891/01_New_Design/kicad_direct/reports/current/README.md)・[技術履歴](reviews/history.md#r0041-ai-practice)。試行開始00:14、候補資料の記録00:38。
 
 追記（2026-11-29 00:41 JST）：KiCad 10のFOOTPRINT.GetFieldsで58部品すべてのReference・Value・MPN等のフィールド文字列を前後比較し、差分0を確認した。初回のGetProperties呼出しは未対応APIで失敗したため、GetFieldsへ変更して再検査した。CADへの変更はない。mainとworkspace/a2-aiの通常push成功・リモートSHA一致を確認。
+
+## 2026-11-29 00:59 JST — R-0041のOK判定記録
+
+- 目的：ユーザーによる基板修正OKと、パッド引き出しの理解を記録する。
+- 実施：`git fetch origin main`で基準 `5d78effd658687b310de9e86d50b66a1488d8c63` を確認。`design-review-records`・`pcb-design`を適用し、文章をyomiyasuの観点で整理した。
+- 変更：`docs/reviews/review_register.md`、`docs/reviews/history.md`、`docs/discussion_log.md`、本ログ。
+- 結果・検証：41件・15列を維持し、R-0041だけ完了／OKへ変更。既存40行は一致、OK33件・保留8件。Pythonで表構造と差分を照合し、`git diff --check`と変更範囲を確認する。CAD検証の再実行は不要なため行わない。
+- 保全・未検証：mainの既存プロジェクトファイル変更と全設計Worktreeを保護。手法の最終判定、応用・予防・汎用化は未確認。
