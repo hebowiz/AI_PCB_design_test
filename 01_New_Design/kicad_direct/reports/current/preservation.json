@@ -1,10 +1,40 @@
 {
-  "human_design_changed_files": [
-    "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_pcb"
+  "protected_workspaces": {
+    "main": {
+      "files_unchanged": {
+        "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_pcb": true,
+        "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_prl": true,
+        "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_pro": true,
+        "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_sch": true
+      },
+      "head": "271e366a68cac6452dc746613b8df2f549f9f43e"
+    },
+    "human": {
+      "files_unchanged": {
+        "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_dru": true,
+        "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_pcb": true,
+        "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_prl": true,
+        "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_pro": true,
+        "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_sch": true
+      },
+      "head": "68a1c3af10fc85ee68ed9fb5c549904c7fcc9790"
+    },
+    "review": {
+      "files_unchanged": {
+        "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_dru": true,
+        "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_pcb": true,
+        "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_prl": true,
+        "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_pro": true,
+        "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_sch": true
+      },
+      "head": "ca191ab2a900714d53f7ab0eb8984b58f3af7ef8"
+    }
+  },
+  "previous_AI_branch": "5516d0db5df7ad627c789a8b54e471d61bc49891",
+  "design_changed_files": [
+    "01_New_Design/kicad_direct/a2_usb_uart.kicad_pcb",
+    "01_New_Design/kicad_direct/a2_usb_uart.kicad_pro"
   ],
-  "human_PCB_sha256": "01f77e6db16f6f3dbbb032c3fe9272b016222a0ef0753c02391330cf44b6b95a",
-  "human_saved_file_unmodified_by_AI": true,
-  "ai_CAD_matches_before_commit": true,
   "checks": {
     "footprints_and_pads_unchanged": false,
     "electrical_and_local_pad_geometry_unchanged": true,
@@ -21,24 +51,6 @@
   },
   "placement_changes": [
     {
-      "ref": "C18",
-      "before": {
-        "position": [
-          101.1,
-          129.03
-        ],
-        "angle": -90.0
-      },
-      "after": {
-        "position": [
-          101.1,
-          129.03
-        ],
-        "angle": 90.0
-      },
-      "authorized": true
-    },
-    {
       "ref": "R17",
       "before": {
         "position": [
@@ -49,48 +61,34 @@
       },
       "after": {
         "position": [
-          104.025,
-          132.2
+          104.075,
+          132.4
         ],
         "angle": 0.0
       },
       "authorized": true
+    },
+    {
+      "ref": "C18",
+      "before": {
+        "position": [
+          101.1,
+          129.03
+        ],
+        "angle": -90.0
+      },
+      "after": {
+        "position": [
+          100.75,
+          129.03
+        ],
+        "angle": 90.0
+      },
+      "authorized": true
     }
   ],
-  "text_line_endings_only": [
-    "a2_usb_uart.kicad_dru",
-    "fp-lib-table",
-    "sym-lib-table",
-    "libraries\\LICENSE-KiCad.md",
-    "libraries\\NOTICE.md",
-    "models\\DPY0002A_simplified.step",
-    "models\\DPY0002A_simplified.wrl",
-    "models\\README.md",
-    "models\\TSM_104_01_T_SH_simplified.step",
-    "models\\TSM_104_01_T_SH_simplified.wrl",
-    "models\\TSM_104_01_T_SV_simplified.step",
-    "models\\TSM_104_01_T_SV_simplified.wrl",
-    "libraries\\A2.pretty\\Crystal_SMD_3225-4Pin_3.2x2.5mm.kicad_mod",
-    "libraries\\A2.pretty\\C_0402_1005Metric.kicad_mod",
-    "libraries\\A2.pretty\\C_0603_1608Metric.kicad_mod",
-    "libraries\\A2.pretty\\LED_0603_1608Metric.kicad_mod",
-    "libraries\\A2.pretty\\LQFP-48_7x7mm_P0.5mm.kicad_mod",
-    "libraries\\A2.pretty\\L_0402_1005Metric.kicad_mod",
-    "libraries\\A2.pretty\\MSOP-8_3x3mm_P0.65mm.kicad_mod",
-    "libraries\\A2.pretty\\PinHeader_1x04_P2.54mm_Vertical_SMD_Pin1Left.kicad_mod",
-    "libraries\\A2.pretty\\R_0402_1005Metric.kicad_mod",
-    "libraries\\A2.pretty\\SOT-23-5.kicad_mod",
-    "libraries\\A2.pretty\\SOT-23.kicad_mod",
-    "libraries\\A2.pretty\\SOT-363_SC-70-6.kicad_mod",
-    "libraries\\A2.pretty\\SW_SP3T_PCM13.kicad_mod",
-    "libraries\\A2.pretty\\SW_SPDT_PCM12.kicad_mod",
-    "libraries\\A2.pretty\\TestPoint_Pad_D1.5mm.kicad_mod",
-    "libraries\\A2.pretty\\Texas_DRT-3.kicad_mod",
-    "libraries\\A2.pretty\\TSM_104_SH_PROVISIONAL.kicad_mod",
-    "libraries\\A2.pretty\\TSM_104_SV.kicad_mod",
-    "libraries\\A2.pretty\\TSSOP-16_4.4x5mm_P0.65mm.kicad_mod",
-    "models\\vendor\\.gitignore"
-  ],
-  "previous_AI_branch_preserved": "5516d0db5df7ad627c789a8b54e471d61bc49891",
-  "manufacturing_files": "unchanged"
+  "authorized_project_only_difference": "min_resolved_spokes 2 -> 1",
+  "no_DRC_severity_exclusion_changes": true,
+  "new_signal_routes": "Only USB5V, /USB5V_SW, USB5V_OUT, /PWR_EN and local GND; positions only C18/R17.",
+  "manufacturing_schematic_libraries_unchanged": true
 }

@@ -1,12 +1,61 @@
 {
   "base_commit": "42e9cad8f9dbdfe3dde57defd0d242f3729af391",
   "human_commit": "68a1c3af10fc85ee68ed9fb5c549904c7fcc9790",
+  "ai_commit": "433c9059ced6ae07605517300f700fde322af85c",
   "footprints": 58,
   "pads": 218,
   "electrical_and_local_pad_geometry_unchanged": true,
   "all_footprint_field_texts_unchanged": true,
   "schematic_unchanged": true,
-  "human_schematic_parity": 0,
-  "human_unconnected": 2,
-  "note": "Pad-net identity is preserved, but saved copper has pre-existing unconnected items."
+  "schematic_parity": 0,
+  "unconnected_items": [
+    {
+      "description": "Missing connection between items",
+      "items": [
+        {
+          "description": "ゾーン [GND] F.Cu 上, 優先度 0",
+          "pos": {
+            "x": 121.75,
+            "y": 148.684105
+          },
+          "uuid": "0fbdaf8e-cff5-4828-ac0e-f7925ab523c3"
+        },
+        {
+          "description": "ゾーン [GND] F.Cu 上, 優先度 0",
+          "pos": {
+            "x": 121.75,
+            "y": 148.684105
+          },
+          "uuid": "0fbdaf8e-cff5-4828-ac0e-f7925ab523c3"
+        }
+      ],
+      "severity": "error",
+      "type": "unconnected_items"
+    },
+    {
+      "description": "Missing connection between items",
+      "items": [
+        {
+          "description": "パッド 2 [GND] - C22 ( F.Cu 上)",
+          "pos": {
+            "x": 114.5,
+            "y": 121.92
+          },
+          "uuid": "df0ed1e0-953e-404f-aba5-1708e8e8b5c8"
+        },
+        {
+          "description": "配線 [GND] ( B.Cu 上、長さ: 2.1000 mm )",
+          "pos": {
+            "x": 116.25,
+            "y": 121.95
+          },
+          "uuid": "3c93d9e9-d154-4f45-b750-b190f6d122fe"
+        }
+      ],
+      "severity": "error",
+      "type": "unconnected_items"
+    }
+  ],
+  "unconnected_are_identical_to_baseline": true,
+  "note": "Net assignments preserved; inherited physical GND disconnections are not repaired by changing minimum thermal count."
 }

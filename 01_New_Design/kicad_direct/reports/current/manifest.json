@@ -4,12 +4,12 @@
     "R-0042"
   ],
   "base_commit": "42e9cad8f9dbdfe3dde57defd0d242f3729af391",
-  "source_commit": "42e9cad8f9dbdfe3dde57defd0d242f3729af391",
-  "stage": "human analysis; AI CAD unchanged",
+  "source_commit": "433c9059ced6ae07605517300f700fde322af85c",
+  "stage": "AI independent practice; awaiting human PCB and method verdicts",
   "inputs": {
-    "01_New_Design/kicad_direct/a2_usb_uart.kicad_pcb": "b4b01757ad7978b3659007b7ba59cb39664fbbd1b82f8725f68fe5702fee5cdb",
+    "01_New_Design/kicad_direct/a2_usb_uart.kicad_pcb": "e88e616697aca9d056e03b59dc472b17da7895a7e54cd1c2d5a5535b80cb9519",
     "01_New_Design/kicad_direct/a2_usb_uart.kicad_sch": "12d6b62d001915c567bb0586fa15e08d6dbef49053db931e0004526abc27ec95",
-    "01_New_Design/kicad_direct/a2_usb_uart.kicad_pro": "4f5b77e9a829659bfca6836554c78508218a86c64fcc53402ddafab6d0af4f15",
+    "01_New_Design/kicad_direct/a2_usb_uart.kicad_pro": "80e1b7745f9a7f1801b2e671fa069ffb0ead787ef56a7bd58b2e0ac258449192",
     "01_New_Design/kicad_direct/a2_usb_uart.kicad_dru": "4bfe052232041d63fa899c3c62286607fbfdb56778ec725392eda6d0e7807273",
     "01_New_Design/kicad_direct/libraries/A2.kicad_sym": "8be7338a48a24de43faf418f5fa12ccda99dbe07588f0ef65b1c6be11df1526e",
     "01_New_Design/kicad_direct/libraries/A2.pretty/C_0402_1005Metric.kicad_mod": "49b775eaad82a18ffc0d89fbbdf9a5e2a44afcc92620d8d97e6dbda5c738cdea",
@@ -52,7 +52,7 @@
     "human_base_commit": "42e9cad8f9dbdfe3dde57defd0d242f3729af391",
     "human_result_commit": "68a1c3af10fc85ee68ed9fb5c549904c7fcc9790",
     "ai_base_commit": "42e9cad8f9dbdfe3dde57defd0d242f3729af391",
-    "ai_result_commit": null,
+    "ai_result_commit": "433c9059ced6ae07605517300f700fde322af85c",
     "human_inputs": {
       "01_New_Design/kicad_direct/a2_usb_uart.kicad_pcb": "01f77e6db16f6f3dbbb032c3fe9272b016222a0ef0753c02391330cf44b6b95a",
       "01_New_Design/kicad_direct/a2_usb_uart.kicad_sch": "12d6b62d001915c567bb0586fa15e08d6dbef49053db931e0004526abc27ec95",
@@ -93,80 +93,94 @@
       "01_New_Design/kicad_direct/models/TSM_104_01_T_SV_simplified.wrl": "bc3c22a7cf47ef20422a11da61eb1a18d34c230ac099de48db72102e95727850",
       "01_New_Design/kicad_direct/models/vendor/.gitignore": "e04c59cab54d5f36ff32b04deaecf14ed075643b15dd7b96a4cca1b35ae41f4e"
     },
-    "user_attachments": "inspected locally; not published"
+    "user_attachments": "inspected locally; not published",
+    "fair_minimum_spokes": 1
   },
   "tools": {
     "KiCad": "10.0.8",
-    "common_tools_main_commit": "f4c378ae1f2a179f10bf67689958141c7190ba8a",
-    "method": "read-only analysis of saved copper; no refill or SaveBoard"
+    "common_tools_main_commit": "271e366a68cac6452dc746613b8df2f549f9f43e",
+    "Python": "KiCad bundled Python; Shapely2.2; NetworkX; Pillow",
+    "editing": "pcbnew API, independently derived paths; human CAD read only for comparisons"
   },
   "commands": [
-    "compare_pcb_state.py --allow-move R17 --allow-move C18 --allow-move TP1 --allow-move TP2",
-    "analyze_copper_style.py for before/human",
-    "render_pcb_comparison.py for before/human",
-    "kicad-cli pcb drc --format json --schematic-parity --all-track-errors for before/human",
-    "kicad-cli sch erc --format json; same schematic/project/library inputs",
-    "temporary read-only measurements for per-net length, zone area, parallel gaps and coincident segments"
+    "compare_pcb_state.py --allow-move R17 --allow-move C18",
+    "analyze_copper_style.py --board candidate --out temporary",
+    "render_pcb_comparison.py for base/human/AI; compose fixed comparison/details",
+    "kicad-cli pcb drc --format json --schematic-parity --all-track-errors for candidate and fair baseline/human copies",
+    "kicad-cli sch erc --format json",
+    "temporary measurements: field equality, layer lengths, parallel gaps, coincident lines, filled-copper branch holes"
   ],
   "artifacts": {
     "README.md": {
       "status": "generated",
-      "sha256": "90b6a9fce84f2bb66527baae40cd34dda05fe2cf9a4f613a1291eeb29da3bca5",
-      "reason": "Human demonstration comparison"
+      "sha256": "81e1916ceec81aecade884f8febfed898e0e081cc74c991333e9cdab0cf9069e",
+      "reason": "R0042 final candidate and comparison; see README for existing residual issues"
     },
     "comparison.png": {
       "status": "generated",
-      "sha256": "70ffa571f5dec9e1aaa53b261e8eb52c29a66df316d040bb2062f8945ee0ac46",
-      "reason": "Human demonstration comparison"
+      "sha256": "11d2fe19237223b677546d3605e58bb5b6c66b3f8fb626414ff8e679502888b5",
+      "reason": "R0042 final candidate and comparison; see README for existing residual issues"
     },
     "details.png": {
       "status": "generated",
-      "sha256": "b402e52969aa460b5b982ee1c87c39817e0fa63725b3d3a07eb38e751be2537b",
-      "reason": "Human demonstration comparison"
+      "sha256": "30081a796564b59ad1f81d3e5985b02a62b81f34744824957269e0384ea3ba04",
+      "reason": "R0042 final candidate and comparison; see README for existing residual issues"
     },
     "pcb_front.png": {
       "status": "generated",
-      "sha256": "1f38453f3fc0a4408339da721be13decb24b925ba6c182b60f562d0c73639b30",
-      "reason": "Human demonstration comparison"
+      "sha256": "ff020614ca9addf8b9ae540e16810250773bb18f0afe91cf753bb315a9680e05",
+      "reason": "R0042 final candidate and comparison; see README for existing residual issues"
     },
     "pcb_back.png": {
       "status": "generated",
-      "sha256": "e40532f19d4efb0c3cbed2043c034b09d78467e5b3131ed281bdad5c0adf9957",
-      "reason": "Human demonstration comparison"
+      "sha256": "d9280201b585e73878fb9813eeb1b1bc13cc224833492bff4d8a90d197e8aa6a",
+      "reason": "R0042 final candidate and comparison; see README for existing residual issues"
     },
     "drc.json": {
       "status": "generated",
-      "sha256": "1b48b90d76b71e7a0b37b5d427d485b6212c637f1bbac97ac2f9f7b1854a93bb",
-      "reason": "AI baseline DRC"
+      "sha256": "0ee2af28620b44f9aaf6308bb78796851ef6e2f94793df3620f03225654c606b",
+      "reason": "R0042 final candidate and comparison; see README for existing residual issues"
     },
     "erc.json": {
       "status": "generated",
-      "sha256": "543df7ad037cfd5c22334ca28cd34c6d106519c2ed74beb4da556e54c90718a9",
-      "reason": "Shared unchanged schematic ERC"
+      "sha256": "f6bc10891e79aac2ee154e883486722ab43dd8c3109457cb9962f914db93448a",
+      "reason": "R0042 final candidate and comparison; see README for existing residual issues"
     },
     "metrics.json": {
       "status": "generated",
-      "sha256": "945b365bc077f26f519d775a38d972337647f440d19afb61c094bf56cd337fd7",
-      "reason": "Human demonstration comparison"
+      "sha256": "d49f864a75425766eb3dbca1bc6a0540370de6377826519e68cbf454c61362b3",
+      "reason": "R0042 final candidate and comparison; see README for existing residual issues"
     },
     "connectivity.json": {
       "status": "generated",
-      "sha256": "4d33a2ef47981e50a4ba6732fd8925436c2d7b8e0a4c159411e01f45fad69752",
-      "reason": "Human demonstration comparison"
+      "sha256": "43687ce02e001d0ad98cebb5eb00a9783495d782c6e5736101fa96235b205ba9",
+      "reason": "R0042 final candidate and comparison; see README for existing residual issues"
     },
     "preservation.json": {
       "status": "generated",
-      "sha256": "6ec8b2427b5de1902b3925990daec28c65641b87af398e3e24ba774fb2cdb6ed",
-      "reason": "Human demonstration comparison"
+      "sha256": "abe041a05abb2696b4aa3be31ab103abbe54e81e84852b19ba5b99c3f82904fe",
+      "reason": "R0042 final candidate and comparison; see README for existing residual issues"
     },
     "inspection.html": {
       "status": "generated",
-      "sha256": "e67f047eca0c99672b372028ca8abe88c7353e779a86999a795963e89dd4072a",
-      "reason": "Human demonstration comparison"
+      "sha256": "3f2fda66859387a98243dbb8c92516011eb34b671929604dfe7045f204572375",
+      "reason": "R0042 final candidate and comparison; see README for existing residual issues"
     },
     "netlist.xml": {
-      "status": "not_run",
-      "reason": "Schematic unchanged; pad-net comparison and KiCad schematic parity performed"
+      "status": "not_applicable",
+      "reason": "No schematic or 3D modification; net identities checked with pad properties and KiCad schematic parity."
+    },
+    "schematic.pdf": {
+      "status": "not_applicable",
+      "reason": "No schematic or 3D modification; net identities checked with pad properties and KiCad schematic parity."
+    },
+    "schematic.png": {
+      "status": "not_applicable",
+      "reason": "No schematic or 3D modification; net identities checked with pad properties and KiCad schematic parity."
+    },
+    "model.png": {
+      "status": "not_applicable",
+      "reason": "No schematic or 3D modification; net identities checked with pad properties and KiCad schematic parity."
     }
   }
 }
