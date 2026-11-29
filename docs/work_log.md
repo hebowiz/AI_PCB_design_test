@@ -1015,3 +1015,15 @@ R-0036〜R-0040の承認済み再配線に伴い、比較ツールへ`--allow-mo
 本セッションで共通台帳・固定履歴へユーザー判定を記録。R10–R9間の迂回は所見として残し、詳細は[判定記録](reviews/history.md#r0044-pcb-approved)へ集約した。design-review-recordsを適用し、yomiyasuで追記文を確認した。
 
 変更ファイル：共通台帳、固定履歴、本ログ。`git fetch origin`、`git status --short`、`git worktree list`、台帳差分照合、`git diff --check`で確認。44件・15列、他43行とR-0044の初回指摘を維持。最初の行数検査ではリンク付きIDだけを数えて停止し、リンクなしIDも含めて再検査した。停止時にファイル変更はない。CAD・検証成果物は変更せず、mainの既存プロジェクト編集を保持して管理文書だけコミット・pushする。
+
+## 2026-11-29 16:11 JST — 未実演領域の自律修正・応用検証
+
+所要時間：約20分。mainのAGENTS、pcb-design v0.3.0、design-review-records、design-workspace-managementと固定成果物規約を適用。全体走査後にR-0045〜R-0047をCodex発見として登録し、独立Worktreeで修正した。設計`31e1be5e274ccafeecc9641bf3875dac9a8533d0`、成果物`ebd0ccd62d5cbeadd0503c9d98b44c14e7212ada`。
+
+実施コマンド：KiCad 10.0.8 pcbnew編集/ゾーン再充填、`pcb drc --format json --schematic-parity --all-track-errors`、`sch erc --format json`、`compare_pcb_state.py --allow-move C22`、`analyze_copper_style.py`、`audit_route_geometry.py`、`render_pcb_comparison.py`、`check_layout.py`、`git diff --check`。9案のDRCと複数回の全体・局所画像を確認。最終CLIは実際の独立Worktreeへ実行した。
+
+変更ファイル：設計ブランチのPCBとreports/current固定12ファイル、mainの共通台帳・固定履歴・議論/判断/作業ログ。スキル・共通ツール・回路図・設定・製造データは変更なし。教え込み用CADとmainの既存編集はハッシュで保護した。試行コードと途中画像はGit管理外。
+
+試行の失敗は[履歴](reviews/history.md#transfer-test-result)に集約。読み取りの一時領域権限エラー、Windowsワイルドカードのrg指定失敗、manifest作成時の区切り文字KeyErrorは修正・再実行した。KiCad SWIG終了時警告は保存・再読込結果と区別して記録。yomiyasuで文章を見直し、検証項目・比較表は並列性のため維持した。
+
+結果：ERC0、回路図不一致0、新規DRC0、既存DRC1、未配線2→1。対象形状を改善したが、残るGND候補等を合格扱いにしない。47件・15列、既存44件の行・判定・日時を維持し、新規3件は確認待ち／未判定。mainへ設計マージはしない。
