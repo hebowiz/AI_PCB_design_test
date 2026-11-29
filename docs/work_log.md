@@ -976,3 +976,10 @@ R-0036〜R-0040の承認済み再配線に伴い、比較ツールへ`--allow-mo
 結果：新規違反0、ERC・回路図不一致0、既存DRC1・未配線2。設計`433c9059ced6ae07605517300f700fde322af85c`、成果物`89d5b64dcece467cd55494e91643f4c1d07753ef`を専用枝へpush。CAD2ファイルと固定成果物12ファイルを更新した。mainは台帳・固定履歴・3ログのみ。人間・レビュー用・mainのCAD、既存AI枝をハッシュとGit状態で保全確認した。
 
 検査・再試行：初回配線18件、次案4件のDRCを局所配置・経路変更で解消。画像で残る切込み・重複・古い切抜きを修正。SWIGのゾーン輪郭所有権を保持して異常停止を解消。成果物の文字検査は既定cp932で失敗したため`-X utf8`で再実行した。サーマル以外の規則変更・除外追加はない。[詳細](reviews/history.md#r0042-ai-practice)、[固定成果物](https://github.com/hebowiz/AI_PCB_design_test/blob/89d5b64dcece467cd55494e91643f4c1d07753ef/01_New_Design/kicad_direct/reports/current/README.md)。check_layout.py、manifestハッシュ、15列・既存41行、Git差分を確認した。未解決は既存接続問題、全体形状候補の評価と人間の二つの判定。
+
+
+## 2026-11-29 14:45 JST — R-0042判定と配線手法のスキル化
+
+目的：修正結果OKを記録し、GND残課題を別件へ分離する。最新main基準`3477d9b29625d812e7cd8446f3719fbfce249c87`。design-review-records、pcb-design、skill-creator、yomiyasuを使用。`git fetch origin main`、status・Worktreeと台帳を確認し、R-0042を完了/OK、R-0043を未着手/未判定で記録した。pcb-designへSAME-LAYER-ROUTING v0.1を暫定追加し、既存手法は保持。
+
+変更はスキル1ファイル、台帳・固定履歴・3ログ。CAD、設定、固定成果物、Worktreeの枝は変更しない。mainの既存未コミットプロジェクト設定を保護した。43件・15列・既存41行・過去履歴、リンク、Git差分、スキル構成を検証した。quick_validate.pyはPyYAML未導入で起動できず、frontmatterの版以外の保全、名称形式、未完了プレースホルダなし、参照先を別途照合した。新たなCAD実践による手法評価は行っていない。基板結果のOKと手法の汎用性を区別し、応用・予防・汎用化は未検証。[判定とスキル化](reviews/history.md#r0042-pcb-approved)。
