@@ -1094,3 +1094,11 @@ PCB読込結果は部品58個、配線・ビア合計673個、ゾーン6個、�
 ユーザーの承認を履歴へ追記し、R-0036〜R-0040の証跡を更新した。変更はdocs/reviews/review_register.md、docs/reviews/history.md、本ログ。design-review-recordsを適用し、日本語はyomiyasuの方針で点検した。
 
 実施・検証：git fetch origin、台帳の変更前後比較、git diff --check。47件・15列、既存の指摘・状態・判定・判定日時を保持し、今回の変更内容への承認と残課題の保留を区別した。CAD、固定Workspace、成果物は更新せず、mainの既存プロジェクト編集を保護した。
+
+## 2026-11-29 21:21 JST — A-2固定Workspace更新
+
+ユーザー依頼に従いdesign-workspace-managementを適用。git fetch origin、status、merge-base --is-ancestorで状態を確認し、固定Workspaceをgit merge --ff-onlyで44c51ab13f65373566770e22ac4ec7282912960aへ更新した。設計元はe5937097c068fb12ac6e95df56c0f128171af308。
+
+manifest入力30ファイル、ローカル履歴4ファイルとmain既存設定の保全を確認。pcbnew.LoadBoardで58部品・配線とビア628個・6ゾーン・1.6mmを確認した。追跡対象の差分はない。CAD再生成、ERC/DRC再実行、他Workspace更新は行っていない。残る配線品質課題とレビュー保留を維持する。
+
+管理文書の変更はdocs/design_workspaces.mdと本ログ。日本語はyomiyasuの方針で点検し、git diff --checkで確認。ローカル照合結果はworkspaces/update_A-2_latest.jsonへ保存した。

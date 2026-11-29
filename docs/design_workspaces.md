@@ -33,9 +33,9 @@ git -C workspaces/A-2 rev-parse HEAD
 
 ## 現在のレビュー対象
 
-固定Worktreeは`codex/a2-r0035-usb-edge`の`ca191ab2a900714d53f7ab0eb8984b58f3af7ef8`を参照する。2026-11-25 22:14 JST、ユーザーの更新依頼によりR-0035のUSBコネクタ位置修正候補へ更新した。R-0035はユーザーOK。R-0034のOKと既存のレビュー判定は維持する。
+固定Worktreeの`workspace/a2-active`は`44c51ab13f65373566770e22ac4ec7282912960a`を参照する。設計元は`codex/a2-quality-refinement`の`e5937097c068fb12ac6e95df56c0f128171af308`。ユーザーは今回の変更内容にNGがない範囲で承認しており、R-0036〜R-0040の残課題は保留を維持する。
 
-CAD4ファイルとライブラリ・モデルを含む38ファイルのGit blob一致、ローカルモデル10ファイルの一致を確認した。58部品、配線・ビア計797個、6ゾーン、板厚1.6mm。J1原点は(111.000, 94.375)mm、J2モデルYオフセットは-0.7172mm。候補版のERC・DRC・未配線・回路図不一致は各0件で、今回の更新ではCADを再生成していない。画像と検証結果は固定Workspace内の`01_New_Design/kicad_direct/reports/usb_edge/README.md`を参照する。BOM・Gerber・実装座標は旧版のまま。
+CAD・設定・ライブラリ30ファイルは`reports/current/manifest.json`の入力ハッシュと一致する。KiCad APIで58部品、配線・ビア計628個、6ゾーン、板厚1.6mmの読込を確認した。対象版のERC・DRC・未配線・回路図不一致は各0件で、更新時に再生成・再検証はしていない。BOM・Gerber・実装座標は旧版のまま。
 
 ## Codexの基本ルール
 
@@ -137,3 +137,9 @@ AI実践の開始直前に、AI側CADが当該事例の修正前SHAと一致す�
 ユーザー承認により未コミットのプロジェクト設定を破棄し、workspace/a2-activeをca191ab2a900714d53f7ab0eb8984b58f3af7ef8から793aa3fe76aa1b4192c1018d42caf61b0d05ebdaへfast-forwardした。CADは自律修正31e1be5e274ccafeecc9641bf3875dac9a8533d0、後続コミットは検査成果物の更新である。
 
 KiCadで開くファイルはD:/Documents/KiCad/10.0/projects/99_AI_PCB_design_test/workspaces/A-2/01_New_Design/kicad_direct/a2_usb_uart.kicad_pro。CAD4ファイルのGit blobとmanifestのPCBハッシュを照合し、KiCad APIでPCBの読込を確認した。mainの未コミット設定、.history/7ファイル、人間・AI用Workspaceを保持した。照合結果はローカルのworkspaces/update_A-2_latest.jsonに保存した。今回の更新で既存の保留判定は変更していない。
+
+## 2026-11-29 21:21 JST — 承認された配線修正版への更新
+
+ユーザーの依頼により`workspace/a2-active`を`793aa3fe76aa1b4192c1018d42caf61b0d05ebda`から`44c51ab13f65373566770e22ac4ec7282912960a`へfast-forwardした。設計コミットは`e5937097c068fb12ac6e95df56c0f128171af308`、後続コミットは固定成果物の更新である。
+
+追跡対象に未コミット変更はなく、ローカル履歴4ファイルとmainの既存プロジェクト編集をハッシュで保護した。更新前にPCB・回路図エディタは起動していなかった。manifest入力30ファイルの一致とKiCad APIでの読込を確認した。更新記録は`workspaces/update_A-2_latest.json`。人間実演・AI実践用Workspace、設計ブランチ、レビュー判定は変更していない。
