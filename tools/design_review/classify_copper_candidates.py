@@ -179,6 +179,14 @@ def render(x,w=480):
  for p in pads:
   if p['layer']==x['layer']:draw(p['g'],(175,151,92))
  for v in vias:draw(v['g'],(199,174,100));draw(Point(v['at']).buffer(v['hole']/2),(20,25,31))
+ if x['kind'] in ('VC','CP'):
+  # Copper/drill rendering alone hides endpoint offsets inside the annulus.
+  # White = CAD centreline, magenta = its saved endpoint; cyan = via centre.
+  for uuid in r.get('uuids',[]):
+   t=T[uuid];d.line([cv(t['at']),cv(t['end'])],fill='white',width=1)
+   for endpoint in (t['at'],t['end']):
+    if clip.contains(Point(endpoint)):
+     ep=cv(endpoint);d.ellipse((ep[0]-3,ep[1]-3,ep[0]+3,ep[1]+3),fill=(255,70,223))
  if x['kind']=='G':draw(regions[r['id']],(255,70,223),True)
  for p in pads:
   if p['layer']==x['layer'] and clip.contains(Point(p['at'])):d.text(cv(p['at']),p['pin'],font=font,anchor='mm',fill='white',stroke_width=1,stroke_fill='black')
@@ -193,7 +201,7 @@ for net in sorted({x['net'] for x in rows if x['class']=='要修正'}):
 result={'source_sha256':start,'counts':summary,'classification_status':'Analyst proposal; rational exceptions are not human-approved. Unreviewed items remain pending in conservative mode; not an approval or electrical verdict.','records':rows,'network_plans':plans,'analyst_assessments':assessments}
 (a.out/'classification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
 # Single self-contained searchable dossier avoids a file per finding.
-head='''<!doctype html><html lang="ja"><meta charset="utf-8"><title>A-2 候補分類</title><style>body{font:15px system-ui;background:#f5f6f8;color:#17202a;margin:20px}header{position:sticky;top:0;background:#fff;padding:12px;z-index:1}article{background:white;border:1px solid #ccd3db;border-radius:6px;padding:14px;margin:12px 0;display:grid;grid-template-columns:480px 1fr;gap:18px}img{width:480px;max-width:100%}h2{margin:0 0 10px}p{line-height:1.6}input,select{padding:8px;margin:4px}code{overflow-wrap:anywhere}a{color:#075ca8}</style><header><h1>A-2 配線・GND候補の再分類</h1><p>読取解析。黄線＝対象線分、紫輪郭＝GND候補、青丸＝座標。例外は技術提案でありユーザー承認待ち。類似箇所は重複計数を含む。</p><input id="q" placeholder="ID / ネット / 部品 / 座標"><select id="c"><option value="">全分類</option><option>要修正</option><option>合理的な例外</option><option>誤検出</option><option>判定保留</option></select><span id="count"></span></header>'''
+head='''<!doctype html><html lang="ja"><meta charset="utf-8"><title>A-2 候補分類</title><style>body{font:15px system-ui;background:#f5f6f8;color:#17202a;margin:20px}header{position:sticky;top:0;background:#fff;padding:12px;z-index:1}article{background:white;border:1px solid #ccd3db;border-radius:6px;padding:14px;margin:12px 0;display:grid;grid-template-columns:480px 1fr;gap:18px}img{width:480px;max-width:100%}h2{margin:0 0 10px}p{line-height:1.6}input,select{padding:8px;margin:4px}code{overflow-wrap:anywhere}a{color:#075ca8}</style><header><h1>A-2 配線・GND候補の再分類</h1><p>読取解析。黄線＝対象線分、紫輪郭＝GND候補、青丸＝座標。VC/CPの白線＝CAD中心線、桃点＝保存端点。例外は技術提案でありユーザー承認待ち。類似箇所は重複計数を含む。</p><input id="q" placeholder="ID / ネット / 部品 / 座標"><select id="c"><option value="">全分類</option><option>要修正</option><option>合理的な例外</option><option>誤検出</option><option>判定保留</option></select><span id="count"></span></header>'''
 out=[head];esc=lambda v:html.escape(str(v))
 for x in rows:
  im=render(x);buf=io.BytesIO();im.save(buf,format='PNG');encoded=base64.b64encode(buf.getvalue()).decode()
