@@ -1074,3 +1074,17 @@ PCB読込結果は部品58個、配線・ビア合計673個、ゾーン6個、�
 エラー・修正：一時のPython置換文で改行の引用が崩れたため、三重引用へ直して再実行した。途中案ではサーマル根元に明示配線が触れる14点を含めたが、CAD銅箔照合で分離し、3点を要修正・11点を追加調査へ戻した。ブラウザ操作はfile URL禁止で拒否されたため、迂回せずHTMLの静的構造・リンクと埋込画像を検査した。実ブラウザの表示・操作は未検証。
 
 変更：共通ツール2点とREADME、docs/reviews/history.md、discussion_log.md、decision_log.md、本ログ。専用ブランチではreports/currentのREADME・inspection・metrics・manifest・preservationだけを更新。共通ツール29699bb27ff289f120f86620a7da8756162fc57f、成果物148b41b02238f683ea55cabb24a91b6b96e97e7fをpush済み。新しいPCB修正、ERC/DRC再実行、設計ブランチのmainへのマージ、スキルの変更は行っていない。
+
+## 2026-11-29 19:16 JST — A-2 一括承認後の配線修正
+
+目的：候補整理のT01〜T07を修正し、T08の通常サーマル等を維持する。pcb-design v0.4.0、design-review-records、design-workspace-management、固定成果物規約を適用。日本語はyomiyasuで最終点検した。
+
+操作：git fetch origin、Worktreeと未コミット変更・入力ハッシュの確認、専用ブランチ作成、一時コピー上のpcbnew局所編集・ゾーン再充填、kicad-cli pcb drc --schematic-parity、sch erc、sch export netlist --format kicadxml、run_board_quality.py、compare_pcb_state.py、KiCad PDF出力とrender_review_pdf.py、render_pcb_comparison.py、geometry_factsによる候補照合、check_layout.py、git diff --check。試行はOS一時領域を使用した。
+
+結果：PCB修正を64e7292f35a61b9ab05d6d70a9c1afdd837f1d5b、拡大確認後の追加修正をe5937097c068fb12ac6e95df56c0f128171af308、固定成果物13ファイルを44c51ab13f65373566770e22ac4ec7282912960aへコミットし、origin/codex/a2-quality-refinementへpush済み。ERC・DRC・未配線・回路図不一致0件。部品・接続の同一性、保護対象、全IDと内部リンク、manifest入出力ハッシュ、固定ファイル名を確認した。画像でFB1・C1・C18等の追加修正を確認した。
+
+変更ファイル：設計ブランチのa2_usb_uart.kicad_pcbとreports/currentの13ファイル。mainではreview_register.md、history.md、discussion_log.md、decision_log.md、本ログのみ。mainの既存.kicad_pro編集は保護。既存47件の判定・日時、固定Workspace、人間・AI実演用データは変更していない。
+
+試行中の隣接ネット短絡・間隔違反、シルク重なりを再調整した。一時プロジェクト名の不一致2試行は検証対象から外し、同じ名前と設定で再実行。最終は実Worktreeでライブラリ警告も0件。Python/SWIGの削除オブジェクト寿命に対して、削除したラッパーの参照を保存して処理した。詳細な不採用案と検証証跡は[固定報告](https://github.com/hebowiz/AI_PCB_design_test/blob/44c51ab13f65373566770e22ac4ec7282912960a/01_New_Design/kicad_direct/reports/current/README.md)と[履歴](reviews/history.md#candidate-repair-result)に保存した。
+
+所要時間：約57分。鋭い切込み2箇所、疑似直角・GND形状などの残る候補は未解決。全件完了・最終OK・製造承認とは扱わない。スキル・検査閾値・製造データの更新、設計のmainへのマージは行っていない。
