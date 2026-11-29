@@ -983,3 +983,17 @@ R-0036〜R-0040の承認済み再配線に伴い、比較ツールへ`--allow-mo
 目的：修正結果OKを記録し、GND残課題を別件へ分離する。最新main基準`3477d9b29625d812e7cd8446f3719fbfce249c87`。design-review-records、pcb-design、skill-creator、yomiyasuを使用。`git fetch origin main`、status・Worktreeと台帳を確認し、R-0042を完了/OK、R-0043を未着手/未判定で記録した。pcb-designへSAME-LAYER-ROUTING v0.1を暫定追加し、既存手法は保持。
 
 変更はスキル1ファイル、台帳・固定履歴・3ログ。CAD、設定、固定成果物、Worktreeの枝は変更しない。mainの既存未コミットプロジェクト設定を保護した。43件・15列・既存41行・過去履歴、リンク、Git差分、スキル構成を検証した。quick_validate.pyはPyYAML未導入で起動できず、frontmatterの版以外の保全、名称形式、未完了プレースホルダなし、参照先を別途照合した。新たなCAD実践による手法評価は行っていない。基板結果のOKと手法の汎用性を区別し、応用・予防・汎用化は未検証。[判定とスキル化](reviews/history.md#r0042-pcb-approved)。
+
+## 2026-11-29 15:06 JST — R-0044 実演保存と配線手法の分析
+
+目的：人間が保存したU2・R8〜R12周辺の修正を保護し、CAD差分と説明から独立実践案を作る。
+
+実施操作：origin/mainの取得、main共通規則とpcb-design・design-review-records・design-workspace-managementを参照。人間PCBを`cf839e7cb7a0ca3a95eb553f8ec9a9e7a6f1de67`へコミット。AI側はclean確認後に`git switch -c codex/a2-ai-r0044 68a1c3af10fc85ee68ed9fb5c549904c7fcc9790`で今回の修正前へ切替。前回AIブランチ、固定レビューWorkspace、mainの未コミットCADを保護。
+
+検証コマンド：KiCad 10.0.8の`kicad-cli pcb drc --format json --schematic-parity --all-track-errors`、`sch erc --format json`、mainの`compare_pcb_state.py --allow-move R12`、`analyze_copper_style.py`、`render_pcb_comparison.py`、`check_layout.py`。一時コピーでサーマル最小1本を比較し、原本設定を変更していない。pcbnewでビア終端と重複線分を読み取り確認した。
+
+変更ファイル：人間側PCB1件、AI側reports/current固定セット（12ファイル、旧netlist.xmlは今回未生成のため固定セットから除去）、mainの共通台帳・固定履歴・議論／判断／作業ログ。使い捨て補助スクリプトはOS一時領域。設計のAI修正・製造出力・レビューWorkspace更新は未実施。
+
+結果：58部品・218端子の属性とネットを維持。ERC0、回路図不一致0、未配線2→2。承認済み1本条件のDRC1→2で、R12離隔が新規。TXD重複とRXD裏面の既存終端ずれを記録。全体範囲・拡大比較を目視確認し、方針は承認待ち。yomiyasuで最終編集し、残件・手順を比較しやすい箇条書きと候補／不良の区別は維持した。
+
+証跡：成果物`55c52bfa053b740adf37a827d805a679a58023b5`、[分析・実践案](reviews/history.md#r0044-human-demonstration)。台帳の既存43行は不変、新規R-0044を追加して44件・15列を確認。コミット・pushの成否はGitリモート一致で確認する。
