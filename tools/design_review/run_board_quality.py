@@ -29,6 +29,8 @@ def main():
     a.out.mkdir(parents=True,exist_ok=True);a.scratch.mkdir(parents=True,exist_ok=True)
     source=None;tools=Path(__file__).resolve().parent
     result={'schema_version':2,'execution_status':'running','source_commit':a.source_commit,'board_sha256':source,'tool_version':VERSION,'tools':{},'checks':{},'unscanned':['Electrical ERC/DRC not run by this geometry command','Field/current distribution, electromagnetic/thermal/manufacturing characteristics','Arc tracks, more than two copper layers, non-through/special via stacks unsupported'], 'user_judgment':'not_assigned'}
+    for name in ('via_center','routes','copper','classification','erc','drc'):
+        result['checks'][name]={'execution_status':'not_run','reason':'Not executed in this run'}
     for p in tools.glob('*.py'):result['tools'][p.name]=sha(p)
     commands=[('via_center','audit_via_center.py',['--board',str(a.board),'--out',str(a.scratch/'via.json'),'--packages',str(a.packages)]),
               ('routes','audit_route_geometry.py',[str(a.board),str(a.scratch/'routes'),a.source_commit,'--packages',str(a.packages)]),
@@ -94,7 +96,10 @@ def main():
         result['inventory']['unrouted_nets'] = sorted(set(result['inventory']['nets'])-{n['net'] for n in routes['nets']})
         result['checks']['erc']={'execution_status':'not_run','reason':'Read-only geometry integration; not an electrical review'}
         result['checks']['drc']={'execution_status':'not_run','reason':'Read-only geometry integration; prior DRC must not be relabelled as current execution'}
-        (a.out/'inspection.html').write_bytes((a.scratch/'classified/inspection.html').read_bytes())
+        import html
+        page=(a.scratch/'classified/inspection.html').read_text(encoding='utf-8')
+        page=page.replace('<header>', '<header><p>設計 '+html.escape(a.source_commit)+'<br>PCB SHA256 '+source+'<br>検査候補の照合。基板合格・製造承認ではありません。</p>',1)
+        (a.out/'inspection.html').write_text(page,encoding='utf-8')
         result['coverage']={
             'via_center':{'population':via['summary']['via_layer_pairs'],'unit':'via-layer pairs','all_branches_checked':True},
             'route_graph':{'population':routes['summary']['nets_with_tracks'],'unit':'nets with tracks','zone_edges_modelled':False},
