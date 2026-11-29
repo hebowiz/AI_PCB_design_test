@@ -1,0 +1,15 @@
+{
+  "source_commit": "e5937097c068fb12ac6e95df56c0f128171af308",
+  "schematic_sha256": "12d6b62d001915c567bb0586fa15e08d6dbef49053db931e0004526abc27ec95",
+  "pcb_sha256": "7462ed496e3cbb8bc6ed9cf6ad977c11fe6e335f11f3d2822c0a3edbff5ccfc8",
+  "comparison": {
+    "electrical_and_local_pad_geometry_unchanged": true,
+    "footprints": 58,
+    "pads": 218,
+    "schematic_parity_issues": [],
+    "unconnected": []
+  },
+  "netlist": "netlist.xml",
+  "source_board_comparison": "preservation.json",
+  "new_exclusions_added": false
+}
