@@ -965,3 +965,14 @@ R-0036〜R-0040の承認済み再配線に伴い、比較ツールへ`--allow-mo
 証跡：[固定成果物](https://github.com/hebowiz/AI_PCB_design_test/blob/e4b6296b7cbfde74683a58e36a196bd259e14aa7/01_New_Design/kicad_direct/reports/current/README.md)、[詳細履歴](reviews/history.md#r0042-human-demonstration)。共通パス検査、manifestハッシュ、41既存行・15列、Git差分・今回追加した参照リンクを確認した。未解決：R-0042の解釈・実践承認、AIによる再現、二つの最終判定。mainの既存プロジェクト変更、従来レビュー用CAD、人間の.historyと前回AI枝は保持する。
 
 補足検証：yomiyasuの追加文章検査は指摘0件。skill-creatorのquick_validate.pyは既存PythonにPyYAMLがなく起動できなかったため、変更前後のfrontmatterがversion以外同一であること、名称形式・参照先・未完了プレースホルダなしを別途確認した。新規パッケージは導入していない。
+
+
+## 2026-11-29 14:19 JST — R-0042独立修正・比較検証
+
+目的：承認された局所修正とサーマル最小1本をAI用環境で実践する。main基準`271e366a68cac6452dc746613b8df2f549f9f43e`。pcb-design、design-review-records、design-workspace-managementを適用し、日本語はyomiyasuで確認した。
+
+実施：AI側の未変更状態を確認し、一時コピーへKiCad 10.0.8 Python APIでR17/C18・5ネットの局所編集、ZONE_FILLERで再充填。`kicad-cli pcb drc --format json --schematic-parity --all-track-errors`、`sch erc --format json`、共通のcompare_pcb_state.py/analyze_copper_style.py/render_pcb_comparison.pyを実行。修正前・人間側の比較は一時コピーのみ。全体・拡大画像を反復確認した。
+
+結果：新規違反0、ERC・回路図不一致0、既存DRC1・未配線2。設計`433c9059ced6ae07605517300f700fde322af85c`、成果物`89d5b64dcece467cd55494e91643f4c1d07753ef`を専用枝へpush。CAD2ファイルと固定成果物12ファイルを更新した。mainは台帳・固定履歴・3ログのみ。人間・レビュー用・mainのCAD、既存AI枝をハッシュとGit状態で保全確認した。
+
+検査・再試行：初回配線18件、次案4件のDRCを局所配置・経路変更で解消。画像で残る切込み・重複・古い切抜きを修正。SWIGのゾーン輪郭所有権を保持して異常停止を解消。成果物の文字検査は既定cp932で失敗したため`-X utf8`で再実行した。サーマル以外の規則変更・除外追加はない。[詳細](reviews/history.md#r0042-ai-practice)、[固定成果物](https://github.com/hebowiz/AI_PCB_design_test/blob/89d5b64dcece467cd55494e91643f4c1d07753ef/01_New_Design/kicad_direct/reports/current/README.md)。check_layout.py、manifestハッシュ、15列・既存41行、Git差分を確認した。未解決は既存接続問題、全体形状候補の評価と人間の二つの判定。
