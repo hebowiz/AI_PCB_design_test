@@ -1,14 +1,6 @@
 {
-  "human_saved_file_unmodified_by_AI": true,
-  "protected_files": {
+  "protected": {
     "main": {
-      "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_pcb": true,
-      "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_prl": true,
-      "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_pro": true,
-      "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_sch": true
-    },
-    "human": {
-      "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_dru": true,
       "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_pcb": true,
       "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_prl": true,
       "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_pro": true,
@@ -20,11 +12,35 @@
       "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_prl": true,
       "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_pro": true,
       "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_sch": true
+    },
+    "human": {
+      "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_dru": true,
+      "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_pcb": true,
+      "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_prl": true,
+      "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_pro": true,
+      "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_sch": true,
+      "01_New_Design\\kicad_direct\\~a2_usb_uart.kicad_pcb.lck": true,
+      "01_New_Design\\kicad_direct\\~a2_usb_uart.kicad_pro.lck": true
     }
   },
-  "AI_CAD_matches_human_pre_case_commit": true,
-  "previous_AI_branch": "codex/a2-ai-r0042",
-  "previous_AI_commit_preserved": true,
+  "all_protected_unchanged": true,
+  "changed_design_files": [
+    "01_New_Design/kicad_direct/a2_usb_uart.kicad_pcb",
+    "01_New_Design/kicad_direct/a2_usb_uart.kicad_pro",
+    "01_New_Design/kicad_direct/reports/current/README.md",
+    "01_New_Design/kicad_direct/reports/current/comparison.png",
+    "01_New_Design/kicad_direct/reports/current/connectivity.json",
+    "01_New_Design/kicad_direct/reports/current/details.png",
+    "01_New_Design/kicad_direct/reports/current/drc.json",
+    "01_New_Design/kicad_direct/reports/current/erc.json",
+    "01_New_Design/kicad_direct/reports/current/inspection.html",
+    "01_New_Design/kicad_direct/reports/current/manifest.json",
+    "01_New_Design/kicad_direct/reports/current/metrics.json",
+    "01_New_Design/kicad_direct/reports/current/netlist.xml",
+    "01_New_Design/kicad_direct/reports/current/pcb_back.png",
+    "01_New_Design/kicad_direct/reports/current/pcb_front.png",
+    "01_New_Design/kicad_direct/reports/current/preservation.json"
+  ],
   "checks": {
     "footprints_and_pads_unchanged": false,
     "electrical_and_local_pad_geometry_unchanged": true,
@@ -39,7 +55,7 @@
     "no_non45_segments": true,
     "all_ic_pad_exits_short_edge_center": true
   },
-  "placement_changes": [
+  "authorized_placement_changes": [
     {
       "ref": "R12",
       "before": {
@@ -51,14 +67,85 @@
       },
       "after": {
         "position": [
-          116.1,
-          135.85
+          116.19,
+          135.7
         ],
         "angle": 180.0
       },
       "authorized": true
     }
   ],
-  "manufacturing": "No changes",
-  "note": "Footprint full geometry check differs only because R12 is rotated; electrical/local-pad geometry passes."
+  "new_signal_or_ground_vias": 0,
+  "moved_vias": [
+    {
+      "before": {
+        "uuid": "00247d78-ab7f-40da-808e-cb025bbb4a52",
+        "net": "VIO",
+        "a": [
+          116.7,
+          135.05
+        ],
+        "b": [
+          116.7,
+          135.05
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.6,
+        "via": true,
+        "drill_mm": 0.3
+      },
+      "after": {
+        "uuid": "00247d78-ab7f-40da-808e-cb025bbb4a52",
+        "net": "VIO",
+        "a": [
+          116.7,
+          134.85
+        ],
+        "b": [
+          116.7,
+          134.85
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.6,
+        "via": true,
+        "drill_mm": 0.3
+      }
+    },
+    {
+      "before": {
+        "uuid": "92a15ebe-98d4-4c77-91d0-98324eb7fb25",
+        "net": "/FB_2V5",
+        "a": [
+          117.8,
+          134.4
+        ],
+        "b": [
+          117.8,
+          134.4
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.6,
+        "via": true,
+        "drill_mm": 0.3
+      },
+      "after": {
+        "uuid": "92a15ebe-98d4-4c77-91d0-98324eb7fb25",
+        "net": "/FB_2V5",
+        "a": [
+          118.27,
+          133.949999
+        ],
+        "b": [
+          118.27,
+          133.949999
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.6,
+        "via": true,
+        "drill_mm": 0.3
+      }
+    }
+  ],
+  "manufacturing_files_unchanged": true,
+  "project_change": "Only min_resolved_spokes 2 -> 1; prior approval carried forward. All severities/exclusions unchanged."
 }
