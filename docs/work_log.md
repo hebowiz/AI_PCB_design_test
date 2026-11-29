@@ -1033,3 +1033,13 @@ R-0036〜R-0040の承認済み再配線に伴い、比較ツールへ`--allow-mo
 ユーザーのOK判定を共通台帳・固定履歴へ記録した。詳細は[判定記録](reviews/history.md#transfer-test-pcb-approved)に集約。design-review-recordsを適用し、yomiyasuで追記文を整理した。
 
 変更ファイル：共通台帳、固定履歴、本ログ。`git fetch origin`、`git status --short`、台帳差分照合、`git diff --check`で確認。47件・15列、他44行と今回3件の初回指摘・修正コミットを維持した。CAD、固定成果物、スキル、各Workspaceは変更せず、mainの既存プロジェクト編集を保持して管理文書だけコミット・pushする。既存の保留項目とGND残課題は継続する。
+
+## 2026-11-29 17:01 JST — PCB全体検査の統合実装
+
+ユーザー提供`pcb_review_supplement.zip`の指示書・ビア検査試作を確認し、既存の銅箔・接続グラフ・分類／画像処理を再利用した。pcb-design、design-review-records、design-workspace-management、skill-creatorを参照し、日本語はyomiyasuで確認した。
+
+変更はmainの共通ツール、pcb-design v0.4.0、AGENTSと説明文書。`audit_via_center.py`、全端子対経路の補助処理、統合実行と回帰テストを追加。既存分類器の表裏GND候補の取り違えと、VIO固有の過去判定の自動流用を修正した。CAD・既存Workspace・レビュー判定は変更しない。
+
+検証コマンド：`python -m unittest`相当の21テスト、添付試作の7テスト、`quick_validate.py`、`yomiyasu_lint.py`、`run_board_quality.py`、KiCad保存銅箔PDF出力、`git diff --check`。単体・CLIテスト21件と添付7件は成功、スキル構造検証・新規手順文のlintも成功。指定設計31e1be5e274ccafeecc9641bf3875dac9a8533d0を読み取り走査し、最終証跡を固定成果物へ準備中。
+
+実装途中ではKiCadの親部品API、自己接触ゾーンの解析、表裏で同じ境界を持つ領域の対応付けを修正。最初のテストは同梱PythonがPYTHONPATHを読まず停止したため、依存場所を明示して再実行した。skill validatorのPyYAML不足は既存の依存ライブラリを参照して解消。これらの停止を合格扱いにしていない。現行検査は2層直線・標準貫通ビアに限定し、形状候補を電気的・製造上の合否と扱わない。

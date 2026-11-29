@@ -32,8 +32,35 @@ Python標準ライブラリのみを使う。基準コミットから追加さ�
 
 `classify_copper_candidates.py --board <PCB> --metrics <既存metrics.json> --out <一時領域> --packages <依存ライブラリ> --assessments <分類補足JSON>`をKiCad付属Pythonで実行する。保存済み銅箔を読み、候補の断面、端子・配線・反対面参照との関係、分岐点の周囲0.01/0.05/0.10/0.25mmでの交差数を測定する。入力PCBは保存しない。最終出力は既存metrics.jsonへ集約し、検索できる画像一覧は固定名inspection.htmlに保存する。
 
-自動分類は暫定である。`assessments`は対象PCBのSHA256、候補IDごとの分類・理由・推奨修正・追加証拠を持ち、画像と測定に基づく担当者の判断を明示して再現する。例外はユーザー承認を意味しない。断面2方向だけでは斜めのネックを否定できず、パッドの近傍だけでは正常サーマルと断定できない。判断を確定できない箇所は要修正計画へ残す。候補間の重複を除外せず、対応IDで関連付ける。
+自動分類は暫定である。`assessments`は対象PCBのSHA256、候補IDごとの分類・理由・推奨修正・追加証拠を持ち、画像と測定に基づく担当者の判断を明示して再現する。例外はユーザー承認を意味しない。断面2方向だけでは斜めのネックを否定できず、パッドの近傍だけでは正常サーマルと断定できない。全体レビューでは`--conservative`を指定し、自動分類を仮説として保持する。判断を確定できない箇所は判定保留にする。候補間の重複を除外せず、対応IDで関連付ける。
 
-現在の補足検査はA-2のVIO閉路・重複を含む。閉路の過去版との照合には同じaudit_route_geometry.pyを用いる。分類用JSON、コンタクトシート、試行コードは一時領域へ出し、分類根拠と入力JSONはmetrics.json内に保持する。完成済みpcb-designスキルや自動合否判定として使わない。
+閉路・重複は全ネットで抽出する。過去版に存在したか、承認されたかは自動断定しない。閉路の過去版との照合には同じaudit_route_geometry.pyを用いる。分類用JSON、コンタクトシート、試行コードは一時領域へ出し、分類根拠と入力JSONはmetrics.json内に保持する。完成済みpcb-designスキルや自動合否判定として使わない。
 
 `compare_pcb_state.py`は`--allow-move <Reference>`を繰り返して、承認された配置変更を指定できる。許可部品でも参照番号・値・フットプリント・パッド番号・ネット・ローカル形状は照合し、それ以外の部品は位置・向きも維持する。`footprints_and_pads_unchanged`は厳密比較として残し、許可された移動でfalseになった場合は`placement_changes`を併記する。許可リストはユーザー承認の代用ではない。
+
+## 全基板検査の統合実行
+
+`run_board_quality.py`は既存の3処理を組み合わせ、追加のビア中心検査と端子対経路ランキングを同じ入力へ実行する。全候補・母数・条件・ツールハッシュ・失敗・未実行項目を`metrics.json`へ、拡大図を`inspection.html`へ集約する。CADの保存やゾーン再充填は行わない。
+
+```powershell
+& <KiCad付属Pythonの絶対パス> -X utf8 <main>/tools/design_review/run_board_quality.py `
+  --board <検査用コピーのPCB絶対パス> --source-commit <設計の完全SHA> `
+  --packages <Shapely・NetworkX・Pillowの場所> `
+  --scratch <Git管理外の中間出力先> --out <Git管理外の最終出力準備先>
+```
+
+画像を確認した分類は`--assessments <JSON>`で指定する。形式は既存分類器と共通で、`source_sha256`と`overrides`（画像IDごとの`class`、`reason`、任意の`recommended`・`evidence_add`）を使う。分類は要修正・合理的な例外・誤検出・判定保留の4種類。未指定は保留で、自動分類案は`proposed_class`へ分離する。未知のIDや入力ハッシュ不一致は停止する。補足JSONの内容はmetrics内に保存する。
+
+追加した`audit_via_center.py`はKiCadの層別銅箔ポリゴンとドリルを用い、接触する全線分を調べる。中心端点・中心通過・中心外接触を区別し、通常の曲げから中心へ続く場合は`serial_approach_to_center`を記録する。接触候補自体は消さず、画像で確認した判断を付ける。パッド／ゾーンだけに接続するビアやGNDを自動的に未配線としない。ポリゴンの近似誤差は0.001mm、端点照合の既定許容値は0.005mm。これらは図形照合用で、製造公差ではない。自己接触する保存輪郭の解析用正規化は入力を変更せず記録する。
+
+`audit_route_geometry.py`は従来の位置引数を維持し、任意の`--packages`を追加した。従来の迂回候補に加え、`route_paths.py`が同じ分割済みグラフから全端子対の`terminal_paths.json`を出す。パッド／ビア中心への接続距離を含む2D経路モデル、直線・45°下限、余剰長、層切替数を保存する。パッド内電流分布、ビアの厚さ方向、ゾーン経路はモデル外。未到達は電気的未接続の判定ではない。総配線長、従来のパッド内距離を除く経路長とは別値として扱う。
+
+現在の統合検査はKiCad 10.0.8、2層、直線配線、標準円形貫通ビアを対象とする。円弧・多層・特殊ビア等は明示的に失敗する。終了コード0は検査の実行完了、2は未完了で、基板の合格を表さない。失敗時はmetricsへ失敗状態を書き、古い成功画像を表示しない。ERC/DRCはこのコマンドでは実行せず、未実行と明記する。
+
+新規単体・CLIテストはKiCad付属Pythonへ依存ディレクトリを明示して実行する。Windowsの同梱Pythonは`PYTHONPATH`を読み込まない場合があるため、次のように指定する。
+
+```powershell
+& <KiCad付属Python> -X utf8 -c "import sys,unittest; sys.path.insert(0,r'<依存ディレクトリ>'); sys.path.insert(0,r'<main>/tools/design_review'); r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover(r'<main>/tools/design_review',pattern='test_*.py')); sys.exit(not r.wasSuccessful())"
+```
+
+追加検査はユーザー提供`pcb_review_supplement.zip`の試作を踏まえて実装した。元の標準ライブラリ版を重複配置せず、実CADの形状、複数枝、通常の曲げ、失敗状態の検証を追加した。実基板での照合結果と限界は[固定履歴](../../docs/reviews/history.md#board-quality-integration)を参照。

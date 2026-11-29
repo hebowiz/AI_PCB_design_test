@@ -3,17 +3,22 @@ Run using KiCad 10 Python; install shapely/networkx into TEMP/a2-pcb-quality-pac
 Arguments: BOARD OUT BASELINE_SHA. No board/project is saved. Outputs are intermediate analysis files; run into a local temporary directory.
 """
 from pathlib import Path
-import os,sys,json,math,hashlib,subprocess,itertools,csv
-sys.path.insert(0,str(Path(os.environ['TEMP'])/'a2-pcb-quality-packages'))
+import os,sys,json,math,hashlib,subprocess,itertools,csv,argparse
+ap=argparse.ArgumentParser(description=__doc__)
+ap.add_argument('board',type=Path);ap.add_argument('out',type=Path);ap.add_argument('baseline')
+ap.add_argument('--packages',type=Path,default=Path(os.environ['TEMP'])/'a2-pcb-quality-packages')
+a=ap.parse_args();sys.path.insert(0,str(a.packages))
 import pcbnew as k
+from audit_via_center import validate_board
+from route_paths import terminal_paths
 import networkx as nx
 from shapely.geometry import Point,LineString,Polygon,box
 from shapely.ops import unary_union,nearest_points
 from shapely import affinity
-OUT=Path(sys.argv[2]);OUT.mkdir(parents=True,exist_ok=True)
-BOARD=Path(sys.argv[1])
-BASE=sys.argv[3];START=hashlib.sha256(BOARD.read_bytes()).hexdigest()
-b=k.LoadBoard(str(BOARD));KEEP=list(b.GetTracks());fps=list(b.GetFootprints());EPS=1e-5;CLEAR=.127
+OUT=a.out;OUT.mkdir(parents=True,exist_ok=True)
+BOARD=a.board
+BASE=a.baseline;START=hashlib.sha256(BOARD.read_bytes()).hexdigest()
+b=k.LoadBoard(str(BOARD));validate_board(b,k);KEEP=list(b.GetTracks());fps=list(b.GetFootprints());EPS=1e-5;CLEAR=.127
 xy=lambda q:(round(k.ToMM(q.x),6),round(k.ToMM(q.y),6))
 uid=lambda q:q.m_Uuid.AsString()
 def write(n,obj): (OUT/n).write_text(json.dumps(obj,ensure_ascii=False,indent=2),encoding='utf-8')
@@ -40,7 +45,7 @@ for t in tracks:t['geom']=LineString([t['a'],t['b']]);t['copper']=t['geom'].buff
 serial=lambda r:{kk:vv for kk,vv in r.items() if kk not in ['geom','copper']}
 write('geometry.json',{'tracks':[serial(t) for t in tracks],'vias':vias,'pads':[serial(p) for p in pads]})
 # Actual noding: center-line intersections, projected finite-width contacts, pads and vias.
-netrows=[];turns=[];cycles=[];stubs=[];detours=[];duplicates=[];networks={};graphs={};splitgraphs={}
+netrows=[];turns=[];cycles=[];stubs=[];detours=[];duplicates=[];networks={};graphs={};splitgraphs={};path_ranking=[]
 for net in sorted({t['net'] for t in tracks}|{p['net'] for p in pads}):
  ts=[t for t in tracks if t['net']==net];ps=[p for p in pads if p['net']==net];vs=[v for v in vias if v['net']==net]
  if not ts:continue
@@ -106,6 +111,7 @@ for net in sorted({t['net'] for t in tracks}|{p['net'] for p in pads}):
   if G.has_edge(aa,cc):G[aa][cc]['uuids'].update(d['uuids']);G[aa][cc]['length']=min(G[aa][cc]['length'],d['length'])
   else:G.add_edge(aa,cc,**{**d,'uuids':set(d['uuids'])})
  graphs[net]=G;splitgraphs[net]=G0
+ path_ranking.extend(terminal_paths(net,G0,connect,ps,vs,sum(t['length'] for t in ts)))
  # Turning is measured only at unambiguous degree-2, same-layer, non-pad/non-via vertices.
  for n,d in G.nodes(data=True):
   if G.degree(n)!=2 or d['pins'] or d['via'] or len(d['raw'])!=1:continue
@@ -183,7 +189,7 @@ for net in sorted({t['net'] for t in tracks if 'USB5V' in t['net']}):
  for t in thin:
   close=sorted((p['geom'].distance(t['geom']),p['pin'],min(p['size'])) for p in pads if p['net']==net and t['layer'] in p['layers'])[:2]
   power_segments.append({**serial(t),'near_pads':close,'status':'candidate, necessity not approved'})
-write('nets.json',netrows);write('turns_ge90.json',turns);write('cycles.json',cycles);write('open_leaf_candidates.json',stubs);write('detours.json',sorted(detours,key=lambda x:-x['excess_mm']));write('duplicate_overlap.json',duplicates);write('pad_near.json',near);write('normal_short_edge_extensions.json',normal_extensions);write('pad_corridors.json',corridors);write('usb5v_widths.json',power);write('usb5v_thin_segments.json',power_segments)
+write('terminal_paths.json',{'method':'Shortest centre-to-centre 2D model over existing noded tracks plus straight pad/via/contact connectors. No saved-zone edges, via barrel length or pad current-flow solution. Centre copper distances included; compare legacy route_mm excluding pad copper separately. Octile bound applies to unconstrained 45-degree centre routes, not arbitrary pad contact shortcuts.', 'pairs':sorted(path_ranking,key=lambda x:-x.get('excess_mm',-1e9))});write('nets.json',netrows);write('turns_ge90.json',turns);write('cycles.json',cycles);write('open_leaf_candidates.json',stubs);write('detours.json',sorted(detours,key=lambda x:-x['excess_mm']));write('duplicate_overlap.json',duplicates);write('pad_near.json',near);write('normal_short_edge_extensions.json',normal_extensions);write('pad_corridors.json',corridors);write('usb5v_widths.json',power);write('usb5v_thin_segments.json',power_segments)
 with (OUT/'net_lengths.csv').open('w',encoding='utf-8-sig',newline='') as f:
  w=csv.DictWriter(f,fieldnames=list(netrows[0]));w.writeheader();w.writerows(netrows)
 summary={'baseline_commit':BASE,'source_sha256':START,'tracks':len(tracks),'vias':len(vias),'nets_with_tracks':len(netrows),'total_track_mm':round(sum(t['length'] for t in tracks),5),'turn_ge90':len(turns),'detour_pairs':len(detours),'detour_nets':len({q['net'] for q in detours}),'independent_cycles':len(cycles),'non_GND_cycles':sum(q['net']!='GND' for q in cycles),'leaf_candidates':len(stubs),'non_GND_leaf_candidates':sum(q['net']!='GND' for q in stubs),'duplicate_overlap_pairs':len(duplicates),'near_pad_track_pairs':len(near),'near_unique_tracks':len({q['track_uuid'] for q in near}),'corridor_track_pair_hits':len(corridors),'corridor_unique_tracks':len({q['uuid'] for q in corridors}),'usb5v':power,'graph_disconnected_non_GND':[r for r in netrows if r['net']!='GND' and r['graph_components_with_pads']>1]}
@@ -193,8 +199,10 @@ write('summary.json',summary);print(json.dumps(summary,ensure_ascii=False,indent
 chains=[['USB5V','J1.1','C1.1','C23.1','U1.40'],['USB5V','J1.1','C1.1','C18.1','U4.1'],['VPHY','FB1.2','C11.1','C9.1','U1.3'],['VPLL','FB2.2','C12.1','C10.1','U1.8'],['+3V3','U1.39','C2.1','C3.1','U1.12'],['+3V3','U1.39','C2.1','C4.1','U1.24'],['+3V3','U1.39','C2.1','C6.1','U1.46'],['+3V3','U1.39','C2.1','C16.1','U2.1'],['+3V3','U1.39','C2.1','C15.1','U5.8'],['VIO','U4.5','C19.1','C17.1','U2.16']]
 orders=[]
 for net,*pins in chains:
+ if net not in graphs:orders.append({'net':net,'expected':pins,'status':'not_applicable_net_absent'});continue
  G=graphs[net];pn={p:n for n,d in G.nodes(data=True) for p in d['pins']}
  if any(p not in pn for p in pins):orders.append({'expected':pins,'missing':[p for p in pins if p not in pn]});continue
+ if not nx.has_path(G,pn[pins[0]],pn[pins[-1]]):orders.append({'net':net,'expected':pins,'status':'no_track_path_zone_not_modelled'});continue
  pa=nx.shortest_path(G,pn[pins[0]],pn[pins[-1]],weight='length');actual=[p for n in pa for p in G.nodes[n]['pins']];seen=[p for p in actual if p in pins]
  orders.append({'net':net,'expected':pins,'actual_pins':actual,'in_order':all(p in seen for p in pins) and [seen.index(p) for p in pins]==sorted(seen.index(p) for p in pins),'trace_length_excluding_pad_copper_mm':sum(G[a][c]['length'] for a,c in zip(pa,pa[1:]))})
 write('power_order.json',orders)

@@ -6,6 +6,7 @@ from pathlib import Path
 ap=argparse.ArgumentParser(description=__doc__)
 for n in ('board','metrics','out','packages'):ap.add_argument('--'+n,type=Path,required=True)
 ap.add_argument('--assessments',type=Path)
+ap.add_argument('--conservative',action='store_true',help='Keep heuristic classifications as proposals and leave unreviewed candidates pending')
 a=ap.parse_args();sys.path.insert(0,str(a.packages))
 import pcbnew as k
 from shapely.geometry import Point,LineString,Polygon,box
@@ -20,7 +21,9 @@ def parts(g):
  return [p for c in getattr(g,'geoms',[]) for p in parts(c)]
 def poly(s):
  def ring(r):return [xy(r.CPoint(i)) for i in range(r.PointCount())]
- return unary_union([Polygon(ring(s.COutline(i)),[ring(s.CHole(i,j)) for j in range(s.HoleCount(i))]) for i in range(s.OutlineCount())])
+ shapes=[Polygon(ring(s.COutline(i)),[ring(s.CHole(i,j)) for j in range(s.HoleCount(i))]) for i in range(s.OutlineCount())]
+ # Match analyze_copper_style's saved-zone normalization exactly.
+ return unary_union([p if p.is_valid else p.buffer(0) for p in shapes])
 tracks=[];pads=[];vias=[];zones=[]
 for t in keep:
  r={'uuid':t.m_Uuid.AsString(),'net':t.GetNetname(),'at':xy(t.GetStart())}
@@ -45,9 +48,13 @@ for ln in L.values():
  zone=unary_union([z['g'] for z in zones if z['net']=='GND' and z['layer']==ln]);opened=zone.buffer(-.5,quad_segs=16).buffer(.5,quad_segs=16).intersection(zone)
  for p in parts(zone.difference(opened.buffer(.01))):
   if p.area<.02:continue
-  idx+=1;regions[idx]=p
+  idx+=1;regions[idx]=(ln,p)
 assert idx==len(m['narrow_ground'])
-rawregions=list(regions.values());regions={r['id']:min(rawregions,key=lambda p:sum(abs(u-v) for u,v in zip(p.bounds,r['bounds']))) for r in m['narrow_ground']}
+rawregions=list(regions.values());regions={}
+for r in m['narrow_ground']:
+ candidates=[(j,p) for j,(layer,p) in enumerate(rawregions) if layer==r['layer']]
+ j,p=min(candidates,key=lambda jp:sum(abs(u-v) for u,v in zip(jp[1].bounds,r['bounds']))+abs(jp[1].area-r['area_mm2']))
+ regions[r['id']]=p;rawregions.pop(j)
 T={t['uuid']:t for t in tracks};rows=[]
 def near(pt):return sorted(pads,key=lambda p:Point(pt).distance(p['g']))[:4]
 def row(kind,i,r):
@@ -117,19 +124,29 @@ for i,r in enumerate([q for q in m['acute_copper'] if q['scope']=='saved_copper'
  x=row('N',i,r);plan(x);x['reason']=f"銅箔内角{r['copper_interior_deg']:.2f}°、空隙側{360-r['copper_interior_deg']:.2f}°。凸角0件でも、この切込みは未解消。"
  x['evidence']={'void_angle_deg':round(360-r['copper_interior_deg'],3),'incident_edge_lengths_mm':r['edge_lengths_mm'],'source_scope':r['scope']}
  x['recommended']='関連ネットの分岐・引出しを作り直して空隙角を90°以上へ。GNDでは隣接配線との間の突起を切除するか帰路幅を確保し、切込みを残さない。'
+# All networks; historical VIO conclusions must come from explicit assessments.
+for i,q in enumerate(m['route_geometry_details']['cycles'],1):
+ pts=q['points'];uuids=q['uuids'];layers=sorted({T[u]['layer'] for u in uuids})
+ r={'net':q['net'],'layer':layers[0],'at':[sum(p[0] for p in pts)/len(pts),sum(p[1] for p in pts)/len(pts)],'bounds':[min(p[0] for p in pts),min(p[1] for p in pts),max(p[0] for p in pts),max(p[1] for p in pts)],'uuids':uuids}
+ x=row('V',i,r);plan(x);x['reason']='接続グラフの閉路候補。GND・電源の並列経路、補強、ゾーンとの関係を確認してから必要性を評価する。';x['evidence']={**q,'layers':layers};x['class']='判定保留'
+for i,q in enumerate(m['route_geometry_details']['duplicate_overlap'],1):
+ bd=q['bounds'];r={'net':q['net'],'layer':L[q['layer']],'at':[(bd[0]+bd[2])/2,(bd[1]+bd[3])/2],'bounds':bd,'uuids':q['uuids']}
+ x=row('D',i,r);plan(x);x['reason']=f"同一ネット・同一層の中心線が{q['overlap_mm']:.4f}mm重なる。線幅補強と冗長重複を実銅箔で区別する。";x['evidence']=q;x['class']='判定保留'
+for r in m.get('supplement_records',[]):
+ x=row(r['kind'],0,r);x['id']=r['id'];plan(x);x['class']='判定保留';x['reason']=r['reason'];x['evidence']=r['evidence'];x['recommended']='実銅箔・接続先・他層を照合して判断する。候補数だけでは修正／例外と確定しない。';x['relaxation']='調査のみ。変更承認を意味しない。'
 assessments=json.loads(a.assessments.read_text(encoding='utf-8')) if a.assessments else {'overrides':{}}
 if a.assessments:assert assessments['source_sha256']==start
+unknown=set(assessments['overrides'])-{x['id'] for x in rows}
+if unknown:raise ValueError('Unknown assessment IDs: '+str(sorted(unknown)))
 for x in rows:
+ if a.conservative:
+  x['proposed_class']=x['class'];x['class']='判定保留'
+  x['reason']='自動抽出・未判定。仮説: '+x['reason']
  override=assessments['overrides'].get(x['id'],{})
+ if override and (override.get('class') not in ('要修正','合理的な例外','誤検出','判定保留') or not override.get('reason')):raise ValueError('Assessment needs a valid class and reason')
  x['evidence'].update(override.get('evidence_add',{}))
- x.update({key:value for key,value in override.items() if key!='evidence_add'})
-# Loop and overlap of VIO are separate findings, linked to the historical R-0030 review.
-for i,q in enumerate([q for q in m['route_geometry_details']['cycles'] if q['net']=='VIO'],1):
- pts=q['points'];r={'net':'VIO','layer':'F.Cu','at':[sum(p[0] for p in pts)/len(pts),sum(p[1] for p in pts)/len(pts)],'bounds':[min(p[0] for p in pts),min(p[1] for p in pts),max(p[0] for p in pts),max(p[1] for p in pts)],'uuids':q['uuids']}
- x=row('V',i,r);plan(x);x['reason']='R-0030承認版では存在せず、J2/J3配置変更後から現れるVIO並列閉路。電流・帰路上の必要性は記録されておらず、木構造への再配線対象。';x['evidence']=q;x['recommended']='U4.5→C19.1→C17.1→U2.16を幹線とし、SW3/R7/R11/R12への分岐を端子起点で整理。閉路の一辺だけの撤去で済ませず、C19バイパス経路と重複を一緒に解消する。'
-for i,q in enumerate([q for q in m['route_geometry_details']['duplicate_overlap'] if q['net']=='VIO'],1):
- bd=q['bounds'];r={'net':'VIO','layer':'F.Cu','at':[(bd[0]+bd[2])/2,(bd[1]+bd[3])/2],'bounds':bd,'uuids':q['uuids']}
- x=row('D',i,r);plan(x);x['reason']='同一直線上のVIO配線が0.25mm重なる。独立した電流経路を増やさず、幾何学的な重複である。';x['evidence']=q;x['recommended']='VIO全体の木構造化と同時に重複線分を統合。パッド接続・電源容量の順序を再検証する。'
+ x.update({key:value for key,value in override.items() if key in ('class','reason','recommended','relaxation')})
+ x['assessment_source']='analyst' if override else 'heuristic proposal'
 # Plans include exact network members and nearby non-net obstacles, never automatic authorization.
 for x in rows:
  if x['class']=='誤検出':x['relaxation']='本候補単独の保護緩和は不要。別項目による同一ネットの再配線時に追従する。'
@@ -168,15 +185,15 @@ def render(x,w=480):
  q=cv(pt);d.ellipse((q[0]-7,q[1]-7,q[0]+7,q[1]+7),outline='cyan',width=2)
  d.rectangle((0,0,w,47),fill=(9,14,19));d.text((8,4),x['id']+' '+x['net']+' '+x['layer'],font=large,fill='white');d.text((8,25),f'X {pt[0]:.4f} Y {pt[1]:.4f} mm | span {span:.2f} mm',font=font,fill='white')
  return im
-summary={kind:dict(collections.Counter(x['class'] for x in rows if x['kind']==kind)) for kind in ['P','B','G','N','V','D']}
+summary={kind:dict(collections.Counter(x['class'] for x in rows if x['kind']==kind)) for kind in sorted({x['kind'] for x in rows})}
 plans=[]
 for net in sorted({x['net'] for x in rows if x['class']=='要修正'}):
  rr=[x for x in rows if x['net']==net and x['class']=='要修正'];ts=[t for t in tracks if t['net']==net]
  plans.append({'net':net,'candidate_ids':[x['id'] for x in rr],'pins':sorted({p['pin'] for p in pads if p['net']==net}),'track_count':len(ts),'track_length_mm':round(sum(t['line'].length for t in ts),5),'track_uuids':[t['uuid'] for t in ts],'via_uuids':[v['uuid'] for v in vias if v['net']==net],'adjacent_nets':sorted({n for x in rr for n in x['affected_adjacent_nets']}),'recommended':rr[0]['recommended'],'relaxation':rr[0]['relaxation']})
-result={'source_sha256':start,'counts':summary,'classification_status':'Analyst proposal; rational exceptions are not human-approved. Ambiguous candidates conservatively remain repair-required.','records':rows,'network_plans':plans,'analyst_assessments':assessments}
+result={'source_sha256':start,'counts':summary,'classification_status':'Analyst proposal; rational exceptions are not human-approved. Unreviewed items remain pending in conservative mode; not an approval or electrical verdict.','records':rows,'network_plans':plans,'analyst_assessments':assessments}
 (a.out/'classification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
 # Single self-contained searchable dossier avoids a file per finding.
-head='''<!doctype html><html lang="ja"><meta charset="utf-8"><title>A-2 候補分類</title><style>body{font:15px system-ui;background:#f5f6f8;color:#17202a;margin:20px}header{position:sticky;top:0;background:#fff;padding:12px;z-index:1}article{background:white;border:1px solid #ccd3db;border-radius:6px;padding:14px;margin:12px 0;display:grid;grid-template-columns:480px 1fr;gap:18px}img{width:480px;max-width:100%}h2{margin:0 0 10px}p{line-height:1.6}input,select{padding:8px;margin:4px}code{overflow-wrap:anywhere}a{color:#075ca8}</style><header><h1>A-2 配線・GND候補の再分類</h1><p>読取解析。黄線＝対象線分、紫輪郭＝GND候補、青丸＝座標。例外は技術提案でありユーザー承認待ち。類似箇所は重複計数を含む。</p><input id="q" placeholder="ID / ネット / 部品 / 座標"><select id="c"><option value="">全分類</option><option>要修正</option><option>合理的な例外</option><option>誤検出</option></select><span id="count"></span></header>'''
+head='''<!doctype html><html lang="ja"><meta charset="utf-8"><title>A-2 候補分類</title><style>body{font:15px system-ui;background:#f5f6f8;color:#17202a;margin:20px}header{position:sticky;top:0;background:#fff;padding:12px;z-index:1}article{background:white;border:1px solid #ccd3db;border-radius:6px;padding:14px;margin:12px 0;display:grid;grid-template-columns:480px 1fr;gap:18px}img{width:480px;max-width:100%}h2{margin:0 0 10px}p{line-height:1.6}input,select{padding:8px;margin:4px}code{overflow-wrap:anywhere}a{color:#075ca8}</style><header><h1>A-2 配線・GND候補の再分類</h1><p>読取解析。黄線＝対象線分、紫輪郭＝GND候補、青丸＝座標。例外は技術提案でありユーザー承認待ち。類似箇所は重複計数を含む。</p><input id="q" placeholder="ID / ネット / 部品 / 座標"><select id="c"><option value="">全分類</option><option>要修正</option><option>合理的な例外</option><option>誤検出</option><option>判定保留</option></select><span id="count"></span></header>'''
 out=[head];esc=lambda v:html.escape(str(v))
 for x in rows:
  im=render(x);buf=io.BytesIO();im.save(buf,format='PNG');encoded=base64.b64encode(buf.getvalue()).decode()
@@ -185,7 +202,7 @@ for x in rows:
 out.append('''<script>function filter(){let q=document.getElementById('q').value.toLowerCase(),c=document.getElementById('c').value,n=0;document.querySelectorAll('article').forEach(e=>{let yes=(!c||e.dataset.cat===c)&&e.dataset.search.toLowerCase().includes(q);e.style.display=yes?'grid':'none';if(yes)n++});document.getElementById('count').textContent=n+' 件'}document.getElementById('q').oninput=filter;document.getElementById('c').onchange=filter;filter();</script></html>''')
 (a.out/'inspection.html').write_text(''.join(out),encoding='utf-8')
 # Contact sheets only in temporary output for analyst visual review.
-for kind in ['P','B','G','N','V','D']:
+for kind in sorted({x['kind'] for x in rows}):
  rr=[x for x in rows if x['kind']==kind]
  for startidx in range(0,len(rr),24):
   batch=rr[startidx:startidx+24];ims=[render(x,320) for x in batch];sheet=Image.new('RGB',(1280,287*math.ceil(len(batch)/4)),(240,240,240))

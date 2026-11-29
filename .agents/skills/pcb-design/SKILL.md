@@ -1,8 +1,8 @@
 ---
 name: pcb-design
-description: "Develop PCB placement and routing methods from human CAD demonstrations, explain design decisions, and practice approved methods independently. Use for PCB layout know-how, demonstration analysis, reproduction and transfer tests; not for schematic styling or review bookkeeping alone."
+description: "Develop PCB placement and routing methods from human CAD demonstrations, explain design decisions, and practice approved methods independently. Use for PCB layout know-how, whole-board quality reviews, demonstration analysis, reproduction and transfer tests; not for schematic styling or review bookkeeping alone."
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # PCB設計ノウハウの抽出と実践
@@ -70,3 +70,13 @@ metadata:
 **検証と完了条件**。部品・端子・ネット整合、保護配置、ERC・DRC・未配線を確認し、ネット別の層切替数・配線長・幅と、分岐の空隙・重複・パッド入口を前後比較する。DRC後も表裏と局所画像を確認する。件数の減少だけで完了にせず、対象範囲の要修正箇所、残すビアの理由、別件の残課題を示す。判定範囲はレビュー台帳へ記録する。
 
 **適用の限界**。前面優先、ビア数、線幅、部品移動量、サーマル本数を固定値として他基板へ移さない。層構成・帰路・部品形状・電流条件に合わせて選ぶ。今回のGND仕上げとサーマル1本の条件を、検証済みの汎用GND設計手法に含めない。次の評価は未修正の類似箇所へこの手順から独立に経路を考案し、結果と手法の人間判定を得ることで行う。
+
+## 暫定手法 BOARD-QUALITY-REVIEW v0.1 — 全基板の検出と評価
+
+局所修正でも全基板を読み取り走査し、対象外への影響を確認する。[全基板レビュー手順](references/board-quality-review.md)を読み、既存の銅箔・接続グラフ検査とビア中心検査を組み合わせる。検出、CAD形状との照合、修正案、修正、再検証、人間判定を分ける。今回の承認範囲外は自動修正しない。
+
+検出候補と不良を区別し、要修正・合理的な例外案（未承認）・誤検出・判定保留の理由を残す。全候補、走査母数、未走査・失敗、CADハッシュ、ツール版を固定`metrics.json`へ集約する。件数減少やDRCだけで完了とせず、修正対象の要修正残件0と未承認例外・未走査範囲を確認する。
+
+R-0044の[パッド出口・分岐・ビア中心接続の実演](../../../docs/reviews/history.md#r0044-human-demonstration)も参照する。出口の直線部を固定長にせず、パッドと接続先の関係から45°区間を考える。中心に達する1本だけでビア全体を合格にせず、別枝を調べる。一方、中心を通る線分や、通常の曲げから中心へ続く線分を欠陥に数えない。
+
+状態は暫定。A-2固定版での検査実装・参照箇所との照合は[統合検証記録](../../../docs/reviews/history.md#board-quality-integration)に残す。ユーザーが承認したR-0045〜R-0047の修正結果と、検査法の網羅性・他基板への汎用性は別に評価する。

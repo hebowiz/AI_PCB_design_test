@@ -67,3 +67,5 @@ A-2の新規レビューは[固定保存方式](docs/review_artifacts.md)を適�
 ## PCB設計ノウハウの伝承
 
 人間のCAD修正実演、配置・配線の判断の分析、承認された手法の独立実践には`.agents/skills/pcb-design/SKILL.md`を自動適用する。運用は`docs/reviews/README.md`、環境は`docs/design_workspaces.md`を正本とする。人間の発言・CADの事実・AIの解釈を区別し、解釈と実践方針の承認後に修正する。基板修正のOKとノウハウのOKを分け、未検証の手法は暫定とする。設計Worktree内の古いスキルだけで判断しない。
+
+PCB全体の配線品質調査、検査機構の整備、局所修正後の全体回帰確認にも`pcb-design`を自動適用する。BOARD-QUALITY-REVIEWの検出・CAD照合・判定手順に従い、候補を自動的に不良／合格へ変換しない。

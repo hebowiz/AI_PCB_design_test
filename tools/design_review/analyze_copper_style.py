@@ -12,6 +12,7 @@ def main():
     args=ap.parse_args()
     if args.packages: sys.path.insert(0,str(args.packages))
     import pcbnew as k
+    from audit_via_center import validate_board
     import shapely
     import networkx as nx
     from shapely.geometry import Point,LineString,Polygon,box
@@ -20,7 +21,7 @@ def main():
     from PIL import Image,ImageDraw,ImageFont
     args.out.mkdir(parents=True,exist_ok=True)
     initial=hashlib.sha256(args.board.read_bytes()).hexdigest()
-    b=k.LoadBoard(str(args.board));tracks=[];vias=[];pads=[];zones=[]
+    b=k.LoadBoard(str(args.board));validate_board(b,k);tracks=[];vias=[];pads=[];zones=[]
     xy=lambda q:(round(k.ToMM(q.x),6),round(k.ToMM(q.y),6))
     uid=lambda q:q.m_Uuid.AsString()
     layers=[k.F_Cu,k.B_Cu];ln={k.F_Cu:'F.Cu',k.B_Cu:'B.Cu'}
