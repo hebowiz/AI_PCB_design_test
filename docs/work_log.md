@@ -1060,3 +1060,17 @@ mainのdesign-workspace-managementを適用し、最新originの取得、祖先�
 
 管理文書はdocs/design_workspaces.mdと本ログを更新。設計の再生成、mainへの設計マージ、レビュー判定の変更は行っていない。ERC・DRCは今回再実行しておらず、保留中の品質課題は引き続き未解決として扱う。
 PCB読込結果は部品58個、配線・ビア合計673個、ゾーン6個、板厚1.6mm。日本語の追記をyomiyasuで点検した。リンターは複数ファイル指定で引数エラーとなり、1ファイルずつ再実行して成功した。既存記録の表現は保持した。
+
+## 2026-11-29 17:47 JST — A-2候補の分類・作業範囲への整理
+
+目的：保留候補を人間への全件判定依頼にせず、Codexが調査・分類して対応案へまとめる。mainのpcb-design v0.4.0、design-review-records、固定成果物規約を使用。日本語の最終点検にyomiyasuを適用した。
+
+実施：git fetch origin、状態・Worktree確認、既存metricsと候補画像の読取、audit_via_center.load_geometryを利用した保存銅箔照合、organize_review_candidates.pyによるIDを保持した分類・グループ化。新規ツールは--board/--metrics/--inspection/--decisions/--outを明示し、CADコピーと試行出力をOS一時領域へ置いた。判断JSONは最終metricsのcandidate_triage.decisionsへ埋め込み、事例別ファイルを追加しない。
+
+結果：558表示を7作業範囲・1例外方針・1除外欄へ集約。要修正77、例外案147、誤検出113、保留221。詳細・代表画像・根拠はinspection.html、原測定と判断はmetrics.json。保留にはCodexの追加調査を割り当て、既存47件の台帳・判定は保持した。
+
+検証：unittestの保全テスト6件、全ID・一意な割当・全リンク、原copper/routes/via_center/integration_validation配列の不変、CAD73ファイルのSHA256、manifest入出力ハッシュとgit diff --checkに合格。全STの端点接触、サーマル例外から明示配線を分離したことを照合。PCB・回路図を保存せず、固定Workspace・人間/AI実演環境・mainの既存設定変更を保護した。
+
+エラー・修正：一時のPython置換文で改行の引用が崩れたため、三重引用へ直して再実行した。途中案ではサーマル根元に明示配線が触れる14点を含めたが、CAD銅箔照合で分離し、3点を要修正・11点を追加調査へ戻した。ブラウザ操作はfile URL禁止で拒否されたため、迂回せずHTMLの静的構造・リンクと埋込画像を検査した。実ブラウザの表示・操作は未検証。
+
+変更：共通ツール2点とREADME、docs/reviews/history.md、discussion_log.md、decision_log.md、本ログ。専用ブランチではreports/currentのREADME・inspection・metrics・manifest・preservationだけを更新。共通ツール29699bb27ff289f120f86620a7da8756162fc57f、成果物148b41b02238f683ea55cabb24a91b6b96e97e7fをpush済み。新しいPCB修正、ERC/DRC再実行、設計ブランチのmainへのマージ、スキルの変更は行っていない。
