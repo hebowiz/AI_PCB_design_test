@@ -131,3 +131,9 @@ Codexは個別IDの受付時に共通修正前SHAを固定する。初回事例�
 AI実践の開始直前に、AI側CADが当該事例の修正前SHAと一致することを確認する。人間の修正済みCADやパッチをAI側へコピーしない。次事例の共通基準に過去の承認済み成果を採用する場合は、その選択を明記する。
 
 比較成果物はAI側の`reports/current/`へ固定名で保存し、人間側の実演CADを書き換えない。管理文書・スキルはmainを正本とし、設計側へ取り込まない。従来の`A-2`への反映は、これまでどおり別途依頼・承認と保全確認を経て行う。
+
+## 2026-11-29 17:21 JST — チェック用Workspaceの更新
+
+ユーザー承認により未コミットのプロジェクト設定を破棄し、workspace/a2-activeをca191ab2a900714d53f7ab0eb8984b58f3af7ef8から793aa3fe76aa1b4192c1018d42caf61b0d05ebdaへfast-forwardした。CADは自律修正31e1be5e274ccafeecc9641bf3875dac9a8533d0、後続コミットは検査成果物の更新である。
+
+KiCadで開くファイルはD:/Documents/KiCad/10.0/projects/99_AI_PCB_design_test/workspaces/A-2/01_New_Design/kicad_direct/a2_usb_uart.kicad_pro。CAD4ファイルのGit blobとmanifestのPCBハッシュを照合し、KiCad APIでPCBの読込を確認した。mainの未コミット設定、.history/7ファイル、人間・AI用Workspaceを保持した。照合結果はローカルのworkspaces/update_A-2_latest.jsonに保存した。今回の更新で既存の保留判定は変更していない。

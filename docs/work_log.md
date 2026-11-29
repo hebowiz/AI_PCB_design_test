@@ -1051,3 +1051,12 @@ R-0036〜R-0040の承認済み再配線に伴い、比較ツールへ`--allow-mo
 変更ファイルはmainの共通ツール・スキル・AGENTS・説明書・本ログと議論／判断／固定履歴。設計側はreports/currentのみ。`run_board_quality.py`、21テスト、添付7テスト、KiCad PDF出力、`render_review_pdf.py`、スキルvalidator、yomiyasu、`check_layout.py`、manifestハッシュ照合、`git diff --check`を実施した。最新の画像一覧には入力版と中心線・保存端点も表示する。
 
 設計73ファイル不変、既存台帳47件・15列と全判定不変、mainの未コミットプロジェクト編集不変を確認。試行で発生した一時領域のアクセス制限は権限指定で解消し、別保存先の既存データは変更していない。新たな回路・PCB・製造データ変更、Workspace更新、例外承認は行っていない。検出漏れ／誤検出の評価範囲とGND等の未判定範囲は[固定履歴](reviews/history.md#board-quality-integration)に集約した。
+
+## 2026-11-29 17:21 JST — チェック用Workspaceの最新CADへの更新
+
+ユーザーの更新依頼と未コミット設定の破棄承認に従い、workspaces/A-2のプロジェクト設定だけをgit restore --source=HEAD --worktreeで戻し、workspace/a2-activeをca191ab2a900714d53f7ab0eb8984b58f3af7ef8から793aa3fe76aa1b4192c1018d42caf61b0d05ebdaへgit merge --ff-onlyで更新した。更新先はcodex/a2-review-tools-validationで、CADソースは承認された自律修正31e1be5e274ccafeecc9641bf3875dac9a8533d0。後続変更は検査成果物のみである。
+
+mainのdesign-workspace-managementを適用し、最新originの取得、祖先関係、保存済み差分、PCB・回路図エディタの停止を確認した。更新後のpro/sch/pcb/druは対象Git blobと一致し、PCBのSHA256はreports/current/manifest.jsonの入力ハッシュと一致した。KiCad APIで保存せずPCBを読み込んだ。mainの未コミット設定と.history/7ファイルはハッシュを維持し、人間・AI用WorkspaceのHEADも不変。ローカル照合結果はworkspaces/update_A-2_latest.jsonに保存した。
+
+管理文書はdocs/design_workspaces.mdと本ログを更新。設計の再生成、mainへの設計マージ、レビュー判定の変更は行っていない。ERC・DRCは今回再実行しておらず、保留中の品質課題は引き続き未解決として扱う。
+PCB読込結果は部品58個、配線・ビア合計673個、ゾーン6個、板厚1.6mm。日本語の追記をyomiyasuで点検した。リンターは複数ファイル指定で引数エラーとなり、1ファイルずつ再実行して成功した。既存記録の表現は保持した。
