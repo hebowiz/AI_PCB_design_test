@@ -1,8 +1,6 @@
 {
-  "source_commit": "31e1be5e274ccafeecc9641bf3875dac9a8533d0",
-  "base_artifact_commit": "ebd0ccd62d5cbeadd0503c9d98b44c14e7212ada",
-  "all_design_files_identical": true,
-  "design_files_checked": 73,
+  "base_commit": "793aa3fe76aa1b4192c1018d42caf61b0d05ebda",
+  "scope": "All tracked kicad_direct files except reports; unchanged",
   "before": {
     "01_New_Design/kicad_direct/.gitattributes": "35f4e0d730979a096896638a1cc85bd08c2ef2dde1fe1c6d4e99209fac52c49f",
     "01_New_Design/kicad_direct/.gitignore": "39ea7ce46fa41ae0351dad12aa749c4c4f01e4e51c54a03efa20efc238bac34b",
@@ -153,9 +151,8 @@
     "01_New_Design/kicad_direct/scripts/verify.py": "04ca7637b6e35e5375b0447c06b676b18af1182592f33f81b15c2a6b4394ee62",
     "01_New_Design/kicad_direct/sym-lib-table": "22146f0ee477955b927778f890a14c0d61f926052582d3ecfb2414cdf3a2d03a"
   },
-  "main_existing_project_edit_preserved": true,
-  "main_existing_project_sha256": "e5b768239d2eb761331199dc0d3ef02ef9c2289797037a22e0de9d5ca595767d",
-  "review_register_sha256": "14aab7c28642b8d9e61d453bf1a6b7c0b8dfee510d16802296259443b24fc045",
-  "board_modified": false,
-  "zone_refilled": false
+  "all_equal": true,
+  "files": 73,
+  "cad_modified": false,
+  "workspace_modified": false
 }
