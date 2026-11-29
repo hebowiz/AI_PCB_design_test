@@ -1,19 +1,2431 @@
 {
-  "protected": {
-    "main": {
+  "geometry": {
+    "before_sha256": "2e0e9b60e7b7caf43491cf23615f4b815cb9a1b7af6e1dd759a068de28e86f99",
+    "after_sha256": "eef58ad17f03ac075425f6b5133dc9b931cc68bc466c130e05bc7dc19c05c938",
+    "checks": {
+      "footprints_and_pads_unchanged": false,
+      "electrical_and_local_pad_geometry_unchanged": true,
+      "only_authorized_placements_changed": true,
+      "edge_unchanged": true,
+      "rule_areas_unchanged": true,
+      "thickness_1_6mm": true,
+      "two_layers": true,
+      "protected_usb_crystal_routes_unchanged": true,
+      "no_new_reference_loss": true,
+      "via_dimensions": true,
+      "no_non45_segments": true,
+      "all_ic_pad_exits_short_edge_center": true
+    },
+    "authorized_moves": [
+      "C22"
+    ],
+    "placement_changes": [
+      {
+        "ref": "C22",
+        "before": {
+          "position": [
+            114.5,
+            122.4
+          ],
+          "angle": 90.0
+        },
+        "after": {
+          "position": [
+            114.7,
+            121.89
+          ],
+          "angle": 0.0
+        },
+        "authorized": true
+      }
+    ],
+    "footprint_count": 58,
+    "pad_count": 218,
+    "reference_coverage": [
+      {
+        "net": "/USB_D+",
+        "signal_layer": "F.Cu",
+        "new_reference_loss_over_2um_mm2": 0.0,
+        "before_unreferenced_mm2": 0.09771257004971504,
+        "after_unreferenced_mm2": 0.09771257004971504
+      },
+      {
+        "net": "/USB_D+",
+        "signal_layer": "B.Cu",
+        "new_reference_loss_over_2um_mm2": 0.0,
+        "before_unreferenced_mm2": 0.0,
+        "after_unreferenced_mm2": 0.0
+      },
+      {
+        "net": "/USB_D-",
+        "signal_layer": "F.Cu",
+        "new_reference_loss_over_2um_mm2": 0.0,
+        "before_unreferenced_mm2": 0.43570631030568374,
+        "after_unreferenced_mm2": 0.43570631030568374
+      },
+      {
+        "net": "/USB_D-",
+        "signal_layer": "B.Cu",
+        "new_reference_loss_over_2um_mm2": 0.0,
+        "before_unreferenced_mm2": 0.4394853334830877,
+        "after_unreferenced_mm2": 0.4394853334830877
+      },
+      {
+        "net": "/XTAL_IN",
+        "signal_layer": "F.Cu",
+        "new_reference_loss_over_2um_mm2": 0.0,
+        "before_unreferenced_mm2": 0.0,
+        "after_unreferenced_mm2": 0.0
+      },
+      {
+        "net": "/XTAL_IN",
+        "signal_layer": "B.Cu",
+        "new_reference_loss_over_2um_mm2": 0.0,
+        "before_unreferenced_mm2": 0.0,
+        "after_unreferenced_mm2": 0.0
+      },
+      {
+        "net": "/XTAL_OUT",
+        "signal_layer": "F.Cu",
+        "new_reference_loss_over_2um_mm2": 0.0,
+        "before_unreferenced_mm2": 0.0,
+        "after_unreferenced_mm2": 0.0
+      },
+      {
+        "net": "/XTAL_OUT",
+        "signal_layer": "B.Cu",
+        "new_reference_loss_over_2um_mm2": 0.0,
+        "before_unreferenced_mm2": 0.0,
+        "after_unreferenced_mm2": 0.0
+      }
+    ],
+    "ic_escape_before": [
+      {
+        "pin": "U4.1",
+        "uuid": "5b7d73b6-ebd9-45bc-8e50-f660751569ec",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U4.3",
+        "uuid": "ee8c28a6-0d96-4012-8e1e-70628b75b07f",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U4.4",
+        "uuid": "a2efaa5b-df64-4227-b513-b0539fdef63f",
+        "short_edge": true,
+        "offset_mm": -1e-06,
+        "ok": true
+      },
+      {
+        "pin": "U4.5",
+        "uuid": "10fb18f4-4c81-4f31-aff8-dd4f9d7805d0",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U2.1",
+        "uuid": "97c1d17d-17a3-4dad-ad73-3a66cf631c7a",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U2.2",
+        "uuid": "f22d63a7-af9c-4a21-846e-9305488084eb",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U2.3",
+        "uuid": "663094aa-109c-4172-ab05-0efb0ad314c7",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U2.4",
+        "uuid": "8f97fe3e-8213-4622-8afc-a692bed6eb0b",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U2.5",
+        "uuid": "2febe44c-3781-43a7-8705-a91721d14f6b",
+        "short_edge": true,
+        "offset_mm": -1e-06,
+        "ok": true
+      },
+      {
+        "pin": "U2.6",
+        "uuid": "161c2b55-9290-4b77-88af-a5ab8757cc8c",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U2.7",
+        "uuid": "bb948273-f608-4730-8742-0c50bfb4fe28",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U2.9",
+        "uuid": "66ebd171-e69c-4c6b-b072-3a8edef028a2",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U2.9",
+        "uuid": "a8108dab-b8c5-4a7f-a103-1868960436d4",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U2.10",
+        "uuid": "5f0bcf13-8380-4812-ba61-d9678f973b2c",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U2.11",
+        "uuid": "febb9a41-c20a-4188-af26-314da01d0d6e",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U2.12",
+        "uuid": "810e5605-fab1-437f-becf-27cec69b55a8",
+        "short_edge": true,
+        "offset_mm": -2e-06,
+        "ok": true
+      },
+      {
+        "pin": "U2.13",
+        "uuid": "c1228ab4-9435-41bf-b928-7b9cb972b4b2",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U2.14",
+        "uuid": "fac34042-dbcc-42f5-bd33-11cee443b7ef",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U2.15",
+        "uuid": "056e5d44-d247-46b2-a78c-de88adb94f4b",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U2.16",
+        "uuid": "95630730-0645-4a38-a646-83efeeea3ac8",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.1",
+        "uuid": "c9003e4f-9107-47ee-b135-7c5cf22aa9ab",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.2",
+        "uuid": "83244741-44d0-4148-a579-8f7f67b7266d",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.3",
+        "uuid": "c9260cd6-1c7f-49d8-bc8e-54931de83349",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.4",
+        "uuid": "a449a25f-21cd-422e-8d99-743187a00d8f",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.5",
+        "uuid": "eba72195-5d17-4a0e-b789-1462eba68ebb",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.6",
+        "uuid": "8788637b-c492-4998-a54b-adf894215b86",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.7",
+        "uuid": "d8967357-af75-493f-8352-6656e49e540f",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.8",
+        "uuid": "7a6fe56c-78e0-47e8-836b-df6002a8b7fd",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.9",
+        "uuid": "89cfd120-c289-40ec-a94d-6746bd547e13",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.10",
+        "uuid": "93adfa87-596e-49af-b836-37d07c35669c",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.11",
+        "uuid": "b21c9183-3141-499d-829a-873a46f0aac9",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.12",
+        "uuid": "c8b24828-af5e-4545-a798-3017879e2d0a",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.13",
+        "uuid": "29356027-91b7-4e78-be2d-adee670690a2",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.14",
+        "uuid": "dcc6fea1-58e6-413a-be90-6eeef59eb0ed",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.15",
+        "uuid": "45f9ef68-45db-4c47-8d55-f7101a3d7c0f",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.16",
+        "uuid": "9d300110-f575-49b0-bc43-a2ea5f16cab5",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.22",
+        "uuid": "403c947d-90ad-4e9a-b15d-07379f7f024a",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.23",
+        "uuid": "f4e67f7e-04db-4b6e-a9b9-260ae94a3173",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.24",
+        "uuid": "5617ebc4-c2ac-4745-8db5-0b3e6d353737",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.27",
+        "uuid": "2bd8f8c1-455f-49be-8366-c5e419d4524d",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.28",
+        "uuid": "0b08e1fb-1ae3-43ba-af18-c1b35a6867e6",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.32",
+        "uuid": "cfbf079b-0aa3-42e2-a79f-5af82367b1b6",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.34",
+        "uuid": "8fb3bb93-db65-4bdf-8043-c4a57749f5bc",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.35",
+        "uuid": "052dc5e1-8113-4a3d-b490-9c626a430f7a",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.36",
+        "uuid": "dca305f0-170e-44bf-98c2-f720dc29c5d0",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.37",
+        "uuid": "5c71a711-5a3c-4f03-85e9-bd71f8b9c959",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.38",
+        "uuid": "fbdc415b-c95c-4bfc-bd03-195010384376",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.39",
+        "uuid": "da0e21b7-2ca5-45df-b75a-6bec65d0f535",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.40",
+        "uuid": "9a0c0b66-236f-4f70-8a21-bd5c76a20ed9",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.41",
+        "uuid": "3ea4e081-add6-4e4e-94fa-a76758bf1bcd",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.42",
+        "uuid": "8105ac8c-f251-4ea6-9358-f16dad382450",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.43",
+        "uuid": "7aed88ba-b7f6-4c2c-8129-c0e52a44f25b",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.44",
+        "uuid": "f6627835-e16c-40f6-8f07-6218832aeec0",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.45",
+        "uuid": "ae573132-91d2-4257-8238-a989074b2a63",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.46",
+        "uuid": "2881fd30-a9be-4a09-b8c0-c2b4eff96030",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.47",
+        "uuid": "46a8297c-3a71-405e-b319-ba7e171089ab",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.48",
+        "uuid": "7b639213-6371-4a26-9ad5-3a5575537a37",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U5.1",
+        "uuid": "45d6eb7d-5bcf-43d7-82db-f084ad1429b6",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U5.2",
+        "uuid": "3ea3482f-908e-4497-8e41-a5eef3f97728",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U5.3",
+        "uuid": "73fd1e55-8476-407b-9955-940977a797cd",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U5.4",
+        "uuid": "c09ef03c-5c71-4bec-a5b9-7783a53406fb",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U5.5",
+        "uuid": "baebe68a-3d9f-4cfb-b93c-35831fc23e5a",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U5.8",
+        "uuid": "01e2c207-0024-4deb-b3c8-f9eb145f3fc2",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      }
+    ],
+    "ic_escape_after": [
+      {
+        "pin": "U4.1",
+        "uuid": "5b7d73b6-ebd9-45bc-8e50-f660751569ec",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U4.3",
+        "uuid": "ee8c28a6-0d96-4012-8e1e-70628b75b07f",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U4.4",
+        "uuid": "a2efaa5b-df64-4227-b513-b0539fdef63f",
+        "short_edge": true,
+        "offset_mm": -1e-06,
+        "ok": true
+      },
+      {
+        "pin": "U4.5",
+        "uuid": "10fb18f4-4c81-4f31-aff8-dd4f9d7805d0",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U2.1",
+        "uuid": "97c1d17d-17a3-4dad-ad73-3a66cf631c7a",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U2.2",
+        "uuid": "f22d63a7-af9c-4a21-846e-9305488084eb",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U2.3",
+        "uuid": "663094aa-109c-4172-ab05-0efb0ad314c7",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U2.4",
+        "uuid": "8f97fe3e-8213-4622-8afc-a692bed6eb0b",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U2.5",
+        "uuid": "2febe44c-3781-43a7-8705-a91721d14f6b",
+        "short_edge": true,
+        "offset_mm": -1e-06,
+        "ok": true
+      },
+      {
+        "pin": "U2.6",
+        "uuid": "161c2b55-9290-4b77-88af-a5ab8757cc8c",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U2.7",
+        "uuid": "bb948273-f608-4730-8742-0c50bfb4fe28",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U2.9",
+        "uuid": "66ebd171-e69c-4c6b-b072-3a8edef028a2",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U2.9",
+        "uuid": "a8108dab-b8c5-4a7f-a103-1868960436d4",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U2.10",
+        "uuid": "5f0bcf13-8380-4812-ba61-d9678f973b2c",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U2.11",
+        "uuid": "febb9a41-c20a-4188-af26-314da01d0d6e",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U2.12",
+        "uuid": "810e5605-fab1-437f-becf-27cec69b55a8",
+        "short_edge": true,
+        "offset_mm": -2e-06,
+        "ok": true
+      },
+      {
+        "pin": "U2.13",
+        "uuid": "c1228ab4-9435-41bf-b928-7b9cb972b4b2",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U2.14",
+        "uuid": "fac34042-dbcc-42f5-bd33-11cee443b7ef",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U2.15",
+        "uuid": "056e5d44-d247-46b2-a78c-de88adb94f4b",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U2.16",
+        "uuid": "95630730-0645-4a38-a646-83efeeea3ac8",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.1",
+        "uuid": "c9003e4f-9107-47ee-b135-7c5cf22aa9ab",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.2",
+        "uuid": "83244741-44d0-4148-a579-8f7f67b7266d",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.3",
+        "uuid": "c9260cd6-1c7f-49d8-bc8e-54931de83349",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.4",
+        "uuid": "a449a25f-21cd-422e-8d99-743187a00d8f",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.5",
+        "uuid": "eba72195-5d17-4a0e-b789-1462eba68ebb",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.6",
+        "uuid": "8788637b-c492-4998-a54b-adf894215b86",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.7",
+        "uuid": "d8967357-af75-493f-8352-6656e49e540f",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.8",
+        "uuid": "7a6fe56c-78e0-47e8-836b-df6002a8b7fd",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.9",
+        "uuid": "89cfd120-c289-40ec-a94d-6746bd547e13",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.10",
+        "uuid": "93adfa87-596e-49af-b836-37d07c35669c",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.11",
+        "uuid": "b21c9183-3141-499d-829a-873a46f0aac9",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.12",
+        "uuid": "c8b24828-af5e-4545-a798-3017879e2d0a",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.13",
+        "uuid": "29356027-91b7-4e78-be2d-adee670690a2",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.14",
+        "uuid": "dcc6fea1-58e6-413a-be90-6eeef59eb0ed",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.15",
+        "uuid": "45f9ef68-45db-4c47-8d55-f7101a3d7c0f",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.16",
+        "uuid": "9d300110-f575-49b0-bc43-a2ea5f16cab5",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.22",
+        "uuid": "403c947d-90ad-4e9a-b15d-07379f7f024a",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.23",
+        "uuid": "f4e67f7e-04db-4b6e-a9b9-260ae94a3173",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.24",
+        "uuid": "5617ebc4-c2ac-4745-8db5-0b3e6d353737",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.27",
+        "uuid": "f6e87b9f-2d29-45a4-b947-1edeb8516460",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.28",
+        "uuid": "7ea03fb5-fe9a-4b59-bd30-46adceb28082",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.32",
+        "uuid": "cfbf079b-0aa3-42e2-a79f-5af82367b1b6",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.34",
+        "uuid": "3b59ef03-a29f-4996-895f-fa4299d2987d",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.35",
+        "uuid": "052dc5e1-8113-4a3d-b490-9c626a430f7a",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.36",
+        "uuid": "dca305f0-170e-44bf-98c2-f720dc29c5d0",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.37",
+        "uuid": "5c71a711-5a3c-4f03-85e9-bd71f8b9c959",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.38",
+        "uuid": "fbdc415b-c95c-4bfc-bd03-195010384376",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.39",
+        "uuid": "da0e21b7-2ca5-45df-b75a-6bec65d0f535",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.40",
+        "uuid": "9a0c0b66-236f-4f70-8a21-bd5c76a20ed9",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.41",
+        "uuid": "3ea4e081-add6-4e4e-94fa-a76758bf1bcd",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.42",
+        "uuid": "8105ac8c-f251-4ea6-9358-f16dad382450",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.43",
+        "uuid": "7aed88ba-b7f6-4c2c-8129-c0e52a44f25b",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.44",
+        "uuid": "f6627835-e16c-40f6-8f07-6218832aeec0",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.45",
+        "uuid": "ae573132-91d2-4257-8238-a989074b2a63",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.46",
+        "uuid": "2881fd30-a9be-4a09-b8c0-c2b4eff96030",
+        "short_edge": true,
+        "offset_mm": -0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.47",
+        "uuid": "46a8297c-3a71-405e-b319-ba7e171089ab",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U1.48",
+        "uuid": "7b639213-6371-4a26-9ad5-3a5575537a37",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U5.1",
+        "uuid": "eb0f0e31-638a-466d-ab95-027d9f6579d5",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U5.2",
+        "uuid": "cfee62a9-beff-4baf-acdb-34a144a840dd",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U5.3",
+        "uuid": "73fd1e55-8476-407b-9955-940977a797cd",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U5.4",
+        "uuid": "c09ef03c-5c71-4bec-a5b9-7783a53406fb",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U5.5",
+        "uuid": "baebe68a-3d9f-4cfb-b93c-35831fc23e5a",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      },
+      {
+        "pin": "U5.8",
+        "uuid": "01e2c207-0024-4deb-b3c8-f9eb145f3fc2",
+        "short_edge": true,
+        "offset_mm": 0.0,
+        "ok": true
+      }
+    ],
+    "removed": [
+      {
+        "uuid": "f5312c83-6c8c-4622-8ee3-b3731fd7d594",
+        "net": "/TXLED_N",
+        "a": [
+          102.5,
+          116.8
+        ],
+        "b": [
+          102.5,
+          115.8
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 1.0
+      },
+      {
+        "uuid": "93cbbe16-a995-4d86-bd69-a4dc3c67fb21",
+        "net": "/TXLED_N",
+        "a": [
+          110.3,
+          121.15
+        ],
+        "b": [
+          110.8,
+          121.15
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.5
+      },
+      {
+        "uuid": "2bd8f8c1-455f-49be-8366-c5e419d4524d",
+        "net": "/RXLED_N",
+        "a": [
+          109.25,
+          120.1625
+        ],
+        "b": [
+          109.25,
+          121.2
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 1.0375
+      },
+      {
+        "uuid": "96b5df85-2cba-44cc-bdd8-0189f5c1e7e5",
+        "net": "/RXLED_N",
+        "a": [
+          109.6,
+          116.65
+        ],
+        "b": [
+          105.65,
+          116.65
+        ],
+        "layer": "B.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 3.95
+      },
+      {
+        "uuid": "b6340927-2b2b-426e-a3bb-32d8286d7ef6",
+        "net": "/EE_CLK",
+        "a": [
+          103.143,
+          124.75
+        ],
+        "b": [
+          102.65,
+          124.75
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.493
+      },
+      {
+        "uuid": "04afa8d1-8395-4f90-ba1d-ffced289ef7b",
+        "net": "/RXLED_N",
+        "a": [
+          109.25,
+          121.2
+        ],
+        "b": [
+          109.25,
+          121.374
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.174
+      },
+      {
+        "uuid": "7099317f-effa-4baa-b7e7-b6c02769c43c",
+        "net": "/RXLED_N",
+        "a": [
+          109.376,
+          121.5
+        ],
+        "b": [
+          109.7,
+          121.5
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.324
+      },
+      {
+        "uuid": "04710be4-98a2-498c-89eb-63b19037b217",
+        "net": "/EE_CLK",
+        "a": [
+          103.5,
+          122.65
+        ],
+        "b": [
+          103.5,
+          124.393
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 1.743
+      },
+      {
+        "uuid": "3ea3482f-908e-4497-8e41-a5eef3f97728",
+        "net": "/EE_CLK",
+        "a": [
+          102.3875,
+          122.675
+        ],
+        "b": [
+          103.5,
+          122.675
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 1.1125
+      },
+      {
+        "uuid": "1b9d5a47-01e5-405e-bc82-63211e95bcd0",
+        "net": "/RXLED_N",
+        "a": [
+          104.95,
+          116.75
+        ],
+        "b": [
+          104.0,
+          115.8
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 1.3435028842544405
+      },
+      {
+        "uuid": "1224b873-d74e-41a1-b564-c552a82e2a1e",
+        "net": "/RESET_N",
+        "a": [
+          115.256777,
+          121.806777
+        ],
+        "b": [
+          115.256777,
+          122.393223
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.586446
+      },
+      {
+        "uuid": "8c49493c-3642-49d0-9406-adc82d74e18d",
+        "net": "/RESET_N",
+        "a": [
+          114.75,
+          122.9
+        ],
+        "b": [
+          114.5,
+          122.9
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.25
+      },
+      {
+        "uuid": "ff63907f-9955-4306-94d0-02a84ef84539",
+        "net": "/EE_CLK",
+        "a": [
+          101.1,
+          123.2
+        ],
+        "b": [
+          101.1,
+          114.7
+        ],
+        "layer": "B.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 8.5
+      },
+      {
+        "uuid": "272d931f-4f5a-47fa-b15f-9596cff5486d",
+        "net": "/EE_CS",
+        "a": [
+          101.1,
+          120.0
+        ],
+        "b": [
+          102.15,
+          121.05
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 1.48492424049175
+      },
+      {
+        "uuid": "fcda072d-43e3-45c4-aa2f-53c924a93136",
+        "net": "/EE_CS",
+        "a": [
+          103.75,
+          122.15
+        ],
+        "b": [
+          103.75,
+          121.05
+        ],
+        "layer": "B.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 1.1
+      },
+      {
+        "uuid": "fdd4694e-0517-4bd6-8589-90d3e72b7d13",
+        "net": "/EE_CLK",
+        "a": [
+          103.5,
+          124.393
+        ],
+        "b": [
+          103.143,
+          124.75
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.504874241767195
+      },
+      {
+        "uuid": "38c638b1-001d-4900-8235-74384fe9cade",
+        "net": "/EE_CS",
+        "a": [
+          103.75,
+          121.05
+        ],
+        "b": [
+          103.75,
+          121.05
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.6,
+        "via": true,
+        "drill_mm": 0.3
+      },
+      {
+        "uuid": "7800d905-f2c0-4faf-95c8-1d88491fb14b",
+        "net": "/TXLED_N",
+        "a": [
+          102.75,
+          116.15
+        ],
+        "b": [
+          103.5,
+          115.4
+        ],
+        "layer": "B.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 1.0606601717798214
+      },
+      {
+        "uuid": "eb74098c-2c29-4906-bf9e-35977d8f1035",
+        "net": "/TXLED_N",
+        "a": [
+          103.5,
+          115.4
+        ],
+        "b": [
+          110.35,
+          115.4
+        ],
+        "layer": "B.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 6.85
+      },
+      {
+        "uuid": "4b3c0557-99cb-41dd-93ec-89e09236b361",
+        "net": "/EE_CLK",
+        "a": [
+          102.65,
+          124.75
+        ],
+        "b": [
+          101.1,
+          123.2
+        ],
+        "layer": "B.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 2.1920310216782974
+      },
+      {
+        "uuid": "085dc907-c897-40fb-9487-848ff1d445e1",
+        "net": "+3V3",
+        "a": [
+          113.1,
+          118.8
+        ],
+        "b": [
+          108.3,
+          118.8
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 4.8
+      },
+      {
+        "uuid": "b2e72144-0089-46cb-ba43-90764430a642",
+        "net": "/RESET_N",
+        "a": [
+          115.256777,
+          122.393223
+        ],
+        "b": [
+          114.75,
+          122.9
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.7166909064987501
+      },
+      {
+        "uuid": "4d22b8af-dd7d-4036-948b-5ab3f2459053",
+        "net": "/RESET_N",
+        "a": [
+          113.0,
+          121.15
+        ],
+        "b": [
+          114.6,
+          121.15
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 1.6
+      },
+      {
+        "uuid": "fcfdd8e0-62d7-4ca0-9c57-90ba863b679b",
+        "net": "/RXLED_N",
+        "a": [
+          105.65,
+          116.65
+        ],
+        "b": [
+          104.95,
+          116.65
+        ],
+        "layer": "B.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.7
+      },
+      {
+        "uuid": "6c15e947-a84e-4cef-a9f3-b86095a101b5",
+        "net": "/RXLED_N",
+        "a": [
+          110.05,
+          117.1
+        ],
+        "b": [
+          109.6,
+          116.65
+        ],
+        "layer": "B.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.6363961030678928
+      },
+      {
+        "uuid": "66a5a893-af2b-49c7-8d74-1f70f22c0bc6",
+        "net": "/RESET_N",
+        "a": [
+          113.0,
+          121.9
+        ],
+        "b": [
+          113.0,
+          121.2625
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.6375
+      },
+      {
+        "uuid": "7e7b17e1-40ca-422e-b137-63edf15b401e",
+        "net": "/EE_CS",
+        "a": [
+          101.65,
+          115.05
+        ],
+        "b": [
+          101.65,
+          114.649999
+        ],
+        "layer": "B.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.400001
+      },
+      {
+        "uuid": "682a279e-8bfc-4ae0-bd3e-981c98fd20b7",
+        "net": "/RESET_N",
+        "a": [
+          113.0,
+          121.2625
+        ],
+        "b": [
+          112.75,
+          121.0125
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.3535533905932738
+      },
+      {
+        "uuid": "3e874350-40c8-4d83-83a2-e134bbb1669c",
+        "net": "/TXLED_N",
+        "a": [
+          110.8,
+          115.85
+        ],
+        "b": [
+          110.8,
+          121.4
+        ],
+        "layer": "B.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 5.55
+      },
+      {
+        "uuid": "46c1da40-ffe9-4f4a-ac46-c271e9eb2b86",
+        "net": "/EE_CS",
+        "a": [
+          102.15,
+          121.05
+        ],
+        "b": [
+          103.75,
+          121.05
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 1.6
+      },
+      {
+        "uuid": "ea344a9f-2405-4682-a0f1-69793929db85",
+        "net": "/EE_CS",
+        "a": [
+          101.75,
+          114.55
+        ],
+        "b": [
+          110.0,
+          114.55
+        ],
+        "layer": "B.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 8.25
+      },
+      {
+        "uuid": "8fb3bb93-db65-4bdf-8043-c4a57749f5bc",
+        "net": "/RESET_N",
+        "a": [
+          112.75,
+          121.0125
+        ],
+        "b": [
+          112.75,
+          120.1625
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.85
+      },
+      {
+        "uuid": "45d6eb7d-5bcf-43d7-82db-f084ad1429b6",
+        "net": "/EE_CS",
+        "a": [
+          102.3875,
+          122.025
+        ],
+        "b": [
+          103.5,
+          122.025
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 1.1125
+      },
+      {
+        "uuid": "4eda3dd7-0b6f-43f3-b7b2-9611c259e2bf",
+        "net": "/EE_CS",
+        "a": [
+          103.75,
+          122.15
+        ],
+        "b": [
+          103.75,
+          122.15
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.6,
+        "via": true,
+        "drill_mm": 0.3
+      },
+      {
+        "uuid": "c9798efd-2311-4661-8e7f-0b9fe9bb3641",
+        "net": "/RXLED_N",
+        "a": [
+          109.25,
+          121.374
+        ],
+        "b": [
+          109.376,
+          121.5
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.17819090885901
+      },
+      {
+        "uuid": "f04348d0-9943-473a-b8b7-1d73e153f80e",
+        "net": "/TXLED_N",
+        "a": [
+          102.75,
+          116.8
+        ],
+        "b": [
+          102.75,
+          116.15
+        ],
+        "layer": "B.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.65
+      },
+      {
+        "uuid": "fbd53a0f-a587-4571-80e8-0734ccbf0d29",
+        "net": "/RESET_N",
+        "a": [
+          114.6,
+          121.15
+        ],
+        "b": [
+          115.256777,
+          121.806777
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.9288229408547144
+      },
+      {
+        "uuid": "dddaf848-57cc-4b69-bcd9-9782d01ebb69",
+        "net": "/TXLED_N",
+        "a": [
+          109.75,
+          121.15
+        ],
+        "b": [
+          110.3,
+          121.15
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.55
+      },
+      {
+        "uuid": "ddeab1af-159b-48cb-a42c-fa13b15ba20c",
+        "net": "/RXLED_N",
+        "a": [
+          109.7,
+          121.5
+        ],
+        "b": [
+          110.05,
+          121.5
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.35
+      },
+      {
+        "uuid": "368529dc-d033-4bb9-9355-e5a67349bd30",
+        "net": "/TXLED_N",
+        "a": [
+          110.35,
+          115.4
+        ],
+        "b": [
+          110.8,
+          115.85
+        ],
+        "layer": "B.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.6363961030678928
+      },
+      {
+        "uuid": "0b08e1fb-1ae3-43ba-af18-c1b35a6867e6",
+        "net": "/TXLED_N",
+        "a": [
+          109.75,
+          120.1625
+        ],
+        "b": [
+          109.75,
+          121.2
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 1.0375
+      },
+      {
+        "uuid": "ceaf38db-e8e6-47f1-a85d-861750816da1",
+        "net": "/EE_CS",
+        "a": [
+          101.65,
+          114.649999
+        ],
+        "b": [
+          101.75,
+          114.55
+        ],
+        "layer": "B.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.1414206491322961
+      },
+      {
+        "uuid": "032a05e5-eee4-4901-947e-bc17ca7ada1b",
+        "net": "/RXLED_N",
+        "a": [
+          110.05,
+          121.7
+        ],
+        "b": [
+          110.05,
+          117.1
+        ],
+        "layer": "B.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 4.6
+      }
+    ],
+    "added": [
+      {
+        "uuid": "fa82534c-8204-478f-8767-a7f7b374dd54",
+        "net": "/TXLED_N",
+        "a": [
+          109.75,
+          119.15
+        ],
+        "b": [
+          110.2,
+          118.7
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.6363961030678928
+      },
+      {
+        "uuid": "097d45f8-9388-4865-bb49-f6d49e9e7280",
+        "net": "/RESET_N",
+        "a": [
+          113.0,
+          121.89
+        ],
+        "b": [
+          114.22,
+          121.89
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 1.22
+      },
+      {
+        "uuid": "0157c548-d75a-4691-8dd2-72152e85cd54",
+        "net": "/RXLED_N",
+        "a": [
+          104.0,
+          115.7875
+        ],
+        "b": [
+          104.0,
+          116.4
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.6125
+      },
+      {
+        "uuid": "93ce2871-1684-41a8-8e84-2725de1a7ad8",
+        "net": "/EE_CS",
+        "a": [
+          102.15,
+          114.55
+        ],
+        "b": [
+          110.0,
+          114.55
+        ],
+        "layer": "B.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 7.85
+      },
+      {
+        "uuid": "4c701a0d-015d-46f2-917d-5a0d497d9422",
+        "net": "/RXLED_N",
+        "a": [
+          104.95,
+          117.35
+        ],
+        "b": [
+          105.65,
+          116.65
+        ],
+        "layer": "B.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.9899494936611666
+      },
+      {
+        "uuid": "7a527270-378e-41db-8751-97e39b53fae2",
+        "net": "/TXLED_N",
+        "a": [
+          110.2,
+          118.7
+        ],
+        "b": [
+          110.8,
+          118.7
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.6
+      },
+      {
+        "uuid": "df163a41-70d7-4614-bded-ab401ad17caf",
+        "net": "/RXLED_N",
+        "a": [
+          105.65,
+          116.65
+        ],
+        "b": [
+          109.6,
+          116.65
+        ],
+        "layer": "B.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 3.95
+      },
+      {
+        "uuid": "711b8996-1a1b-4948-a208-95711b07a866",
+        "net": "/TXLED_N",
+        "a": [
+          102.5,
+          115.7875
+        ],
+        "b": [
+          102.5,
+          116.9
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 1.1125
+      },
+      {
+        "uuid": "7ea03fb5-fe9a-4b59-bd30-46adceb28082",
+        "net": "/TXLED_N",
+        "a": [
+          109.75,
+          120.1625
+        ],
+        "b": [
+          109.75,
+          119.15
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 1.0125
+      },
+      {
+        "uuid": "36b050b9-826a-4759-91af-8282d247e6f0",
+        "net": "/RESET_N",
+        "a": [
+          113.0,
+          121.2625
+        ],
+        "b": [
+          113.0,
+          121.89
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.6275
+      },
+      {
+        "uuid": "3b59ef03-a29f-4996-895f-fa4299d2987d",
+        "net": "/RESET_N",
+        "a": [
+          112.75,
+          120.1625
+        ],
+        "b": [
+          112.75,
+          121.0125
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.85
+      },
+      {
+        "uuid": "782f7e67-b15a-4877-a5bb-c127f1d04cd5",
+        "net": "/RESET_N",
+        "a": [
+          112.75,
+          121.0125
+        ],
+        "b": [
+          113.0,
+          121.2625
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.3535533905932738
+      },
+      {
+        "uuid": "7f67800c-c8f3-41c9-a4a8-a6451eb36f37",
+        "net": "+3V3",
+        "a": [
+          112.3,
+          118.0
+        ],
+        "b": [
+          110.4,
+          118.0
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 1.9
+      },
+      {
+        "uuid": "93f20911-7b31-4f1b-a3be-08a9a893f15b",
+        "net": "/TXLED_N",
+        "a": [
+          102.85,
+          117.25
+        ],
+        "b": [
+          102.85,
+          116.05
+        ],
+        "layer": "B.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 1.2
+      },
+      {
+        "uuid": "50fff833-ccb7-420b-80bd-a11a0e5994be",
+        "net": "/EE_CLK",
+        "a": [
+          100.7,
+          122.675
+        ],
+        "b": [
+          101.1,
+          122.275
+        ],
+        "layer": "B.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.5656854249492381
+      },
+      {
+        "uuid": "8aace10a-a746-4d6b-a782-173b97aac630",
+        "net": "+3V3",
+        "a": [
+          110.4,
+          118.0
+        ],
+        "b": [
+          109.6,
+          118.8
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 1.1313708498984762
+      },
+      {
+        "uuid": "11d6acb9-e1ea-42a7-922a-82cf4e836d7a",
+        "net": "/TXLED_N",
+        "a": [
+          102.5,
+          116.9
+        ],
+        "b": [
+          102.85,
+          117.25
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.4949747468305833
+      },
+      {
+        "uuid": "71fc0eb3-0ada-485d-88fe-f4f1053da32d",
+        "net": "/TXLED_N",
+        "a": [
+          110.8,
+          115.85
+        ],
+        "b": [
+          110.8,
+          118.7
+        ],
+        "layer": "B.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 2.85
+      },
+      {
+        "uuid": "885bdb01-b167-4223-ac72-a0929d2c45da",
+        "net": "/RXLED_N",
+        "a": [
+          109.25,
+          121.05
+        ],
+        "b": [
+          109.7,
+          121.5
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.6363961030678928
+      },
+      {
+        "uuid": "cc7dec78-a9bc-4fd1-ae51-d949a271877e",
+        "net": "/EE_CS",
+        "a": [
+          101.1,
+          120.0
+        ],
+        "b": [
+          101.1,
+          121.725
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 1.725
+      },
+      {
+        "uuid": "4baf0249-65bf-4c2b-bea5-4958d8910cd5",
+        "net": "/RXLED_N",
+        "a": [
+          109.7,
+          121.5
+        ],
+        "b": [
+          110.05,
+          121.5
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.35
+      },
+      {
+        "uuid": "b9664df8-298f-4924-980e-4fbd965ca54a",
+        "net": "/RXLED_N",
+        "a": [
+          110.05,
+          117.1
+        ],
+        "b": [
+          110.05,
+          121.5
+        ],
+        "layer": "B.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 4.4
+      },
+      {
+        "uuid": "e93d2ddd-4e12-4322-8c33-67c0c62a4e30",
+        "net": "/TXLED_N",
+        "a": [
+          110.35,
+          115.4
+        ],
+        "b": [
+          110.8,
+          115.85
+        ],
+        "layer": "B.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.6363961030678928
+      },
+      {
+        "uuid": "eb0f0e31-638a-466d-ab95-027d9f6579d5",
+        "net": "/EE_CS",
+        "a": [
+          101.4,
+          122.025
+        ],
+        "b": [
+          102.3875,
+          122.025
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.9875
+      },
+      {
+        "uuid": "7d3f07d2-bb6d-4c52-8f7f-09986822c0e2",
+        "net": "/RXLED_N",
+        "a": [
+          109.6,
+          116.65
+        ],
+        "b": [
+          110.05,
+          117.1
+        ],
+        "layer": "B.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.6363961030678928
+      },
+      {
+        "uuid": "ab940135-071b-4e2c-8f83-928a801de8e8",
+        "net": "+3V3",
+        "a": [
+          113.1,
+          118.8
+        ],
+        "b": [
+          112.3,
+          118.0
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 1.1313708498984762
+      },
+      {
+        "uuid": "1eb841fa-8244-4d1d-9f68-ab52ff06977f",
+        "net": "/TXLED_N",
+        "a": [
+          103.5,
+          115.4
+        ],
+        "b": [
+          110.35,
+          115.4
+        ],
+        "layer": "B.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 6.85
+      },
+      {
+        "uuid": "d8a8a5c1-59b2-4ab7-b6c3-aa16ee0de4e6",
+        "net": "/EE_CS",
+        "a": [
+          101.1,
+          121.725
+        ],
+        "b": [
+          101.4,
+          122.025
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.42426406871192857
+      },
+      {
+        "uuid": "b487f9f3-5a1e-4cb6-93c7-9e253fb59f8a",
+        "net": "/EE_CLK",
+        "a": [
+          101.1,
+          122.275
+        ],
+        "b": [
+          101.1,
+          114.7
+        ],
+        "layer": "B.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 7.575
+      },
+      {
+        "uuid": "cfee62a9-beff-4baf-acdb-34a144a840dd",
+        "net": "/EE_CLK",
+        "a": [
+          102.3875,
+          122.675
+        ],
+        "b": [
+          100.7,
+          122.675
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 1.6875
+      },
+      {
+        "uuid": "b2254d04-b33d-4731-abe1-fcd62a019120",
+        "net": "/RXLED_N",
+        "a": [
+          104.0,
+          116.4
+        ],
+        "b": [
+          104.95,
+          117.35
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 1.3435028842544405
+      },
+      {
+        "uuid": "83702f4a-c4d5-46d2-9c76-2a887d0a0809",
+        "net": "+3V3",
+        "a": [
+          109.6,
+          118.8
+        ],
+        "b": [
+          108.3,
+          118.8
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 1.3
+      },
+      {
+        "uuid": "f6e87b9f-2d29-45a4-b947-1edeb8516460",
+        "net": "/RXLED_N",
+        "a": [
+          109.25,
+          120.1625
+        ],
+        "b": [
+          109.25,
+          121.05
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.8875
+      },
+      {
+        "uuid": "f191a023-f2e3-418d-a5df-4c5dd013eba3",
+        "net": "/TXLED_N",
+        "a": [
+          102.85,
+          116.05
+        ],
+        "b": [
+          103.5,
+          115.4
+        ],
+        "layer": "B.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.9192388155425119
+      },
+      {
+        "uuid": "565d6ee7-4045-4351-921a-f6d7343cc57c",
+        "net": "/EE_CS",
+        "a": [
+          101.65,
+          115.05
+        ],
+        "b": [
+          102.15,
+          114.55
+        ],
+        "layer": "B.Cu",
+        "width_mm": 0.15,
+        "via": false,
+        "length_mm": 0.7071067811865476
+      }
+    ],
+    "modified": [
+      {
+        "before": {
+          "uuid": "8ec4acf8-2a6e-4c27-ab23-cc7657c99e4a",
+          "net": "/EE_CLK",
+          "a": [
+            102.65,
+            124.75
+          ],
+          "b": [
+            102.65,
+            124.75
+          ],
+          "layer": "F.Cu",
+          "width_mm": 0.6,
+          "via": true,
+          "drill_mm": 0.3
+        },
+        "after": {
+          "uuid": "8ec4acf8-2a6e-4c27-ab23-cc7657c99e4a",
+          "net": "/EE_CLK",
+          "a": [
+            100.7,
+            122.675
+          ],
+          "b": [
+            100.7,
+            122.675
+          ],
+          "layer": "F.Cu",
+          "width_mm": 0.6,
+          "via": true,
+          "drill_mm": 0.3
+        }
+      },
+      {
+        "before": {
+          "uuid": "39073227-c6f9-4bed-ba82-3a8e6b82a219",
+          "net": "/RXLED_N",
+          "a": [
+            104.95,
+            116.75
+          ],
+          "b": [
+            104.95,
+            116.75
+          ],
+          "layer": "F.Cu",
+          "width_mm": 0.6,
+          "via": true,
+          "drill_mm": 0.3
+        },
+        "after": {
+          "uuid": "39073227-c6f9-4bed-ba82-3a8e6b82a219",
+          "net": "/RXLED_N",
+          "a": [
+            104.95,
+            117.35
+          ],
+          "b": [
+            104.95,
+            117.35
+          ],
+          "layer": "F.Cu",
+          "width_mm": 0.6,
+          "via": true,
+          "drill_mm": 0.3
+        }
+      },
+      {
+        "before": {
+          "uuid": "d3c248f5-2c6f-4f1c-a86d-3ca136014e0c",
+          "net": "/TXLED_N",
+          "a": [
+            110.8,
+            121.4
+          ],
+          "b": [
+            110.8,
+            121.4
+          ],
+          "layer": "F.Cu",
+          "width_mm": 0.6,
+          "via": true,
+          "drill_mm": 0.3
+        },
+        "after": {
+          "uuid": "d3c248f5-2c6f-4f1c-a86d-3ca136014e0c",
+          "net": "/TXLED_N",
+          "a": [
+            110.8,
+            118.7
+          ],
+          "b": [
+            110.8,
+            118.7
+          ],
+          "layer": "F.Cu",
+          "width_mm": 0.6,
+          "via": true,
+          "drill_mm": 0.3
+        }
+      },
+      {
+        "before": {
+          "uuid": "a4feae89-9393-4065-a2ab-80abbcae0cb2",
+          "net": "/TXLED_N",
+          "a": [
+            102.75,
+            116.8
+          ],
+          "b": [
+            102.75,
+            116.8
+          ],
+          "layer": "F.Cu",
+          "width_mm": 0.6,
+          "via": true,
+          "drill_mm": 0.3
+        },
+        "after": {
+          "uuid": "a4feae89-9393-4065-a2ab-80abbcae0cb2",
+          "net": "/TXLED_N",
+          "a": [
+            102.85,
+            117.25
+          ],
+          "b": [
+            102.85,
+            117.25
+          ],
+          "layer": "F.Cu",
+          "width_mm": 0.6,
+          "via": true,
+          "drill_mm": 0.3
+        }
+      },
+      {
+        "before": {
+          "uuid": "0b622ec4-c6c3-49ee-86ae-190b9d6b1931",
+          "net": "/RXLED_N",
+          "a": [
+            110.05,
+            121.7
+          ],
+          "b": [
+            110.05,
+            121.7
+          ],
+          "layer": "F.Cu",
+          "width_mm": 0.6,
+          "via": true,
+          "drill_mm": 0.3
+        },
+        "after": {
+          "uuid": "0b622ec4-c6c3-49ee-86ae-190b9d6b1931",
+          "net": "/RXLED_N",
+          "a": [
+            110.05,
+            121.5
+          ],
+          "b": [
+            110.05,
+            121.5
+          ],
+          "layer": "F.Cu",
+          "width_mm": 0.6,
+          "via": true,
+          "drill_mm": 0.3
+        }
+      }
+    ],
+    "zone_note": "GND outline cutouts/fill may differ; protected rule areas must not."
+  },
+  "protected_workspaces": {
+    "D:\\Documents\\KiCad\\10.0\\projects\\99_AI_PCB_design_test": {
       "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_pcb": true,
       "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_prl": true,
       "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_pro": true,
       "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_sch": true
     },
-    "review": {
+    "D:\\Documents\\KiCad\\10.0\\projects\\99_AI_PCB_design_test\\workspaces\\A-2": {
       "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_dru": true,
       "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_pcb": true,
       "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_prl": true,
       "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_pro": true,
       "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_sch": true
     },
-    "human": {
+    "D:\\Documents\\KiCad\\10.0\\projects\\99_AI_PCB_design_test\\workspaces\\A-2-human": {
       "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_dru": true,
       "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_pcb": true,
       "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_prl": true,
@@ -21,131 +2433,73 @@
       "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_sch": true,
       "01_New_Design\\kicad_direct\\~a2_usb_uart.kicad_pcb.lck": true,
       "01_New_Design\\kicad_direct\\~a2_usb_uart.kicad_pro.lck": true
-    }
-  },
-  "all_protected_unchanged": true,
-  "changed_design_files": [
-    "01_New_Design/kicad_direct/a2_usb_uart.kicad_pcb",
-    "01_New_Design/kicad_direct/a2_usb_uart.kicad_pro",
-    "01_New_Design/kicad_direct/reports/current/README.md",
-    "01_New_Design/kicad_direct/reports/current/comparison.png",
-    "01_New_Design/kicad_direct/reports/current/connectivity.json",
-    "01_New_Design/kicad_direct/reports/current/details.png",
-    "01_New_Design/kicad_direct/reports/current/drc.json",
-    "01_New_Design/kicad_direct/reports/current/erc.json",
-    "01_New_Design/kicad_direct/reports/current/inspection.html",
-    "01_New_Design/kicad_direct/reports/current/manifest.json",
-    "01_New_Design/kicad_direct/reports/current/metrics.json",
-    "01_New_Design/kicad_direct/reports/current/netlist.xml",
-    "01_New_Design/kicad_direct/reports/current/pcb_back.png",
-    "01_New_Design/kicad_direct/reports/current/pcb_front.png",
-    "01_New_Design/kicad_direct/reports/current/preservation.json"
-  ],
-  "checks": {
-    "footprints_and_pads_unchanged": false,
-    "electrical_and_local_pad_geometry_unchanged": true,
-    "only_authorized_placements_changed": true,
-    "edge_unchanged": true,
-    "rule_areas_unchanged": true,
-    "thickness_1_6mm": true,
-    "two_layers": true,
-    "protected_usb_crystal_routes_unchanged": true,
-    "no_new_reference_loss": true,
-    "via_dimensions": true,
-    "no_non45_segments": true,
-    "all_ic_pad_exits_short_edge_center": true
-  },
-  "authorized_placement_changes": [
-    {
-      "ref": "R12",
-      "before": {
-        "position": [
-          116.1,
-          135.85
-        ],
-        "angle": 0.0
-      },
-      "after": {
-        "position": [
-          116.19,
-          135.7
-        ],
-        "angle": 180.0
-      },
-      "authorized": true
-    }
-  ],
-  "new_signal_or_ground_vias": 0,
-  "moved_vias": [
-    {
-      "before": {
-        "uuid": "00247d78-ab7f-40da-808e-cb025bbb4a52",
-        "net": "VIO",
-        "a": [
-          116.7,
-          135.05
-        ],
-        "b": [
-          116.7,
-          135.05
-        ],
-        "layer": "F.Cu",
-        "width_mm": 0.6,
-        "via": true,
-        "drill_mm": 0.3
-      },
-      "after": {
-        "uuid": "00247d78-ab7f-40da-808e-cb025bbb4a52",
-        "net": "VIO",
-        "a": [
-          116.7,
-          134.85
-        ],
-        "b": [
-          116.7,
-          134.85
-        ],
-        "layer": "F.Cu",
-        "width_mm": 0.6,
-        "via": true,
-        "drill_mm": 0.3
-      }
     },
-    {
-      "before": {
-        "uuid": "92a15ebe-98d4-4c77-91d0-98324eb7fb25",
-        "net": "/FB_2V5",
-        "a": [
-          117.8,
-          134.4
-        ],
-        "b": [
-          117.8,
-          134.4
-        ],
-        "layer": "F.Cu",
-        "width_mm": 0.6,
-        "via": true,
-        "drill_mm": 0.3
-      },
-      "after": {
-        "uuid": "92a15ebe-98d4-4c77-91d0-98324eb7fb25",
-        "net": "/FB_2V5",
-        "a": [
-          118.27,
-          133.949999
-        ],
-        "b": [
-          118.27,
-          133.949999
-        ],
-        "layer": "F.Cu",
-        "width_mm": 0.6,
-        "via": true,
-        "drill_mm": 0.3
-      }
+    "D:\\Documents\\KiCad\\10.0\\projects\\99_AI_PCB_design_test\\workspaces\\A-2-ai": {
+      "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_dru": true,
+      "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_pcb": true,
+      "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_prl": true,
+      "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_pro": true,
+      "01_New_Design\\kicad_direct\\a2_usb_uart.kicad_sch": true
     }
-  ],
-  "manufacturing_files_unchanged": true,
-  "project_change": "Only min_resolved_spokes 2 -> 1; prior approval carried forward. All severities/exclusions unchanged."
+  },
+  "all_skills_unchanged": true,
+  "skill_main_commit": "443196c4da1abdc63001fbccd1bdebc8ec538efb",
+  "skill_hashes": {
+    ".agents\\skills\\design-review-records\\SKILL.md": "5306dc669a861da3d754b0e50f656fb82a4fff78b4a42dc4b05aec4aa8da7f9f",
+    ".agents\\skills\\design-workspace-management\\SKILL.md": "9b29679d83fca70cbfc2a1eb25f1f7e65d364685a6936227a0516decd8223cbd",
+    ".agents\\skills\\pcb-design\\SKILL.md": "458aff84ba085bb0862eafdc0898cb2a2ede7aa860c71f12f404e5cc80f086a6",
+    ".agents\\skills\\pcb-pipeline\\LICENSE": "781f52b0c587dde8aedab08fd392c7355a3b62c1236fad9d65e3c571812f1254",
+    ".agents\\skills\\pcb-pipeline\\SKILL.md": "62217dae0fc7eab6c8c8b622c796167393dc93f70ec522e56627c234b5710142",
+    ".agents\\skills\\schematic-design\\SKILL.md": "c8bd9820a24f7e53f0f8d3a29d96108b8504f1335aec7508bc7bd219de567447",
+    ".agents\\skills\\schematic-style-standard\\SKILL.md": "41483fa0a54bd3bfb9488345059c0e3e2bc82b6224fc046171fee34735d0ce28",
+    ".agents\\skills\\design-review-records\\references\\audit-checklist.md": "7c123eb9224a86e611fc5d70530af9f2afc3ac0efc5e2e9aa6f21c1a93e7c4c7",
+    ".agents\\skills\\design-review-records\\references\\writing-rules.md": "e21229b3b511524208ec94f660aebc8f57889ff5d53aa5081faa3ffd896be9eb",
+    ".agents\\skills\\design-workspace-management\\references\\windows-setup.md": "8d83473449d7699d51742a78729b359098194e24c7a51d2512a501032d3c71e1",
+    ".agents\\skills\\pcb-pipeline\\examples\\Makefile": "db171ca74ed2a68888b535cb189c2b1ffc7614d8c7401b596c9525a77a79946e",
+    ".agents\\skills\\pcb-pipeline\\examples\\README.md": "8210557c3120fba541b92c29801e0c23ecc760334aaabce46614042e7c02f8e7",
+    ".agents\\skills\\pcb-pipeline\\references\\atopile.md": "9912ba8b661100b6c08753a6d6ef414def6d9195a0a6e638374579087f368a76",
+    ".agents\\skills\\pcb-pipeline\\references\\design-rules.md": "8b58176f0e33e9734d6090e107807f63018e5dfd3bb1717ae06460daad9c1a36",
+    ".agents\\skills\\pcb-pipeline\\references\\finish-config.md": "d175deb0963f9f13a2417c5bcb083213ada953ccba895272fa7c3a5f125ae0a6",
+    ".agents\\skills\\pcb-pipeline\\references\\multilayer.md": "0f6ff39c750f1601ed43f165d9384d4a8d34365001d1cb445424bce6f1903c6d",
+    ".agents\\skills\\pcb-pipeline\\references\\pcbnew.md": "0e75d92d2c44c4600b74416ccb071faea3d6afb48ef69c524bc491213ee89618",
+    ".agents\\skills\\pcb-pipeline\\references\\routing.md": "83c76d1761ab5e053be023501865faefbcf2cfdaf4c00c28948d48977c5f3466",
+    ".agents\\skills\\pcb-pipeline\\scripts\\check_models.py": "a85dd09d7b41db397bfb08038dd1340627512525d33a36124d08eb5d36f86167",
+    ".agents\\skills\\pcb-pipeline\\scripts\\check_overlap.py": "a9fec8c256949f6e893968a8852e21fe6d5478df30f8331c51731be5b8445cfd",
+    ".agents\\skills\\pcb-pipeline\\scripts\\check_route.py": "cecc6a6928e4a3d21928375383944f0fe5cc7c787d83f2b9a213a0217d9073e4",
+    ".agents\\skills\\pcb-pipeline\\scripts\\dedupe_uuids.py": "5478f3abaa035bdc7912178314b46cc5bfd9b676680a1f0f583a56159eaeb7ed",
+    ".agents\\skills\\pcb-pipeline\\scripts\\export_dsn.py": "521fef780fd8a368bbdcd4a0c5bb3312a543f4430a63e7f0fc20d846f0dd9def",
+    ".agents\\skills\\pcb-pipeline\\scripts\\fab_files.py": "66aa7211140b6bb2feeae4ff5001ec76be6ff268e72e0ad0c928a5b8e03a2f10",
+    ".agents\\skills\\pcb-pipeline\\scripts\\finish_board.py": "4e8e80d54253a90ef7145a262d5aa84d16e8a43c47ead4194bface77649f993f",
+    ".agents\\skills\\pcb-pipeline\\scripts\\gerber_layers.py": "301836149a41f1f526497c921d72139332a2ff709bde1a396cbc63f14cd47b67",
+    ".agents\\skills\\pcb-pipeline\\scripts\\import_ses.py": "1595cb263e5a179c5e193b0114843c28403c1f68dedd2a2863a8441161a295e0",
+    ".agents\\skills\\pcb-pipeline\\scripts\\kicad_python.sh": "01d4cd893ac44756bf316709660f81eca570a8789b4c9d98e66946e191161381",
+    ".agents\\skills\\pcb-pipeline\\scripts\\netlist_diagram.py": "2200586e5447813d63883842be9200b9852ab725dcec225fa357a0f54ddcb42a",
+    ".agents\\skills\\pcb-pipeline\\scripts\\pcbkit.py": "5ce4be45bb3a8bf8b3a61dbf6124715f33af39bc225cbf784125997b5ca4b0e0",
+    ".agents\\skills\\pcb-pipeline\\scripts\\place.py": "7b6ad1924e21ee298faa156722ef71cd39e5d96dec6b1b01b0bc6194907c8c2a",
+    ".agents\\skills\\pcb-pipeline\\scripts\\place_labels.py": "b4f32ce8e3cb468831c832b31aabf1c6e9437a1ac3ebf6f43c7407fd75938c50",
+    ".agents\\skills\\pcb-pipeline\\scripts\\preview_svg.sh": "ce7e99f13c9cf041c137ec7dd7e6613e378eed49057ad70330a23c44de3cd66c",
+    ".agents\\skills\\pcb-pipeline\\scripts\\prune_fp_lib_table.py": "ff4108399bc66a5d897b9a7a1e89ae96e0ddb399289a58bf413ad1cc2b5d5732",
+    ".agents\\skills\\pcb-pipeline\\scripts\\route.sh": "b70defe72ef855dfb2b8a79f3820400e00167a13524f787ec14fdc5decf78bd5",
+    ".agents\\skills\\pcb-pipeline\\scripts\\sanitize_pcb.py": "c5c73e46150bfd7dd6e95a3418d02a7e89477290299ef7351dbb942e99d362da",
+    ".agents\\skills\\pcb-pipeline\\scripts\\schematic.py": "4444f35169a83494ee26ce8cbee05a6931e50745069f1e9e43ac37ccb85b0652",
+    ".agents\\skills\\pcb-pipeline\\scripts\\unroute.py": "e87ef2e91e3fa9890a5098ba08b282a241373bba3cbebfff580df32ac0865c37",
+    ".agents\\skills\\pcb-pipeline\\examples\\dcdc-4layer\\draw_schematic.py": "46eb94ed736454c7a40c0177535a55d28e9bc89b24e686e524466373a1d69fa6",
+    ".agents\\skills\\pcb-pipeline\\examples\\dcdc-4layer\\finish.py": "a1656c428e58208e3e2c5f90aedf19d8c14d40f29def67f027f7aefeb3d96bb2",
+    ".agents\\skills\\pcb-pipeline\\examples\\dcdc-4layer\\finish_board_old.py": "1e9da723f2339bb5629090a8bee6eaeef5f96a3eb28734e6f3f8990e11818177",
+    ".agents\\skills\\pcb-pipeline\\examples\\electrode-2layer\\finish.py": "a42330fb11e8c7c829c12d13e1840684b4908ff05141b8ff17434cd9237aba63",
+    ".agents\\skills\\pcb-pipeline\\examples\\electrode-2layer\\finish_board_old.py": "493f86bec897ae6fb1b700d5194a202cfcd69decaf0fd489ec92696ad2a8d740",
+    ".agents\\skills\\pcb-pipeline\\examples\\electrode-2layer\\gen_ring_electrode.py": "92de40e8fcc26e9abb67cc271fcca233d35250a4f193edae8ebbff43767f2de1",
+    ".agents\\skills\\pcb-pipeline\\references\\circuits\\low-current.md": "849fcd50523f2caad9c8a5eff6fe70b37ddfafebd0fc9d433a067d683dc5f05c",
+    ".agents\\skills\\pcb-pipeline\\references\\circuits\\power.md": "905d2fdadeb7d4c73d070b20a72e6f648c1debcf7d16d01529e8f30ebf0afb84",
+    ".agents\\skills\\pcb-pipeline\\references\\circuits\\README.md": "fd6eb2eb0c55604c7e682e6b847f1b84d7d1925f47bfb4e12cc7501183627edb",
+    ".agents\\skills\\pcb-pipeline\\references\\fab\\jlcpcb-4layer.kicad_dru": "5af306c4097ea0c339d1fa53ebd1a6ab8fddd8b16b0b794fe570e0f2b0b58a13",
+    ".agents\\skills\\pcb-pipeline\\references\\fab\\jlcpcb.md": "2536cb9db981d6c6abcc2be9938ebb4442b01a8bd9bbbab21e9b8cd3bbca74db",
+    ".agents\\skills\\pcb-pipeline\\references\\fab\\README.md": "6a613c6db90bd49417614ed5694492c8a748de0d8bb2caf5da59eace6d83953d",
+    ".agents\\skills\\schematic-design\\references\\electrical-integrity.md": "bd0a27dc03bf6891f2c0657f2cda7baf89c85db0f955b9e3d69bf2cab737f436",
+    ".agents\\skills\\schematic-design\\references\\quality-gates.md": "88d5ae9343784fbb0de11b05d5e9c72fc9ab1c8d3ab9156e5f7a3279984a3e0a",
+    ".agents\\skills\\schematic-style-standard\\references\\drawing-rules.md": "59803acd40a4bd7453333745aa3ad9d85273a4bbdc4d03bddd87fae27aad81e6",
+    ".agents\\skills\\schematic-style-standard\\references\\review-lessons.md": "f4201a942a174051710fc96c53cbeb7631b89704887cfed32d18390c4506e8d7"
+  },
+  "schematic_project_rules_unchanged": true,
+  "source_sha256": "eef58ad17f03ac075425f6b5133dc9b931cc68bc466c130e05bc7dc19c05c938"
 }

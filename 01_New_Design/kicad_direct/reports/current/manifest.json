@@ -1,129 +1,80 @@
 {
   "schema_version": 1,
   "review_ids": [
-    "R-0044"
+    "R-0045",
+    "R-0046",
+    "R-0047"
   ],
-  "base_commit": "68a1c3af10fc85ee68ed9fb5c549904c7fcc9790",
-  "source_commit": "c6ba91dc5b920ed957df16fe03fde25da5826428",
+  "base_commit": "d4480e4cddf107160b2180e46b554b9856d36194",
+  "source_commit": "31e1be5e274ccafeecc9641bf3875dac9a8533d0",
   "inputs": {
     "01_New_Design/kicad_direct/a2_usb_uart.kicad_dru": "4bfe052232041d63fa899c3c62286607fbfdb56778ec725392eda6d0e7807273",
-    "01_New_Design/kicad_direct/a2_usb_uart.kicad_pcb": "2e0e9b60e7b7caf43491cf23615f4b815cb9a1b7af6e1dd759a068de28e86f99",
+    "01_New_Design/kicad_direct/a2_usb_uart.kicad_pcb": "eef58ad17f03ac075425f6b5133dc9b931cc68bc466c130e05bc7dc19c05c938",
+    "01_New_Design/kicad_direct/a2_usb_uart.kicad_prl": "c2721cb93ef0be916f5a07705180ec2b0c238e4ca97eefcac8640b12ade9b4a5",
     "01_New_Design/kicad_direct/a2_usb_uart.kicad_pro": "22844ea29389ed4970b32e0de88cbd4fcca972e16b1bef94984f55022d0e9324",
-    "01_New_Design/kicad_direct/a2_usb_uart.kicad_sch": "12d6b62d001915c567bb0586fa15e08d6dbef49053db931e0004526abc27ec95",
-    "01_New_Design/kicad_direct/libraries/A2.kicad_sym": "8be7338a48a24de43faf418f5fa12ccda99dbe07588f0ef65b1c6be11df1526e",
-    "01_New_Design/kicad_direct/libraries/A2_PowerV3.kicad_sym": "b852939921d31abe1923254cd3c875e03b8318ed1805709d05f7957661155526",
-    "01_New_Design/kicad_direct/libraries/A2_Refine.kicad_sym": "f453f359fa6cde01cdac440f1ab956f3a4caecb8a0df6443459e74fe8b382645",
-    "01_New_Design/kicad_direct/libraries/A2.pretty/Crystal_SMD_3225-4Pin_3.2x2.5mm.kicad_mod": "c5612475d7770ad9f186864e2a52ba53b1d7c58e2de3907cdd7780872017dd13",
-    "01_New_Design/kicad_direct/libraries/A2.pretty/C_0402_1005Metric.kicad_mod": "49b775eaad82a18ffc0d89fbbdf9a5e2a44afcc92620d8d97e6dbda5c738cdea",
-    "01_New_Design/kicad_direct/libraries/A2.pretty/C_0603_1608Metric.kicad_mod": "91c1fa715eaaa6f6177f913be9c270a07325971416cd5d50d1751dc62f5ccfb5",
-    "01_New_Design/kicad_direct/libraries/A2.pretty/LED_0603_1608Metric.kicad_mod": "71cb6c152fd6cf9cbfbb7fd33e77e38d05655a934d1938ec57d70b125897c44f",
-    "01_New_Design/kicad_direct/libraries/A2.pretty/LQFP-48_7x7mm_P0.5mm.kicad_mod": "e4d425fd21814df13ac1a720564ee8c548da365fa96fb1c50aab278c9d512b67",
-    "01_New_Design/kicad_direct/libraries/A2.pretty/L_0402_1005Metric.kicad_mod": "007ab8e02be317489299a6ac48aa2f04f623f103cb094c875e282d11e17be8a6",
-    "01_New_Design/kicad_direct/libraries/A2.pretty/MSOP-8_3x3mm_P0.65mm.kicad_mod": "efe8a53ed9ed3fdc255e3150e8c4544e3f69df642dfe85030b0a8b39d14d4a5b",
-    "01_New_Design/kicad_direct/libraries/A2.pretty/PinHeader_1x04_P2.54mm_Vertical_SMD_Pin1Left.kicad_mod": "7480194fed77cb511b8f8f970c9ce6185e10cf5da51636906487bf94e93358b5",
-    "01_New_Design/kicad_direct/libraries/A2.pretty/R_0402_1005Metric.kicad_mod": "827394fe713fe2bad85a4dbde2c1c90ee6e2b3ee1ed39acc864dc68f3c17baf3",
-    "01_New_Design/kicad_direct/libraries/A2.pretty/R_0603_Bourns_CRPF.kicad_mod": "043554dcdf04358dcac213f900e0fdf16b88c2fc3a0d1c17576b7653b1eb3410",
-    "01_New_Design/kicad_direct/libraries/A2.pretty/SOT-23-5.kicad_mod": "15a9f30e2500e7a9d8f963e8a42d52b95bcb375dd56459463c5d55a3d8f92b5d",
-    "01_New_Design/kicad_direct/libraries/A2.pretty/SOT-23.kicad_mod": "65a1dbaf6d9c749d7ef8d2da56b7f96d61643e712a25badbaacc2f7ee92cc19d",
-    "01_New_Design/kicad_direct/libraries/A2.pretty/SOT-363_SC-70-6.kicad_mod": "3b1cfcd781041b87ebedf25a0e5febb6fc0d99c5bf06aa6e8b828663067716b5",
-    "01_New_Design/kicad_direct/libraries/A2.pretty/SW_SP3T_PCM13.kicad_mod": "94b10f917ab7b6a4f782ae2f33ffadbf75f5df14cef21f77c9bed42623a23512",
-    "01_New_Design/kicad_direct/libraries/A2.pretty/SW_SPDT_PCM12.kicad_mod": "9193d08032068d95eef140407034ca4a75fd2b830503789a1e9d3039774a8f49",
-    "01_New_Design/kicad_direct/libraries/A2.pretty/TestPoint_Pad_D1.5mm.kicad_mod": "501dd0ac7ff91f9b1b6f7906a9ac2404c862f91dcfc9bbc9533f769f1a36b984",
-    "01_New_Design/kicad_direct/libraries/A2.pretty/Texas_DRT-3.kicad_mod": "0174ba9ed71efc44d763fe292391fc39b198737d7f70ec1b68ead5ce70b8b3c6",
-    "01_New_Design/kicad_direct/libraries/A2.pretty/TSM_104_SH_PROVISIONAL.kicad_mod": "35a072a96202569b1e65eb8430ba313ade2bb2a5605d30688e5e219e33299c4e",
-    "01_New_Design/kicad_direct/libraries/A2.pretty/TSM_104_SV.kicad_mod": "c04f9a0d15380f7165e749b2cc0ac712baf975ce7ae1a30f6bcdbada313d8451",
-    "01_New_Design/kicad_direct/libraries/A2.pretty/TSSOP-16_4.4x5mm_P0.65mm.kicad_mod": "5cd9aab3901c2c3ab535ae00a64f3cdb026257fa74f12427e36f13a372de00d8",
-    "01_New_Design/kicad_direct/libraries/A2.pretty/USB_A_Molex_48037-2200_Horizontal.kicad_mod": "ce85767f17ba8f604f28fc483198782650380b5be1467fe1bf06b89717d94b82",
-    "01_New_Design/kicad_direct/fp-lib-table": "31cc66856f8ecf97e201aac31e409623bd78fe835c8845fd870b16fbe9fcca41",
-    "01_New_Design/kicad_direct/sym-lib-table": "22146f0ee477955b927778f890a14c0d61f926052582d3ecfb2414cdf3a2d03a"
-  },
-  "comparison": {
-    "human_base_commit": "68a1c3af10fc85ee68ed9fb5c549904c7fcc9790",
-    "human_result_commit": "cf839e7cb7a0ca3a95eb553f8ec9a9e7a6f1de67",
-    "ai_base_commit": "68a1c3af10fc85ee68ed9fb5c549904c7fcc9790",
-    "ai_result_commit": "c6ba91dc5b920ed957df16fe03fde25da5826428",
-    "human_inputs": {
-      "01_New_Design/kicad_direct/a2_usb_uart.kicad_dru": "4bfe052232041d63fa899c3c62286607fbfdb56778ec725392eda6d0e7807273",
-      "01_New_Design/kicad_direct/a2_usb_uart.kicad_pcb": "192de553fd5846f2fdb76d7093e1a01bd51cc628167f7524784f0a92204c3cf7",
-      "01_New_Design/kicad_direct/a2_usb_uart.kicad_prl": "c2721cb93ef0be916f5a07705180ec2b0c238e4ca97eefcac8640b12ade9b4a5",
-      "01_New_Design/kicad_direct/a2_usb_uart.kicad_pro": "4f5b77e9a829659bfca6836554c78508218a86c64fcc53402ddafab6d0af4f15",
-      "01_New_Design/kicad_direct/a2_usb_uart.kicad_sch": "12d6b62d001915c567bb0586fa15e08d6dbef49053db931e0004526abc27ec95"
-    },
-    "comparison_rule": "min_resolved_spokes=1 in temporary comparison copies; human originals protected"
+    "01_New_Design/kicad_direct/a2_usb_uart.kicad_sch": "12d6b62d001915c567bb0586fa15e08d6dbef49053db931e0004526abc27ec95"
   },
   "tools": {
     "KiCad": "10.0.8",
-    "common_tools_main_commit": "711ad877f66f1958eebe6065444267ce312bac5a",
-    "Python": "KiCad bundled Python; temporary shapely/networkx/Pillow",
-    "edit_method": "pcbnew baseline-only local paths; saved copper refill"
+    "main_commit": "443196c4da1abdc63001fbccd1bdebc8ec538efb",
+    "pcb_design": "0.3.0",
+    "skill_sha256": "458aff84ba085bb0862eafdc0898cb2a2ede7aa860c71f12f404e5cc80f086a6"
   },
   "commands": [
-    "compare_pcb_state.py --allow-move R12",
-    "kicad-cli pcb drc --format json --schematic-parity --all-track-errors on final AI workspace",
-    "kicad-cli sch erc --format json on final AI workspace",
+    "pcbnew local edit and zone refill",
+    "kicad-cli pcb drc --format json --schematic-parity --all-track-errors",
+    "kicad-cli sch erc --format json",
+    "compare_pcb_state.py --allow-move C22",
     "analyze_copper_style.py",
-    "audit_route_geometry.py for baseline/human/AI",
-    "render_pcb_comparison.py for baseline/human/AI",
-    "temporary independent route editor and endpoint/overlap audit",
-    "check_layout.py and git diff --check"
+    "audit_route_geometry.py",
+    "render_pcb_comparison.py"
   ],
   "artifacts": {
     "README.md": {
       "status": "generated",
-      "sha256": "868d8bd1ec847325b9a4ec13ae44b389521c52d4c2f0385fda1b7f5160c15191",
-      "reason": "R-0044 final AI candidate and three-way comparison"
-    },
-    "comparison.png": {
-      "status": "generated",
-      "sha256": "8cd4408906927835732cbb1082425d9271df475870d180e389f7f13bcb5a8dcd",
-      "reason": "R-0044 final AI candidate and three-way comparison"
-    },
-    "details.png": {
-      "status": "generated",
-      "sha256": "7232f601ca9198acab00e11ab0779dd8810a3f24237fcd6d5fa73694f3f7251e",
-      "reason": "R-0044 final AI candidate and three-way comparison"
-    },
-    "pcb_front.png": {
-      "status": "generated",
-      "sha256": "b39c7f4d429e276453143cd1ebd334f9dde0c32a45870c82b0c3cc7c82b3342b",
-      "reason": "R-0044 final AI candidate and three-way comparison"
-    },
-    "pcb_back.png": {
-      "status": "generated",
-      "sha256": "bc117663d47733d7a00c093ad76e932b5f07bb74b4f38801b90c31f3241fb6d0",
-      "reason": "R-0044 final AI candidate and three-way comparison"
-    },
-    "drc.json": {
-      "status": "generated",
-      "sha256": "28c5e4b79d7536cdcbd80b3fb70cb93ef45f704a0ba9b4cfc5a540d92d1f88b0",
-      "reason": "R-0044 final AI candidate and three-way comparison"
-    },
-    "erc.json": {
-      "status": "generated",
-      "sha256": "26ed651335d3b28a7bb0c8bc10d1199733e4b7bf1a394f90b81308b83d4079d6",
-      "reason": "R-0044 final AI candidate and three-way comparison"
+      "sha256": "79e443e5fe5fe47f0510a00673fd45c48fc1da1b159633e3ac17d4bb127fc7e5"
     },
     "metrics.json": {
       "status": "generated",
-      "sha256": "2d074dfabd2453d899c6fd495c5c67fb9fa630e7ea7aa9ece6637e289820afdf",
-      "reason": "R-0044 final AI candidate and three-way comparison"
+      "sha256": "6eb66b01ac4615a573035381bf948fd38f8a452a1586a89d71dcacf0561c7c50"
     },
     "preservation.json": {
       "status": "generated",
-      "sha256": "477775a08c61f1ce37d225c8c288190965ff9ffc1bce23ef1ab6fdb3da14025f",
-      "reason": "R-0044 final AI candidate and three-way comparison"
+      "sha256": "f16a6a670fd5bdb96f75e9864cab1e8914a1287f91d6794ba2e818c4d35cafd4"
     },
     "connectivity.json": {
       "status": "generated",
-      "sha256": "0fb1e772c2c8d47ad70cb251b7141439531653e7594da20f2a2c9bb9f871e0b6",
-      "reason": "R-0044 final AI candidate and three-way comparison"
+      "sha256": "1b7b292704431347da5e0867b74610101349899ea176a861cd8ed16b5a438f97"
+    },
+    "erc.json": {
+      "status": "generated",
+      "sha256": "e7f4c3afcc98177cff0679713026aa2594594f477f8f83f5c69cebab4b7deaf1"
+    },
+    "drc.json": {
+      "status": "generated",
+      "sha256": "72f2627311340e50e4ecbf16e13d7436f00623781809f4079602e2f65b46ee52"
+    },
+    "comparison.png": {
+      "status": "generated",
+      "sha256": "b0a80ea95acaca3293353b5bc5455cc10f83e17efa6794113c5e4da69fcafaed"
+    },
+    "details.png": {
+      "status": "generated",
+      "sha256": "cdf96f84978c4036a038b3c1096d8e11ed6070015a299f304f1ed1a3f7bcb2df"
+    },
+    "pcb_front.png": {
+      "status": "generated",
+      "sha256": "f92bb75e216f0da0de856ed961e88666f8be786f268e88e6bc517a5fb03f5e48"
+    },
+    "pcb_back.png": {
+      "status": "generated",
+      "sha256": "e8301ea200398138da24e7bdc23e9c86b9fae950e445861e6d808b18f9b04b07"
     },
     "inspection.html": {
       "status": "generated",
-      "sha256": "57d5ce9cc91084e3c46862dbd700695bbf205b616149ee52b6130d7e0bb0bc7e",
-      "reason": "R-0044 final AI candidate and three-way comparison"
+      "sha256": "65f0e5a11ed014c19639f29a21ba69b16d6568134d7ec2dc3ef07a22f1911ffa"
     }
   },
-  "elapsed_minutes_to_artifacts": 17.247585133333335,
-  "stage": "awaiting human PCB and method review"
+  "user_judgment": "pending",
+  "elapsed_minutes": 17.707243100000003
 }
