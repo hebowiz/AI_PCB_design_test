@@ -997,3 +997,15 @@ R-0036〜R-0040の承認済み再配線に伴い、比較ツールへ`--allow-mo
 結果：58部品・218端子の属性とネットを維持。ERC0、回路図不一致0、未配線2→2。承認済み1本条件のDRC1→2で、R12離隔が新規。TXD重複とRXD裏面の既存終端ずれを記録。全体範囲・拡大比較を目視確認し、方針は承認待ち。yomiyasuで最終編集し、残件・手順を比較しやすい箇条書きと候補／不良の区別は維持した。
 
 証跡：成果物`55c52bfa053b740adf37a827d805a679a58023b5`、[分析・実践案](reviews/history.md#r0044-human-demonstration)。台帳の既存43行は不変、新規R-0044を追加して44件・15列を確認。コミット・pushの成否はGitリモート一致で確認する。
+
+## 2026-11-29 15:38 JST — R-0044 AI独立修正・比較検証
+
+目的：承認された引き出し・分岐・ビア中心接続の手法を共通修正前へ適用する。所要時間：約19分（着手から成果物・記録の作成まで）。
+
+実施：最新origin/mainの共通規則、pcb-design、design-review-records、design-workspace-managementを適用。KiCad 10.0.8 pcbnewでOS一時コピーを編集し、試行ごとにDRC・銅箔形状を検査。最終版だけAI固定Workspaceへ反映。人間・レビュー・mainの既存CADをハッシュで保護した。
+
+コマンド：`kicad-cli pcb drc --format json --schematic-parity --all-track-errors`、`sch erc --format json`、`compare_pcb_state.py --allow-move R12`、`analyze_copper_style.py`、`audit_route_geometry.py`、`render_pcb_comparison.py`、`check_layout.py`、`git diff --check`。一時スクリプトで新規線分の重複・終端・パッド近接を検査。最終DRC/ERCは実際のAI Workspaceに対して再実行。共通ツールと生成スクリプトは変更なし。
+
+変更：AIのPCB・プロジェクト設定（最小サーマル1本）とreports/current固定12ファイル、mainの共通台帳・固定履歴・議論／判断／作業ログ。設計`c6ba91dc5b920ed957df16fe03fde25da5826428`、成果物`d4480e4cddf107160b2180e46b554b9856d36194`。使い捨てスクリプトと途中画像はGit管理外。図面全体・拡大図を確認し、日本語はyomiyasuで最終編集した。
+
+結果：ERC0、回路図不一致0、新規DRC・未配線0。既存GND違反1件・未配線2件、形状評価待ち2箇所を明記。44件・15列と既存R-0001〜R-0043の状態・判定・日時を保護し、R-0044のみ確認待ちへ更新した。基板・ノウハウのOK判定、レビュー用Workspaceへの昇格は未実施。詳細は[固定履歴](reviews/history.md#r0044-ai-practice)。
