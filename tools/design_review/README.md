@@ -64,3 +64,13 @@ Python標準ライブラリのみを使う。基準コミットから追加さ�
 ```
 
 追加検査はユーザー提供`pcb_review_supplement.zip`の試作を踏まえて実装した。元の標準ライブラリ版を重複配置せず、実CADの形状、複数枝、通常の曲げ、失敗状態の検証を追加した。実基板での照合結果と限界は[固定履歴](../../docs/reviews/history.md#board-quality-integration)を参照。
+
+## 候補を対応範囲に整理する
+
+organize_review_candidates.pyは既存metricsとinspection.htmlを読み、CADハッシュに結び付けた担当者の判断・対応範囲を反映する。新しい不良検出器ではない。形状読込はaudit_via_center.load_geometryを再利用し、元の検出配列、候補ID、測定値、画像を保持する。入力CADを保存・再充填しない。
+
+引数は--board、--metrics、--inspection、--decisions、--out。KiCad付属Pythonで上記と同じ依存ディレクトリを設定する。decisions JSONはsource_sha256、groups、全IDを一度ずつ割り当てるassignments、根拠付きoverrides、照合範囲coverageを持つ。今回の実例と全判断は固定metrics.jsonのcandidate_triage.decisionsへ埋め込むため、事例別の判断ファイルを新設しない。
+
+分類は分析上の提案であり、例外の承認や台帳の最終判定を代行しない。保留はCodexの後続調査として残せる。表裏画像や検査種別を束ねても、元の候補件数を修正済み件数へ読み替えない。HTMLは対応範囲を先頭に示し、各候補の詳細を折り畳む。ID検索とアンカーから元の画像・根拠へ戻れる。
+
+6件の保全テストはtest_organize_review_candidates.pyで実行する。入力ハッシュ不一致、未割当・未知ID、承認済み例外の扱い、画像不足を検査する。画像の見やすさや分類の正しさを単体テストの合格だけで保証しない。
