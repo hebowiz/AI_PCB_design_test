@@ -947,3 +947,21 @@ R-0036〜R-0040の承認済み再配線に伴い、比較ツールへ`--allow-mo
 - 変更：`docs/reviews/review_register.md`、`docs/reviews/history.md`、`docs/discussion_log.md`、本ログ。
 - 結果・検証：41件・15列を維持し、R-0041だけ完了／OKへ変更。既存40行は一致、OK33件・保留8件。Pythonで表構造と差分を照合し、`git diff --check`と変更範囲を確認する。CAD検証の再実行は不要なため行わない。
 - 保全・未検証：mainの既存プロジェクトファイル変更と全設計Worktreeを保護。手法の最終判定、応用・予防・汎用化は未確認。
+
+## 2026-11-29 13:38 JST — R-0042実演の保存・分析とR-0041知見のスキル記録
+
+目的：保存済み実演を保護し、次の独立実践へ向けて判断手順を整理する。main基準は`f4c378ae1f2a179f10bf67689958141c7190ba8a`。design-review-records、design-workspace-management、pcb-design、skill-creatorを適用し、日本語はyomiyasuで最終確認する。
+
+実施：`git fetch origin main`、各Worktreeのstatus・差分確認、人間PCBの限定add/commit/push、AI側で`git switch -c codex/a2-ai-r0042 42e9cad8f9dbdfe3dde57defd0d242f3729af391`。一時コピーをKiCad 10.0.8のCLIでERC・DRC・回路図等価性検査し、mainのcompare_pcb_state.py、analyze_copper_style.py、render_pcb_comparison.pyで読み取り比較した。一時のPython測定でネット別配線長・ビア数・ゾーン面積・平行間隔を補足。原本の再充填・保存はしていない。
+
+検証上の再試行：一時コピーにライブラリ表がなく52件の環境警告が出たため、元のfp-lib-table/sym-lib-tableを含めて再検査した。ゾーン名の補足測定は基板の層IDで名称を引くよう訂正した。GitのLFとWindowsのCRLFは比較時に区別し、改行だけの差を設計変更に数えていない。
+
+結果：人間実演`68a1c3af10fc85ee68ed9fb5c549904c7fcc9790`、固定成果物`e4b6296b7cbfde74683a58e36a196bd259e14aa7`をpush。ERC0、回路図不一致0、DRC4→5、未配線2→2。新規はU4.2のサーマル不足で、裏面GNDはユーザー申告どおり未完了。画像を全体・局所で確認し、部品58・端子218と保護対象を照合した。前回R-0041の知見をpcb-designへ暫定登録。
+
+変更：mainのレビュー台帳・固定履歴・discussion/decision/workログ・pcb-design。台帳はR-0042を追加し、古い登録40件の見出しを実数42件へ訂正。既存41行・判定は維持。AI枝はreports/currentの固定12ファイルのみ更新、古いnetlist.xmlは今回未実行のため固定セットから除去しGit履歴で保護。人間枝はPCB1ファイルのみ。
+
+公開時の例外：自動承認審査がユーザー添付画像を含むpushを拒否した。添付画像はローカル一時領域へ残し公開対象から除外した。公開済みCADからの読み取り描画と解析記録に限定した代替案は承認され、push完了。
+
+証跡：[固定成果物](https://github.com/hebowiz/AI_PCB_design_test/blob/e4b6296b7cbfde74683a58e36a196bd259e14aa7/01_New_Design/kicad_direct/reports/current/README.md)、[詳細履歴](reviews/history.md#r0042-human-demonstration)。共通パス検査、manifestハッシュ、41既存行・15列、Git差分・今回追加した参照リンクを確認した。未解決：R-0042の解釈・実践承認、AIによる再現、二つの最終判定。mainの既存プロジェクト変更、従来レビュー用CAD、人間の.historyと前回AI枝は保持する。
+
+補足検証：yomiyasuの追加文章検査は指摘0件。skill-creatorのquick_validate.pyは既存PythonにPyYAMLがなく起動できなかったため、変更前後のfrontmatterがversion以外同一であること、名称形式・参照先・未完了プレースホルダなしを別途確認した。新規パッケージは導入していない。
