@@ -1043,3 +1043,11 @@ R-0036〜R-0040の承認済み再配線に伴い、比較ツールへ`--allow-mo
 検証コマンド：`python -m unittest`相当の21テスト、添付試作の7テスト、`quick_validate.py`、`yomiyasu_lint.py`、`run_board_quality.py`、KiCad保存銅箔PDF出力、`git diff --check`。単体・CLIテスト21件と添付7件は成功、スキル構造検証・新規手順文のlintも成功。指定設計31e1be5e274ccafeecc9641bf3875dac9a8533d0を読み取り走査し、最終証跡を固定成果物へ準備中。
 
 実装途中ではKiCadの親部品API、自己接触ゾーンの解析、表裏で同じ境界を持つ領域の対応付けを修正。最初のテストは同梱PythonがPYTHONPATHを読まず停止したため、依存場所を明示して再実行した。skill validatorのPyYAML不足は既存の依存ライブラリを参照して解消。これらの停止を合格扱いにしていない。現行検査は2層直線・標準貫通ビアに限定し、形状候補を電気的・製造上の合否と扱わない。
+
+## 2026-11-29 17:10 JST — 全体検査の証跡発行と保全確認
+
+検証コード`033da83af42559027625b25eb839b528085ab712`で指定A-2を再走査し、`codex/a2-review-tools-validation`の固定reports/currentへ8ファイルを発行した。成果物コミット`793aa3fe76aa1b4192c1018d42caf61b0d05ebda`はpush済み。前回のERC/DRC等4ファイルは今回未実行／対象外として固定セットから外し、旧成果物コミットから復元可能とした。
+
+変更ファイルはmainの共通ツール・スキル・AGENTS・説明書・本ログと議論／判断／固定履歴。設計側はreports/currentのみ。`run_board_quality.py`、21テスト、添付7テスト、KiCad PDF出力、`render_review_pdf.py`、スキルvalidator、yomiyasu、`check_layout.py`、manifestハッシュ照合、`git diff --check`を実施した。最新の画像一覧には入力版と中心線・保存端点も表示する。
+
+設計73ファイル不変、既存台帳47件・15列と全判定不変、mainの未コミットプロジェクト編集不変を確認。試行で発生した一時領域のアクセス制限は権限指定で解消し、別保存先の既存データは変更していない。新たな回路・PCB・製造データ変更、Workspace更新、例外承認は行っていない。検出漏れ／誤検出の評価範囲とGND等の未判定範囲は[固定履歴](reviews/history.md#board-quality-integration)に集約した。
