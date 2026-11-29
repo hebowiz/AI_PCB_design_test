@@ -1027,3 +1027,9 @@ R-0036〜R-0040の承認済み再配線に伴い、比較ツールへ`--allow-mo
 試行の失敗は[履歴](reviews/history.md#transfer-test-result)に集約。読み取りの一時領域権限エラー、Windowsワイルドカードのrg指定失敗、manifest作成時の区切り文字KeyErrorは修正・再実行した。KiCad SWIG終了時警告は保存・再読込結果と区別して記録。yomiyasuで文章を見直し、検証項目・比較表は並列性のため維持した。
 
 結果：ERC0、回路図不一致0、新規DRC0、既存DRC1、未配線2→1。対象形状を改善したが、残るGND候補等を合格扱いにしない。47件・15列、既存44件の行・判定・日時を維持し、新規3件は確認待ち／未判定。mainへ設計マージはしない。
+
+## 2026-11-29 16:26 JST — R-0045〜R-0047修正結果のOK判定
+
+ユーザーのOK判定を共通台帳・固定履歴へ記録した。詳細は[判定記録](reviews/history.md#transfer-test-pcb-approved)に集約。design-review-recordsを適用し、yomiyasuで追記文を整理した。
+
+変更ファイル：共通台帳、固定履歴、本ログ。`git fetch origin`、`git status --short`、台帳差分照合、`git diff --check`で確認。47件・15列、他44行と今回3件の初回指摘・修正コミットを維持した。CAD、固定成果物、スキル、各Workspaceは変更せず、mainの既存プロジェクト編集を保持して管理文書だけコミット・pushする。既存の保留項目とGND残課題は継続する。

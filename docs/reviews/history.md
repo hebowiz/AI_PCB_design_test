@@ -594,3 +594,12 @@ R-0047はLEDパッド出口・ビア終端とTXの層切替位置を再構成。
 応用上の限界：端子関係から局所経路を作る方法は実装できたが、初期案で両層の障害物を十分に把握できず、DRC反復へ依存した。複数ネットをまとめた配置・通路計画と、GNDの必要帰路／不要半島の分類は既存手法だけでは不十分だった。応用能力の成功、基板全体の合格、スキルの妥当性はいずれも自動判定しない。
 
 スキルはmain `443196c4da1abdc63001fbccd1bdebc8ec538efb`のpcb-design v0.3.0に固定し、全スキルのハッシュ不変を確認した。人間実演・AI再現・従来A-2・mainの既存CAD編集を保護。独立Worktreeは`C:/Users/hebow/.codex/worktrees/a2-transfer/99_AI_PCB_design_test`。所要時間約20分。[比較画像・試行・全測定・残件](https://github.com/hebowiz/AI_PCB_design_test/blob/ebd0ccd62d5cbeadd0503c9d98b44c14e7212ada/01_New_Design/kicad_direct/reports/current/README.md)。
+
+<a id="transfer-test-pcb-approved"></a>
+## R-0045〜R-0047 — 修正結果の判定
+
+判定：2026-11-29 16:26 JST、ユーザー、基板修正OK。ユーザー発言：「今回の修正点についてはOK。」対象は設計`31e1be5e274ccafeecc9641bf3875dac9a8533d0`、成果物`ebd0ccd62d5cbeadd0503c9d98b44c14e7212ada`。
+
+R-0045〜R-0047を完了／OKとする。U5.1入口の小曲げを含む今回の修正結果への判定として記録し、基板全体や個別形状の汎用的な許容基準への承認とはしない。既存GND違反・未配線、GND形状などの残課題とR-0043・包括的な保留項目は継続する。
+
+設計ノウハウの応用性・汎用性に対する独立した判定は未取得。使用したpcb-design v0.3.0と過去の試行・検証履歴を維持する。[修正内容・検証・残課題](#transfer-test-result)。
