@@ -1088,3 +1088,9 @@ PCB読込結果は部品58個、配線・ビア合計673個、ゾーン6個、�
 試行中の隣接ネット短絡・間隔違反、シルク重なりを再調整した。一時プロジェクト名の不一致2試行は検証対象から外し、同じ名前と設定で再実行。最終は実Worktreeでライブラリ警告も0件。Python/SWIGの削除オブジェクト寿命に対して、削除したラッパーの参照を保存して処理した。詳細な不採用案と検証証跡は[固定報告](https://github.com/hebowiz/AI_PCB_design_test/blob/44c51ab13f65373566770e22ac4ec7282912960a/01_New_Design/kicad_direct/reports/current/README.md)と[履歴](reviews/history.md#candidate-repair-result)に保存した。
 
 所要時間：約57分。鋭い切込み2箇所、疑似直角・GND形状などの残る候補は未解決。全件完了・最終OK・製造承認とは扱わない。スキル・検査閾値・製造データの更新、設計のmainへのマージは行っていない。
+
+## 2026-11-29 21:19 JST — A-2 修正内容への承認記録
+
+ユーザーの承認を履歴へ追記し、R-0036〜R-0040の証跡を更新した。変更はdocs/reviews/review_register.md、docs/reviews/history.md、本ログ。design-review-recordsを適用し、日本語はyomiyasuの方針で点検した。
+
+実施・検証：git fetch origin、台帳の変更前後比較、git diff --check。47件・15列、既存の指摘・状態・判定・判定日時を保持し、今回の変更内容への承認と残課題の保留を区別した。CAD、固定Workspace、成果物は更新せず、mainの既存プロジェクト編集を保護した。
