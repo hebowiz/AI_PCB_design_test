@@ -1,80 +1,160 @@
 {
   "schema_version": 1,
-  "review_ids": [
+  "review_ids": [],
+  "related_review_ids": [
+    "R-0036",
+    "R-0037",
+    "R-0038",
+    "R-0039",
+    "R-0040",
+    "R-0044",
     "R-0045",
     "R-0046",
     "R-0047"
   ],
-  "base_commit": "d4480e4cddf107160b2180e46b554b9856d36194",
+  "purpose": "read-only quality-tool integration validation; existing review judgments unchanged",
+  "base_commit": "ebd0ccd62d5cbeadd0503c9d98b44c14e7212ada",
   "source_commit": "31e1be5e274ccafeecc9641bf3875dac9a8533d0",
   "inputs": {
-    "01_New_Design/kicad_direct/a2_usb_uart.kicad_dru": "4bfe052232041d63fa899c3c62286607fbfdb56778ec725392eda6d0e7807273",
-    "01_New_Design/kicad_direct/a2_usb_uart.kicad_pcb": "eef58ad17f03ac075425f6b5133dc9b931cc68bc466c130e05bc7dc19c05c938",
-    "01_New_Design/kicad_direct/a2_usb_uart.kicad_prl": "c2721cb93ef0be916f5a07705180ec2b0c238e4ca97eefcac8640b12ade9b4a5",
-    "01_New_Design/kicad_direct/a2_usb_uart.kicad_pro": "22844ea29389ed4970b32e0de88cbd4fcca972e16b1bef94984f55022d0e9324",
-    "01_New_Design/kicad_direct/a2_usb_uart.kicad_sch": "12d6b62d001915c567bb0586fa15e08d6dbef49053db931e0004526abc27ec95"
+    "01_New_Design/kicad_direct/a2_usb_uart.kicad_pcb": "eef58ad17f03ac075425f6b5133dc9b931cc68bc466c130e05bc7dc19c05c938"
   },
   "tools": {
+    "main_commit": "033da83af42559027625b25eb839b528085ab712",
+    "pcb_design": "0.4.0",
     "KiCad": "10.0.8",
-    "main_commit": "443196c4da1abdc63001fbccd1bdebc8ec538efb",
-    "pcb_design": "0.3.0",
-    "skill_sha256": "458aff84ba085bb0862eafdc0898cb2a2ede7aa860c71f12f404e5cc80f086a6"
+    "sha256": {
+      "analyze_copper_style.py": "05b93de478ef5c0e1883e440955eb30abe9dbecddc3ff66b73960daf8cd5f7f0",
+      "audit_route_geometry.py": "c03608eb9cdf9545190a389c481b1cac4d600fc16860c67a0c47a4f52221936c",
+      "audit_via_center.py": "a868b81c4e649c9a9707c8f26cb751ee868150640f4f10552db941b3b6a1b982",
+      "check_layout.py": "76f5f956f5741e69f70387d48a1b3056257929b53bc595c8b2c8d1b25f1605e3",
+      "classify_copper_candidates.py": "ce39b41e5ab3131684ebb535319b8dcfa23e450b58fdfa203cafdea926b956bc",
+      "compare_pcb_state.py": "9c3015a1e1d988d936f8d513f936ce0a63aae88514646b3e5e91244e483a68a6",
+      "render_pcb_comparison.py": "d2a83594478af096c7c204f714e0b7b30ff35ff6bdf3ab1cb13ba5ab0c7312a4",
+      "render_review_pdf.py": "ba57cde36777b8189d1868b12304ab11da3551633196c1fd21a6576de0ddb9e0",
+      "route_paths.py": "bc19deea3d5df9009bc998fec935047f98af7cca7f3fa4fd71a245310cf7abfb",
+      "run_board_quality.py": "52afc18adae63195e8380d2a5be71d829b379acc5d35b4377d8ffaf0e882543f",
+      "test_audit_via_center.py": "669e82061f7e1b739cc488e25a737038c3d5cfd46b87417cb842b7547641301f",
+      "test_board_quality_cli.py": "790dddee33b3be6deaf7db1ff5aabe6d53e808289ed73c08a9a4b2167f0dd743",
+      "test_route_paths.py": "c9aecf5436c68d2f3f19eb8bb4c4ba5f6e94d97e926468da3a15735ed99cc97d"
+    }
   },
   "commands": [
-    "pcbnew local edit and zone refill",
-    "kicad-cli pcb drc --format json --schematic-parity --all-track-errors",
-    "kicad-cli sch erc --format json",
-    "compare_pcb_state.py --allow-move C22",
-    "analyze_copper_style.py",
-    "audit_route_geometry.py",
-    "render_pcb_comparison.py"
+    [
+      "C:\\Users\\hebow\\AppData\\Local\\Programs\\KiCad\\10.0\\bin\\python.exe",
+      "-X",
+      "utf8",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv.pop(1)); p=sys.argv[1]; sys.path.insert(0,str(__import__('pathlib').Path(p).parent)); sys.argv=sys.argv[1:]; runpy.run_path(p,run_name='__main__')",
+      "C:\\Users\\hebow\\AppData\\Local\\Temp\\a2-pcb-quality-packages",
+      "D:\\Documents\\KiCad\\10.0\\projects\\99_AI_PCB_design_test\\tools\\design_review\\audit_via_center.py",
+      "--board",
+      "C:\\Users\\hebow\\AppData\\Local\\Temp\\AI_PCB_design_test\\A-2\\integration-7aimdpi7\\a2_usb_uart.kicad_pcb",
+      "--out",
+      "C:\\Users\\hebow\\AppData\\Local\\Temp\\AI_PCB_design_test\\A-2\\integration-7aimdpi7\\scan\\via.json",
+      "--packages",
+      "C:\\Users\\hebow\\AppData\\Local\\Temp\\a2-pcb-quality-packages"
+    ],
+    [
+      "C:\\Users\\hebow\\AppData\\Local\\Programs\\KiCad\\10.0\\bin\\python.exe",
+      "-X",
+      "utf8",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv.pop(1)); p=sys.argv[1]; sys.path.insert(0,str(__import__('pathlib').Path(p).parent)); sys.argv=sys.argv[1:]; runpy.run_path(p,run_name='__main__')",
+      "C:\\Users\\hebow\\AppData\\Local\\Temp\\a2-pcb-quality-packages",
+      "D:\\Documents\\KiCad\\10.0\\projects\\99_AI_PCB_design_test\\tools\\design_review\\audit_route_geometry.py",
+      "C:\\Users\\hebow\\AppData\\Local\\Temp\\AI_PCB_design_test\\A-2\\integration-7aimdpi7\\a2_usb_uart.kicad_pcb",
+      "C:\\Users\\hebow\\AppData\\Local\\Temp\\AI_PCB_design_test\\A-2\\integration-7aimdpi7\\scan\\routes",
+      "31e1be5e274ccafeecc9641bf3875dac9a8533d0",
+      "--packages",
+      "C:\\Users\\hebow\\AppData\\Local\\Temp\\a2-pcb-quality-packages"
+    ],
+    [
+      "C:\\Users\\hebow\\AppData\\Local\\Programs\\KiCad\\10.0\\bin\\python.exe",
+      "-X",
+      "utf8",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv.pop(1)); p=sys.argv[1]; sys.path.insert(0,str(__import__('pathlib').Path(p).parent)); sys.argv=sys.argv[1:]; runpy.run_path(p,run_name='__main__')",
+      "C:\\Users\\hebow\\AppData\\Local\\Temp\\a2-pcb-quality-packages",
+      "D:\\Documents\\KiCad\\10.0\\projects\\99_AI_PCB_design_test\\tools\\design_review\\analyze_copper_style.py",
+      "--board",
+      "C:\\Users\\hebow\\AppData\\Local\\Temp\\AI_PCB_design_test\\A-2\\integration-7aimdpi7\\a2_usb_uart.kicad_pcb",
+      "--out",
+      "C:\\Users\\hebow\\AppData\\Local\\Temp\\AI_PCB_design_test\\A-2\\integration-7aimdpi7\\scan\\style",
+      "--packages",
+      "C:\\Users\\hebow\\AppData\\Local\\Temp\\a2-pcb-quality-packages"
+    ],
+    [
+      "C:\\Users\\hebow\\AppData\\Local\\Programs\\KiCad\\10.0\\bin\\python.exe",
+      "-X",
+      "utf8",
+      "-c",
+      "import sys,runpy; sys.path.insert(0,sys.argv.pop(1)); p=sys.argv[1]; sys.path.insert(0,str(__import__('pathlib').Path(p).parent)); sys.argv=sys.argv[1:]; runpy.run_path(p,run_name='__main__')",
+      "C:\\Users\\hebow\\AppData\\Local\\Temp\\a2-pcb-quality-packages",
+      "D:\\Documents\\KiCad\\10.0\\projects\\99_AI_PCB_design_test\\tools\\design_review\\classify_copper_candidates.py",
+      "--board",
+      "C:\\Users\\hebow\\AppData\\Local\\Temp\\AI_PCB_design_test\\A-2\\integration-7aimdpi7\\a2_usb_uart.kicad_pcb",
+      "--metrics",
+      "C:\\Users\\hebow\\AppData\\Local\\Temp\\AI_PCB_design_test\\A-2\\integration-7aimdpi7\\scan\\combined.json",
+      "--out",
+      "C:\\Users\\hebow\\AppData\\Local\\Temp\\AI_PCB_design_test\\A-2\\integration-7aimdpi7\\scan\\classified",
+      "--packages",
+      "C:\\Users\\hebow\\AppData\\Local\\Temp\\a2-pcb-quality-packages",
+      "--conservative",
+      "--assessments",
+      "C:\\Users\\hebow\\AppData\\Local\\Temp\\AI_PCB_design_test\\A-2\\integration-7aimdpi7\\assessments.json"
+    ],
+    "kicad-cli pcb export pdf --mode-single --layers F.Cu,Edge.Cuts (without --check-zones)",
+    "kicad-cli pcb export pdf --mode-single --layers B.Cu,Edge.Cuts (without --check-zones)",
+    "render_review_pdf.py",
+    "unittest discover test_*.py",
+    "quick_validate.py",
+    "yomiyasu_lint.py"
   ],
   "artifacts": {
     "README.md": {
       "status": "generated",
-      "sha256": "79e443e5fe5fe47f0510a00673fd45c48fc1da1b159633e3ac17d4bb127fc7e5"
-    },
-    "metrics.json": {
-      "status": "generated",
-      "sha256": "6eb66b01ac4615a573035381bf948fd38f8a452a1586a89d71dcacf0561c7c50"
-    },
-    "preservation.json": {
-      "status": "generated",
-      "sha256": "f16a6a670fd5bdb96f75e9864cab1e8914a1287f91d6794ba2e818c4d35cafd4"
-    },
-    "connectivity.json": {
-      "status": "generated",
-      "sha256": "1b7b292704431347da5e0867b74610101349899ea176a861cd8ed16b5a438f97"
-    },
-    "erc.json": {
-      "status": "generated",
-      "sha256": "e7f4c3afcc98177cff0679713026aa2594594f477f8f83f5c69cebab4b7deaf1"
-    },
-    "drc.json": {
-      "status": "generated",
-      "sha256": "72f2627311340e50e4ecbf16e13d7436f00623781809f4079602e2f65b46ee52"
-    },
-    "comparison.png": {
-      "status": "generated",
-      "sha256": "b0a80ea95acaca3293353b5bc5455cc10f83e17efa6794113c5e4da69fcafaed"
+      "sha256": "8f02b70e2eaafeca61001d9d30b53dbeffa1719124ea111dae47228469d0a18c"
     },
     "details.png": {
       "status": "generated",
-      "sha256": "cdf96f84978c4036a038b3c1096d8e11ed6070015a299f304f1ed1a3f7bcb2df"
-    },
-    "pcb_front.png": {
-      "status": "generated",
-      "sha256": "f92bb75e216f0da0de856ed961e88666f8be786f268e88e6bc517a5fb03f5e48"
-    },
-    "pcb_back.png": {
-      "status": "generated",
-      "sha256": "e8301ea200398138da24e7bdc23e9c86b9fae950e445861e6d808b18f9b04b07"
+      "sha256": "c957f9e6b21d3ac18130d5667ae6bd9373faac684f2b9164207c999031e9ebca"
     },
     "inspection.html": {
       "status": "generated",
-      "sha256": "65f0e5a11ed014c19639f29a21ba69b16d6568134d7ec2dc3ef07a22f1911ffa"
+      "sha256": "b88d3abfe1ad5bb8cd595ead25e07650656f0fb2ac8879c49b89968456ba3c67"
+    },
+    "metrics.json": {
+      "status": "generated",
+      "sha256": "51e4335343c9f7111799194b18a7db4e297c4b8b47eb739fbf371b553089300b"
+    },
+    "pcb_back.png": {
+      "status": "generated",
+      "sha256": "d367ad0ced927ea9466c6acfc453b86e56cf5ba7e1c2605ff046148bab3df60f"
+    },
+    "pcb_front.png": {
+      "status": "generated",
+      "sha256": "3e0a002f5099f853a980c215c6fa30d40606dcf16e0faddd43d6dbd54ca75038"
+    },
+    "preservation.json": {
+      "status": "generated",
+      "sha256": "a5f93ba7ccb5088fba23fc2907e4bfb20c8477fac249b1e7f427c22ea04f733e"
+    },
+    "erc.json": {
+      "status": "not_run",
+      "reason": "Read-only geometry-tool validation; no CAD change or new electrical approval"
+    },
+    "drc.json": {
+      "status": "not_run",
+      "reason": "Read-only geometry-tool validation; no CAD change or new electrical approval"
+    },
+    "connectivity.json": {
+      "status": "not_run",
+      "reason": "Read-only geometry-tool validation; no CAD change or new electrical approval"
+    },
+    "comparison.png": {
+      "status": "not_applicable",
+      "reason": "No before/after CAD change; candidate comparison in details.png"
     }
   },
-  "user_judgment": "pending",
-  "elapsed_minutes": 17.707243100000003
+  "completed_at": "2026-11-29T17:08:07.162812+09:00"
 }
