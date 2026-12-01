@@ -104,8 +104,7 @@ GitHub公式リリース https://github.com/freerouting/freerouting/releases/tag
 
 - `docs/knowledge_baseline.md`: エージェントが把握した前提知識。
 - `docs/environment.md`: OS、インストール済みバージョン、配置パス、実行テストと検証結果（シークレットを記録しない）。
-- `docs/work_log.md`: 今回の具体的な実作業とエラー、回避策を時系列追記。
-- `docs/decision_log.md`: 手順やOS方針など、新たに決定したことがあれば追記。
+- `docs/reviews/history.md`: 実作業・検証結果・判断理由・未解決事項を必要な範囲で追記。
 - 必要なフォルダ構成を整え、`git status` で変更一覧を確認する。
 
 **このタスクの対象はセットアップまで。** 回路・PCBの自動生成、既存データの変更、製造発注はまだ行わない。最後に「インストール完了／未完了」「Windowsネイティブで動く範囲」「今後の障害」「ユーザー操作が必要な事項」を簡潔に報告する。

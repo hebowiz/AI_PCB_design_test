@@ -23,13 +23,14 @@ AIによる回路・基板設計の実地検証プロジェクト（開始: 2026
 
 ## KiCadで最新A-2を開く場所
 
-**固定ローカルWorktree（ローカルCodexによる初回セットアップが必要）**
+人間用の通常フォルダから開きます。CodexがGitの対象版と照合し、未取り込み編集を保護して更新します。
 
 ```text
-<リポジトリ>/workspaces/A-2/01_New_Design/kicad_direct/a2_usb_uart.kicad_pro
+<リポジトリ>/review/A-2/a2_usb_uart.kicad_pro
+<リポジトリ>/human-edit/A-2/a2_usb_uart.kicad_pro
 ```
 
-`main/01_New_Design/kicad_direct/`にあるA-2回路図は初期設計であり、R-0016まで修正された最新版ではありません。固定Worktreeはリポジトリ内に作りますが、Gitの`workspaces/`をignoreするためGitHub上には表示されません。詳細は[固定ワークスペース運用](docs/design_workspaces.md)を参照。
+日常レポートは`reports/A-2/`。いずれもGit管理外です。正式履歴はmainの[history.md](docs/reviews/history.md)から参照します。main内のCADを最新設計とは仮定しません。[作業環境](docs/design_workspaces.md)と[保存規約](docs/review_artifacts.md)を参照してください。
 
 ## ディレクトリ
 - `01_New_Design/specs/` — A-1/A-2/A-3に共通の要求仕様
@@ -49,14 +50,13 @@ Codexからの利用: `$pcb-pipeline`。
 
 **注意:** オリジナルはmacOS/Linux向け。Windows環境での実行可否・必要な変更は未検証。スキルを配置しただけではatopile/KiCad/Freerouting/Java等はインストールされません。
 
-レビュー議事録の自動整理と品質チェックには、独立スキル[design-review-records](.agents/skills/design-review-records/SKILL.md)を適用します。回路設計・回路図・PCB・製造のレビュー台帳は共通で、変更履歴と技術的な判断を保持します。
+レビュー議事録の自動整理と品質チェックには、独立スキル[design-review-records](.agents/skills/design-review-records/SKILL.md)を適用します。回路設計・回路図・PCB・製造の正式記録をhistory.mdへ集約し、技術的な判断と人間の判定を保持します。
 
 ## 記録と安全
 
 - `AGENTS.md`: Codexの作業ルール
-- `docs/discussion_log.md`: 議論・技術的仮説
-- `docs/decision_log.md`: 決定と判断理由
-- `docs/work_log.md`: 実施作業・結果・検証証跡
+- `docs/reviews/history.md`: 設計・変更・レビューの正式記録
+- 旧discussion_log・decision_log・work_logとレビュー台帳は履歴資料として保持
 - `docs/report_outline.md`: 後日レポート化するための章立て
 - [回路図・基板図の横並び比較（ユーザーレビュー前）](docs/initial_3way_review.md)
 - [3方式の統合レポート](docs/design_integration_report.md)

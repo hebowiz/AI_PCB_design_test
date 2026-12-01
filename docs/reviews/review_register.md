@@ -1,3 +1,5 @@
+> 履歴資料：2026-12-01以降はmainの`docs/reviews/history.md`へ記録する。以下は当時の記録・規則であり、現行運用には適用しない。既存の判定・未解決事項は保持する。
+
 # 共通レビュー台帳
 
 正本はmainの本ファイル。運用は[README](README.md)、個別詳細は[details/](details/)、ひな形は[詳細テンプレート](templates/review_detail.md)を参照する。

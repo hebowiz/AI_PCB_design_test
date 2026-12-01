@@ -21,8 +21,18 @@ __pycache__/
 # Local setup logs can contain user-specific paths
 /.setup-local/
 
-# Fixed local CAD review worktrees (each nested folder is its own Git worktree)
+# Legacy worktrees; retained for recovery
 /workspaces/
 
-# Disposable review trials; final evidence uses reports/current/
+# Legacy disposable review trials
 /.review-tmp/
+
+# Fixed local copies and daily outputs (formal history stays in docs)
+/review/
+/human-edit/
+/reports/
+/discussion/
+/temp/
+# Old tracked reports remain historical; do not add daily outputs here
+/01_New_Design/*/reports/
+/02_Design_Modification/reports/

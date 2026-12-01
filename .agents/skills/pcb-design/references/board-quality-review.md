@@ -6,7 +6,7 @@ BOARD-QUALITY-REVIEW v0.1。CAD標準DRCで扱わない配置・経路・銅箔�
 
 対象コミットとPCB・設定のハッシュ、層構成、ネット、部品、パッド、ビア、線分、保存済みゾーンを列挙する。最新設計をmainの旧CADと取り違えない。人間の編集は保護し、検査はGit管理外のコピーへ実行する。保存済みゾーンを調べる工程では再充填・保存しない。再充填が必要なら別工程とし、前後の版と検査結果を分ける。
 
-[共通ツール](../../../../tools/design_review/README.md)の`run_board_quality.py`を使う。出力先は一時領域で試し、最終版だけ[固定成果物規約](../../../../docs/review_artifacts.md)の`reports/current/`へ発行する。入力、ツールのコミット／ハッシュ、条件、実行状態、母数、全候補を`metrics.json`に保存する。候補画像は`inspection.html`に集約する。
+[共通ツール](../../../../tools/design_review/README.md)の`run_board_quality.py`を使う。出力先は一時領域で試し、レビュー用の結果は[保存規約](../../../../docs/review_artifacts.md)のGit管理外`reports/<CASE>/`へ上書きする。入力、ツールのコミット／ハッシュ、条件、実行状態、母数、全候補を`metrics.json`に保存する。候補画像は`inspection.html`に集約する。
 
 ## 検査の役割分担
 

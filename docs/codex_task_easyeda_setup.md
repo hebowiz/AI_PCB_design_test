@@ -1,3 +1,5 @@
+> 過去の作業・統合時点の記録。現在の記録先・保存先は[レビュー運用](reviews/README.md)と[保存規約](review_artifacts.md)に従う。
+
 # Codex実行指示：3設計手段・4検証ケースの前提把握とEasyEDA Pro導入
 
 作業対象：`hebowiz/AI_PCB_design_test`（Windows PCのローカルclone）

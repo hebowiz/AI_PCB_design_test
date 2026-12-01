@@ -29,5 +29,5 @@
 ## 成果物
 
 - `docs/environment.md`にバージョン、インストール先、CLI導通結果。
-- `docs/work_log.md`に実施手順・例外・エラー・ユーザー操作が必要だった点。
+- `docs/reviews/history.md`に実施結果・判断理由・未解決事項。
 - A-3の設計開始後に`01_New_Design/easyeda/`へ設計ソース、スクリプト、レビュー記録。生成エクスポートは`exports/`へ（Git除外）。

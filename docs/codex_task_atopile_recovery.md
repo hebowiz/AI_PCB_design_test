@@ -1,3 +1,5 @@
+> 過去の作業・統合時点の記録。現在の記録先・保存先は[レビュー運用](reviews/README.md)と[保存規約](review_artifacts.md)に従う。
+
 # Codex作業指示：A-1のatopile起動障害を安全に切り分け・修復する
 
 まず`AGENTS.md`、`docs/environment.md`、`docs/work_log.md`、`docs/setup_issues_2026-11-19.md`を読む。現在のGit差分と使用ツールを検査する。**回路・基板の設計は今回始めない。**

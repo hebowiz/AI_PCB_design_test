@@ -2,7 +2,7 @@
 name: pcb-design
 description: "Develop PCB placement and routing methods from human CAD demonstrations, explain design decisions, and practice approved methods independently. Use for new PCB design, redesign, staged placement and routing, whole-board quality reviews, demonstration analysis, reproduction and transfer tests; not for schematic styling or review bookkeeping alone."
 metadata:
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # PCB配置・配線設計とノウハウの実践
@@ -24,7 +24,7 @@ metadata:
 
 ## 分析から実践へ
 
-[人間実演の手順](../../../docs/reviews/README.md#人間の修正実演から設計手法を学ぶ運用)に従う。人間の説明に数値化や厳密なアルゴリズムを要求しない。説明とCAD差分を照合し、次の順で方法を整理する。
+[人間実演の手順](../../../docs/reviews/README.md#人間の修正実演)に従う。人間の説明に数値化や厳密なアルゴリズムを要求しない。説明とCAD差分を照合し、次の順で方法を整理する。
 
 1. 問題の認識。対象のネット・端子・帰路・周辺部品を特定し、どの配置関係や配線形状が問題かを示す。検出候補と確認済みの問題を分ける。
 2. 判断の根拠。人間の発言とCADから確認できる事実を分け、変更した理由・優先した制約・維持した条件を示す。発言にない理由はCodexの解釈と明記する。
@@ -48,7 +48,7 @@ metadata:
 
 - `pcb-pipeline`はCAD操作・連携・出力の参考。A-2ではKiCadを直接使い、atopileや無断の全体再生成を適用しない。既存の上流コピーは変更しない。
 - 回路図の設計・検証は`schematic-design`、作図規約は`schematic-style-standard`に従う。
-- ID、判定、履歴は`design-review-records`、独立環境と人間の編集保護は`design-workspace-management`に従う。
+- 判定、履歴、必要な識別子は`design-review-records`、独立環境と人間の編集保護は`design-workspace-management`に従う。
 - [固定成果物規約](../../../docs/review_artifacts.md)を使う。再利用できる処理だけを`tools/design_review/`へ置き、一時コード・試行画像はGit管理外へ保存する。
 
 ## 暫定手法 PAD-ESCAPE v0.1 — パッド出口と接続先から経路を考える
@@ -82,7 +82,7 @@ metadata:
 4. 同一ネットの分岐は共通幹線から作る。近接並走で細い空隙を残さず、必要な分岐補強は銅箔外周で判断する。中心線に三角形があっても内部が銅箔で埋まる補強と、不要なループ・重複線分を区別する。パッド入口はPAD-ESCAPEも参照する。
 5. 配線後にGNDを再充填する。撤去配線に沿った古い切抜きは不要になっていないか確認し、必要な帰路・サーマルと不要な半島を区別する。GND修正が別件なら未完了の範囲を残し、この手法でGND品質まで保証したことにしない。
 
-**検証と完了条件**。部品・端子・ネット整合、保護配置、ERC・DRC・未配線を確認し、ネット別の層切替数・配線長・幅と、分岐の空隙・重複・パッド入口を前後比較する。DRC後も表裏と局所画像を確認する。件数の減少だけで完了にせず、対象範囲の要修正箇所、残すビアの理由、別件の残課題を示す。判定範囲はレビュー台帳へ記録する。
+**検証と完了条件**。部品・端子・ネット整合、保護配置、ERC・DRC・未配線を確認し、ネット別の層切替数・配線長・幅と、分岐の空隙・重複・パッド入口を前後比較する。DRC後も表裏と局所画像を確認する。件数の減少だけで完了にせず、対象範囲の要修正箇所、残すビアの理由、別件の残課題を示す。判定範囲はmainのhistory.mdへ記録する。
 
 **適用の限界**。前面優先、ビア数、線幅、部品移動量、サーマル本数を固定値として他基板へ移さない。層構成・帰路・部品形状・電流条件に合わせて選ぶ。今回のGND仕上げとサーマル1本の条件を、検証済みの汎用GND設計手法に含めない。次の評価は未修正の類似箇所へこの手順から独立に経路を考案し、結果と手法の人間判定を得ることで行う。
 

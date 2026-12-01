@@ -2,7 +2,7 @@
 name: schematic-design
 description: "Create, edit, review, and validate human-readable electronic schematics (especially KiCad). Apply electrical integrity preservation, design-intent tracing, versioned quality gates, rendered-image inspection, and regression checks; pair with exactly one selected schematic-style-* skill when a drawing style is requested."
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # 回路図作成・変更の共通スキル
@@ -43,7 +43,7 @@ metadata:
 3. **スタイル回帰検査**：選択スタイルの「必須・原則・例外」のチェックを**今回変更した箇所だけでなく、影響のあった周辺ブロックにも**実施する。既存ルールの退行を記録する。詳細は[品質ゲート](references/quality-gates.md)。
 4. **描画出力**：全体PDF/PNGと、変更がある機能ブロックの拡大図を実際に開いて確認する。名前・定数・ピン・線・接続点を判読できる倍率で確認する。
 5. **設計データ保全**：PCB・BOM・製造データ・他ブランチ・ライブラリ等の変更禁止対象を差分で確認。必要ならSHA/オブジェクトIDで保全検証。
-6. **証跡と報告**：適用スタイルと版、チェック項目の結果、未達成の例外と理由、ユーザー確認が必要な箇所を残す。レビュー台帳への記録が必要な場合は`docs/reviews/`のルールを使う。
+6. **証跡と報告**：適用スタイルと版、チェック項目の結果、未達成の例外と理由、ユーザー確認が必要な箇所を残す。正式記録は`docs/reviews/`のルールに従いmainのhistory.mdへ追記する。
 
 ## 自動検査と画像検査の責務を分離
 
