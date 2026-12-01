@@ -2,7 +2,7 @@
 name: schematic-design
 description: "Create, edit, review, and validate human-readable electronic schematics (especially KiCad). Apply electrical integrity preservation, design-intent tracing, versioned quality gates, rendered-image inspection, and regression checks; pair with exactly one selected schematic-style-* skill when a drawing style is requested."
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # 回路図作成・変更の共通スキル
@@ -18,13 +18,19 @@ metadata:
 - 設計・回路・PCB・製造の変更を混同しない。レビュー対象を変更する場合はブランチ/コミットと実施承認を確認する。
 - 明示されていない技術要件や検証結果を推定で「合格」にしない。
 
+## 電磁気的な設計意図とPCBへの引継ぎ
+
+作業前に[電磁気的な共通設計原則](../electromagnetic-design/SKILL.md)を必ず読む。発生源・被干渉側・結合経路・重要な往復電流ループ・参照面を機能マップへ加え、PCBで守る配置関係と帰路、未確定条件を引き継ぐ。回路方式や部品選定の一般的な手法は今回未体系化であり、完成した設計手順とは扱わない。
+
+機能ブロックを識別でき、局所の接続、信号と電源の流れ、コンデンサ・フィルタ・FB・保護部品と対応ピンの関係が追える図面にする。すべてのブロックをネットラベルで分断しない。作図は選択中のスタイルを維持し、図面上の距離をPCBの配線長や低インダクタンスの証明にしない。`layout-only`で電気的な改善が必要と分かった場合は提案として記録し、接続・定数・型番は承認なく変更しない。
+
 ## 作業前：作図契約を確定
 
 1. **対象・基準**：元回路/ブランチ/コミット、CAD版、使用ライブラリ、図面の対象範囲と禁止変更範囲を記録する。
 2. **作業の種類**を指定：`layout-only`（描画表現のみ）か、`electrical-change`（承認済み回路変更を含む）か。無指定なら既存回路では`layout-only`。
 3. **スタイル**：選択したスタイル名と版、プロジェクト固有の例外指示、ユーザーのレビュー指摘を明示する。
 4. **基準証跡**：回路図の複製、部品/ピン/ネットの一覧、可能ならERC・PDF/PNG、既存の設計状態を保存する。元設計・他ブランチを上書きしない。
-5. **機能マップ**：入出力、電源系統、保護、発振、制御、パスコン、関連ネットなどを整理。接続の実体と作図位置を分けて考える。
+5. **機能マップ**：入出力、電源系統、保護、発振、制御、パスコン、関連ネットに加え、ノイズ発生源・被干渉側・重要電流ループ・参照面/帰路・PCB実装への引継ぎを整理。接続の実体と作図位置を分けて考える。
 
 既存の作業ブランチや元図の作図スクリプトを無条件に再実行しない。補助スクリプトには入力ハッシュ確認と非破壊的な再実行条件を付ける。
 

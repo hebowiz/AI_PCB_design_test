@@ -1,13 +1,26 @@
 ---
 name: pcb-design
-description: "Develop PCB placement and routing methods from human CAD demonstrations, explain design decisions, and practice approved methods independently. Use for PCB layout know-how, whole-board quality reviews, demonstration analysis, reproduction and transfer tests; not for schematic styling or review bookkeeping alone."
+description: "Develop PCB placement and routing methods from human CAD demonstrations, explain design decisions, and practice approved methods independently. Use for new PCB design, redesign, staged placement and routing, whole-board quality reviews, demonstration analysis, reproduction and transfer tests; not for schematic styling or review bookkeeping alone."
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
-# PCB設計ノウハウの抽出と実践
+# PCB配置・配線設計とノウハウの実践
 
 人間の判断を、配置・配線の候補を考案する手順へ整理する。暫定手法を以下に蓄積する。基板結果のOKと手法自体の検証状況を区別する。既存の検査閾値や禁止事項を、そのまま検証済みの設計ノウハウにしない。
+
+## 新規PCB設計・再設計の段階設計
+
+新規・全面再設計では、[電磁気的な共通設計原則](../electromagnetic-design/SKILL.md)を必ず読み、以下の機能別手順を適用する。人間実演からの抽出・独立修正では従来の承認範囲と比較手順を維持し、無断で全面再設計しない。
+
+- [DESIGN-INPUTS](references/design-inputs.md)：人間指定条件、機構・メーカー制約、層構成、実装・製造・評価。
+- [BLOCK-LAYOUT / BOARD-FLOORPLAN](references/layout-planning.md)：ブロック内の往復ルートと外部引出しの成立、全体配置と主要ICの向き。両方の図示・人間レビューは必須。
+- [ROUTING-PLAN / GROUND-DESIGN](references/routing-ground.md)：重要経路を先に確保し、配線・電源・GND・ビアを設計する。PAD-ESCAPE、SAME-LAYER-ROUTINGも使用する。
+- [STAGE-REVIEW](references/review-gates.md)：工程別成果物・承認・手戻り・最終検査。BOARD-QUALITY-REVIEWを併用する。
+
+基本の工程はG0入力・回路分類→G1ブロック内配置/仮配線→G2全体配置/主要経路計画→G3重要配線→G4その他配線→G5 GND仕上げ→G6最終レビュー。G1/G2を省略しない。人間の明示承認を得るまで次工程へ進まない。配線成立性が悪ければ配置に戻り再承認する。GND計画はG1以前から考慮する。
+
+これらは2026-12-01までの人間の設計思想を反映した暫定手法であり、実設計での予防効果・汎用性・実機特性は未検証。案件固有値と共通方針を区別し、設計上の例外を無断適用しない。
 
 ## 分析から実践へ
 
@@ -30,6 +43,8 @@ metadata:
 未検証の知見は暫定とし、「再現」「応用」「予防」「汎用化」ごとに証跡と人間判定を残す。再現でOKでも、他の段階は未検証のままにする。最初の知見が得られた時点で必要な手法だけを本スキルに追記し、量が増えた場合に限り機能別のreferencesへ分ける。事例別ファイルは増やさない。
 
 ## 役割と保存先
+
+新規・再設計の設計判断は本スキル、回路・PCB共通の原則は`electromagnetic-design`が担当する。全体の再設計は明示された依頼範囲でのみ行う。
 
 - `pcb-pipeline`はCAD操作・連携・出力の参考。A-2ではKiCadを直接使い、atopileや無断の全体再生成を適用しない。既存の上流コピーは変更しない。
 - 回路図の設計・検証は`schematic-design`、作図規約は`schematic-style-standard`に従う。
@@ -71,6 +86,8 @@ metadata:
 
 **適用の限界**。前面優先、ビア数、線幅、部品移動量、サーマル本数を固定値として他基板へ移さない。層構成・帰路・部品形状・電流条件に合わせて選ぶ。今回のGND仕上げとサーマル1本の条件を、検証済みの汎用GND設計手法に含めない。次の評価は未修正の類似箇所へこの手順から独立に経路を考案し、結果と手法の人間判定を得ることで行う。
 
+1〜2層でサーマル1本を許容する新方針は[ROUTING-PLAN / GROUND-DESIGN](references/routing-ground.md)を参照する。上記は実演時点の検証範囲を示す履歴であり、新方針を汎用検証済みへ変更するものではない。同一ネット分岐後の離隔、層選択、電源ベタの使用条件も同文書に従い、案件の必須条件との競合を人間へ提示する。
+
 ## 暫定手法 BOARD-QUALITY-REVIEW v0.1 — 全基板の検出と評価
 
 局所修正でも全基板を読み取り走査し、対象外への影響を確認する。[全基板レビュー手順](references/board-quality-review.md)を読み、既存の銅箔・接続グラフ検査とビア中心検査を組み合わせる。検出、CAD形状との照合、修正案、修正、再検証、人間判定を分ける。今回の承認範囲外は自動修正しない。
@@ -80,3 +97,8 @@ metadata:
 R-0044の[パッド出口・分岐・ビア中心接続の実演](../../../docs/reviews/history.md#r0044-human-demonstration)も参照する。出口の直線部を固定長にせず、パッドと接続先の関係から45°区間を考える。中心に達する1本だけでビア全体を合格にせず、別枝を調べる。一方、中心を通る線分や、通常の曲げから中心へ続く線分を欠陥に数えない。
 
 状態は暫定。A-2固定版での検査実装・参照箇所との照合は[統合検証記録](../../../docs/reviews/history.md#board-quality-integration)に残す。ユーザーが承認したR-0045〜R-0047の修正結果と、検査法の網羅性・他基板への汎用性は別に評価する。
+
+## 統合根拠と検査の対応範囲
+
+- [54論点・Excel原本との対応と統合検証](../../../docs/pcb_skill_integration.md)。元の合意欄・状態と、今回採用した暫定手順を区別する。
+- [現行検査の対応範囲・手動確認・将来候補](references/inspection-coverage.md)。設計方針の追加を自動検査の実装完了と扱わない。

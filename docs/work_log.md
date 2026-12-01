@@ -1102,3 +1102,17 @@ PCB読込結果は部品58個、配線・ビア合計673個、ゾーン6個、�
 manifest入力30ファイル、ローカル履歴4ファイルとmain既存設定の保全を確認。pcbnew.LoadBoardで58部品・配線とビア628個・6ゾーン・1.6mmを確認した。追跡対象の差分はない。CAD再生成、ERC/DRC再実行、他Workspace更新は行っていない。残る配線品質課題とレビュー保留を維持する。
 
 管理文書の変更はdocs/design_workspaces.mdと本ログ。日本語はyomiyasuの方針で点検し、git diff --checkで確認。ローカル照合結果はworkspaces/update_A-2_latest.jsonへ保存した。
+
+## 2026-12-01 22:02 JST — PCB設計スキルの統合
+
+目的：PCB_design_skill_update.zipのINTEGRATE.mdに従い、新規・再設計の手順を既存スキルへ追加する。skill-creator、pcb-design、schematic-design、spreadsheetsの原本読取、yomiyasuを適用した。
+
+操作：git fetch origin、最新main/未コミット変更の確認、zipfileでパスを検証してOS一時領域へ展開、openpyxlの読み取り専用モードでExcel54論点とSOURCE_MAPを照合。既存コードの機能と制約を読み、追加5文書を統合し、参照文書inspection-coverage.mdを作成した。新しい検査コードは作成していない。
+
+変更：AGENTS.md、pcb-design入口と機能別参照、electromagnetic-design、schematic-design入口、docs/pcb_skill_integration.md、discussion_log.md、decision_log.md、本ログ。詳細な全件対応、役割・版、競合の扱いは統合記録に保存。原本ZIP・Excelはローカルで保持し、Gitへ追加しない。
+
+検証：3スキルのquick_validate.py成功、54ID/論点名一致、ローカルリンク42件、旧手法本文保全、既存検査unittest 27件成功、保護対象1419ファイルのSHA256一致。KiCad 10.0.8同梱Pythonと既存Shapely/NetworkX等を使用。表・日本語・git diff --checkを点検した。47件のレビュー台帳・判定、main既存設定、設計ブランチと固定Workspaceは変更していない。
+
+エラーと対処：一時領域の.agents作成とその展開ファイル読取はアクセス拒否となったため、対象パスを指定した権限昇格で実行。構造検証はPyYAML不足で失敗し、一時領域の専用依存フォルダにPyYAML 6.0.4を配置して再実行した。リポジトリや共有ランタイムへの依存追加はない。台帳照合の初回処理はリンク付きIDだけを抽出して失敗したため、ID列のリンク有無に依存しない抽出へ直し、47件・15列を確認した。
+
+未検証：新規・多層基板での手法の効果、実機SI/PI/EMC・熱・実装特性。実CADの全走査・ERC/DRC・再設計は行っていない。新しい電源抵抗・離隔・結合等の検査は実装候補として残した。
