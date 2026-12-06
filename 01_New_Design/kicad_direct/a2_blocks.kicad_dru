@@ -1,0 +1,6 @@
+(version 1)
+(rule "G1 exact through via" (condition "A.Type == 'Via'") (constraint via_diameter (min 0.6mm) (max 0.6mm)) (constraint hole_size (min 0.3mm) (max 0.3mm)))
+(rule "Excel via to via all nets" (condition "A.Type == 'Via' && B.Type == 'Via'") (constraint physical_clearance (min 0.5mm)))
+(rule "Excel pad to via all nets" (condition "(A.Type == 'Pad' && B.Type == 'Via') || (A.Type == 'Via' && B.Type == 'Pad')") (constraint physical_clearance (min 0.2mm)))
+(rule "Excel ground zone clearance" (condition "A.Type == 'Zone' || B.Type == 'Zone'") (constraint clearance (min 0.2mm)))
+(rule "Excel zone to zone" (condition "A.Type == 'Zone' && B.Type == 'Zone'") (constraint clearance (min 0.5mm)))
