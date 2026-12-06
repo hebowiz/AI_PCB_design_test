@@ -703,3 +703,23 @@ CAD変更はPCBだけ。回路図・設定・ライブラリ・製造データ�
 | R-0043 | 未着手 | 未判定 |
 
 旧IDの全詳細は旧台帳とその証跡リンクから取得できる。R-0036〜R-0040は直近の変更内容への限定承認後も保留。切込み・折返し・GND形状と、R-0043の別件GND修正を未完了のまま引き継ぐ。人間実演から抽出した手法の応用・予防・汎用性と実機特性も、今回の移行では新たに検証していない。
+
+
+<a id="a2-redesign-g0"></a>
+## 2026-12-07 00:33 JST — A-2全面再設計のG0提出
+
+ユーザーは最新回路図を維持した全面再設計を指示し、各工程で人間承認を得るG0〜G6方式を指定した。今回はG0だけを実施。CAD基準は`44c51ab13f65373566770e22ac4ec7282912960a`（直近PCB変更`e5937097c068fb12ac6e95df56c0f128171af308`、回路図変更`07cc2d9ab3d8d41842a378ee1c1a4df9c263ae0a`）。独立Worktree `C:/Users/hebow/.codex/worktrees/a2-redesign/99_AI_PCB_design_test`、ブランチ`codex/a2-pcb-redesign`を作成した。旧PCB・レビュー用／人間編集用コピーは更新していない。
+
+正式仕様は明示添付の`D:/download/PCB_design_spec_DRC_updated.xlsx`。SHA256は`f09c433eda411797582e093841ce8d988e9697df9bf410d039f6492f746ff369`。設計ブランチへ原本の無変更コピーと解釈を保存：[G0設計入力](https://github.com/hebowiz/AI_PCB_design_test/blob/16e42eddcbc83f88be79ed0949f3d712bc0d9747/01_New_Design/kicad_direct/specs/redesign_inputs.md)。提出コミット`16e42eddcbc83f88be79ed0949f3d712bc0d9747`はGitHub反映済み。設計本体・製造データは無変更。
+
+22×50mm、1.6mm、2層、全A面実装、USB上端中央・TX/RXを含むJ2下端中央を入力条件とした。コア1.49mm・εr4.5、両面銅35µm、レジスト各20µmの合計1.6mmを使用予定。旧銅箔−端距離0.25mmは継承せず、新仕様0.5mm等のDRC条件を標準設定・カスタム規則・追加検査へ割り当てる計画を作成した。まだCADへ設定していない。
+
+58部品を9機能ブロックへ漏れ・重複なく分類。U1の多機能は実ピン群で関連付け、USB・水晶・局所電源／帰還を先行し、L2のGND連続性と往復ループを優先する。コネクタは公式の基板端・ランド寸法を確認し、旧座標を流用しない。スイッチ全寸法・操作空間、FT232H最新版本文差分、USBの幅／間隔・遷移、VIO負荷と温度、製造公差・実機特性は未確定として解決工程を記した。
+
+ユーザーは表面処理欄の意図をOSPと確認した。レジスト開口+0.05mmとダム0.2mmは既存ランドのU1（計算0.10mm）、U2/U5（0.15mm）で両立しない。ユーザーは狭ピッチ部だけ例外候補として検討する方針を承認した。これは製造可否や例外値の最終承認ではなく、部品・ランドの無断縮小は行わない。
+
+検証：KiCad 10.0.8で基準ネットリストとPDF/PNGを出力、ERCエラー／警告0件。既存無視設定4種（single_global_label、four_way_junction、simulation_model_issue、footprint_filter）は維持し、追加なし。58部品・55ネット・197シンボル端子を確認。PCBの218パッドは機構穴・重複パッドを含む別母数として区別した。main・新Worktree・人間用コピーの保護対象153ファイルはSHA256不変。Excel原本との一致、Markdown表、git diff --check、G0図面の目視を確認。新仕様のDRC・新配置・再配線・GND再充填は未実施。
+
+使用規則はmain `b2891c12cfd3da8b817a56147a6c86e970d51914`。pcb-design 0.5.1、electromagnetic-design 0.1.0、schematic-design 0.2.1、design-review-records／design-workspace-management 0.3.0、spreadsheetsとyomiyasuを適用。スキルは変更していない。日常資料は固定ローカル`reports/A-2/redesign/README.md`、同所に機能図・積層図・回路図PDF/PNG・ネットリスト・ERC・保全結果を保存した。旧未判定証跡を保持して別設計の固定サブフォルダを使用した。
+
+G0はレビュー提出段階で、人間の工程承認は未取得。G1以降は未着手。既存の保留項目・ユーザー判定、mainの既存プロジェクト設定の未コミット編集を保持した。
