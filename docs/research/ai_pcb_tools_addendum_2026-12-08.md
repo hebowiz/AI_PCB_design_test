@@ -2,7 +2,7 @@
 
 調査日：2026年12月8日（日本時間）
 
-[前回の比較調査（12月7日時点）](ai_pcb_skills_comparison_2026-12-07.md)への追補。前回の判断・設計状況は当時の記録として保持する。[更新スライド](../presentations/A2_AI_PCB_interim_report_20261208.pptx)も参照。
+[前回の比較調査（12月7日時点）](ai_pcb_skills_comparison_2026-12-07.md)への追補。前回の判断・設計状況は当時の記録として保持する。[他者調査の更新スライド（本編8枚＋付録5枚）](../presentations/AI_PCB_Skills_Comparative_Review_20261208.pptx)も参照。指定された[元スライド](https://chatgpt.com/space/page_ca2d3e30492081919dafa532579905f4)を更新し、[追記前の原版（本編8枚＋付録3枚）](../presentations/AI_PCB_Skills_Comparative_Review_20261207_original.pptx)も保持した。
 
 ## 1. 結論
 

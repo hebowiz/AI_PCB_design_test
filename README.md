@@ -42,6 +42,8 @@ AIによる回路・基板設計の実地検証プロジェクト（開始: 2026
 
 ## 調査・中間報告
 
+- [他者調査スライド：AI基板設計 自作スキルをどう育てるか（2026-12-08、本編8枚＋付録5枚）](docs/presentations/AI_PCB_Skills_Comparative_Review_20261208.pptx)
+- [他者調査スライド・追記前の原版（2026-12-07、本編8枚＋付録3枚）](docs/presentations/AI_PCB_Skills_Comparative_Review_20261207_original.pptx)
 - [TraceMaker・BoardProof追加調査とA-2への適用案（2026-12-08）](docs/research/ai_pcb_tools_addendum_2026-12-08.md)
 - [AI基板設計スキルの比較調査（2026-12-07時点）](docs/research/ai_pcb_skills_comparison_2026-12-07.md)
 - [A-2中間報告スライド・更新版（PowerPoint、8枚）](docs/presentations/A2_AI_PCB_interim_report_20261208.pptx)

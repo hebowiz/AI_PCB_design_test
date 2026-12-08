@@ -792,3 +792,13 @@ TraceMakerは固定版`0926391497edd70d27d7ee38fa6e83e64c58cda4`、BoardProofは
 [スライド](../presentations/A2_AI_PCB_interim_report_20261208.pptx)は既存5枚の体裁を保持して更新し、TraceMaker、BoardProof、適用案の3枚を追加した。白地・モノトーン、Meiryo UI、ページ番号なし。main調査基準`b226ab11ce99273a747b645fe874732ff9b5ee5d`の正式履歴と設計候補`460cc68e08a10c79f910c9461a9ba4eedb75fac6`に基づき、内部未接続0・ブロック間26、USB90Ω未達、G1人間判定待ち・G2未着手へ現状説明を更新した。旧不成立案の模式図は比較用と明記した。G1の承認やCADのmain統合は行っていない。
 
 検証：TraceMaker上流のDRC差分判定単体テスト21件成功。BoardProof最終判定の主要6フラグ全64組合せで優先順と付随情報保持を確認した（64/64）。これらはルータ・KiCad・EasyEDA・ngspiceを用いた基板試験ではない。PowerPointは8枚、編集可能な表3枚を含み、パッケージ・サイズ・フォント・再読み込み検査を通過。全8枚を描画して確認した。デスクトップPowerPointでの実行確認は未実施。旧履歴・人間判定を保持し、CAD・仕様・スキル・製造データは無変更。
+
+## 2026-12-08 15:07 JST — 他者調査スライドの原版保全と追加調査の反映
+
+ユーザーが指定した[元スライド](https://chatgpt.com/space/page_ca2d3e30492081919dafa532579905f4)「AI基板設計スキルの現状と改良案」を確認した。本編8枚（表紙を含む）＋付録3枚、計11枚の資料は残っており、先のA-2中間報告とは別資料だった。元スライドのsequence 14を[追記前のPowerPoint](../presentations/AI_PCB_Skills_Comparative_Review_20261207_original.pptx)として保全した。前項の中間報告と履歴も保持する。
+
+本編8枚の流れと図解を保ち、比較表・補強候補・評価方法へTraceMakerとBoardProofを反映した。TraceMakerの配線アルゴリズム・幾何判定と、BoardProofの不良注入・最終判定・証跡を付録D/Eへ各1枚追加した。[更新版](../presentations/AI_PCB_Skills_Comparative_Review_20261208.pptx)は本編8枚＋付録5枚、計13枚。元スライドもsequence 15へ保存済み。READMEと追加調査レポートからこの他者調査資料へリンクした。公開先mainへの反映はユーザーの明示指示による。
+
+出典は前項と同じ固定版の公開文書・コード。A-2への導入効果は未評価とし、BoardProofの収集データ上の変異テストと、実CADを通じた一貫検証を区別した。CAD・仕様・スキル・製造データは無変更。G1人間判定待ち、G2未着手の状態を維持した。
+
+検証：原版11枚と更新版13枚のPowerPointパッケージ、サイズ、Meiryo UIのフォント指定、再読み込み検査が成功した。更新版の全13枚を再描画して図・表・文字の配置を確認し、編集可能な表7枚を保持した。元スライドは保存後の再読込で13枚と追加内容を確認した。デスクトップPowerPointでの実行確認は未実施。公開基準mainはd933be3dd238494fdb5d1a614be9623fe85ee91d。
