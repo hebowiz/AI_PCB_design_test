@@ -40,6 +40,12 @@ AIによる回路・基板設計の実地検証プロジェクト（開始: 2026
 - `02_Design_Modification/` — B-2だけの作業（KiCad既存設計修正）
 - `docs/` — 議論、決定、作業、ツール環境、評価
 
+## 調査・中間報告
+
+- [TraceMaker・BoardProof追加調査とA-2への適用案（2026-12-08）](docs/research/ai_pcb_tools_addendum_2026-12-08.md)
+- [AI基板設計スキルの比較調査（2026-12-07時点）](docs/research/ai_pcb_skills_comparison_2026-12-07.md)
+- [A-2中間報告スライド・更新版（PowerPoint、8枚）](docs/presentations/A2_AI_PCB_interim_report_20261208.pptx)
+
 ## スキル・出典
 
 `.agents/skills/pcb-pipeline/` に [nobkat/auto-pcb-skill](https://github.com/nobkat/auto-pcb-skill) の `pcb-pipeline` スキルを、試験用に取り込んでいます（MIT License）。出典、取得リビジョン、ライセンスについては `THIRD_PARTY_NOTICES.md` を参照してください。

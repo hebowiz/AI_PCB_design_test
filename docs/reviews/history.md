@@ -782,3 +782,13 @@ API試行で配線と重なったGNDビアのネットが変わる事例があ�
 公開前に131保護ファイルのハッシュ不変を確認。未取り込み編集・ロックがないことを確認した後、確定コミットから`review/A-2-redesign/`の45ファイルを照合して更新した。ローカル限定モデル2点はGitへ追加せず保持。開くファイルは`D:/Documents/KiCad/10.0/projects/99_AI_PCB_design_test/review/A-2-redesign/a2_blocks.kicad_pro`。元回路図、旧PCB、Excel、ライブラリ、BOM/Gerber、review/A-2、human-edit/A-2、mainの既存未コミット設定は不変。設計ブランチをmainへマージしていない。
 
 日常資料は固定reports/A-2/redesignのinspection.html、README、設計メモ、全体/局所/比較/向きPNG、KiCad PDF、ERC/DRC/接続検証/候補自己評価へ上書きした。再取得可能な解析・試行コードはtempへ置き、新規レビュー別フォルダを増やしていない。使用スキル/共通ツールはmain `4eb75bc95497b5fe646ce5bc69351d8351e416bf`、pcb-design 0.5.1、electromagnetic-design 0.1.0、管理0.3.0、KiCad 10.0.8。スキル自体は変更せず、未評価の手法を検証済み登録していない。日本語はyomiyasuで確認。保全記録からレビューコピー更新まで約203分。
+
+## 2026-12-08 13:20 JST — TraceMaker・BoardProof追加調査と中間報告スライド更新
+
+ユーザーの指定したX投稿2件について、返信先の親投稿と参照先の実装を調査し、[追加調査](../research/ai_pcb_tools_addendum_2026-12-08.md)へまとめた。[12月7日の比較調査](../research/ai_pcb_skills_comparison_2026-12-07.md)は当時の内容を保持して公開用の参照先を整備した。公開先mainへの反映はユーザーの明示指示による。READMEに資料への導線を追加した。
+
+TraceMakerは固定版`0926391497edd70d27d7ee38fa6e83e64c58cda4`、BoardProofは`276e626373573405bb263ca8a77825995d9c1c12`を確認した。方向付きA*、キャッシュ・幾何索引、外部DRCの違反事象比較と、変異テスト・決定的な最終判定・証跡の保持を整理した。既存の配線エンジンを限定範囲で評価し、独立検査と検査器の見逃し確認を併用する案を提示した。BoardProofはEasyEDA Pro向け開発版で、収集データ上の変異と実CADからの一貫検証を区別した。ツール導入・CAD試験・スキルへの統合は未実施であり、提案を検証済み手法として登録していない。
+
+[スライド](../presentations/A2_AI_PCB_interim_report_20261208.pptx)は既存5枚の体裁を保持して更新し、TraceMaker、BoardProof、適用案の3枚を追加した。白地・モノトーン、Meiryo UI、ページ番号なし。main調査基準`b226ab11ce99273a747b645fe874732ff9b5ee5d`の正式履歴と設計候補`460cc68e08a10c79f910c9461a9ba4eedb75fac6`に基づき、内部未接続0・ブロック間26、USB90Ω未達、G1人間判定待ち・G2未着手へ現状説明を更新した。旧不成立案の模式図は比較用と明記した。G1の承認やCADのmain統合は行っていない。
+
+検証：TraceMaker上流のDRC差分判定単体テスト21件成功。BoardProof最終判定の主要6フラグ全64組合せで優先順と付随情報保持を確認した（64/64）。これらはルータ・KiCad・EasyEDA・ngspiceを用いた基板試験ではない。PowerPointは8枚、編集可能な表3枚を含み、パッケージ・サイズ・フォント・再読み込み検査を通過。全8枚を描画して確認した。デスクトップPowerPointでの実行確認は未実施。旧履歴・人間判定を保持し、CAD・仕様・スキル・製造データは無変更。
