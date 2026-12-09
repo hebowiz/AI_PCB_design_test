@@ -24,6 +24,21 @@ import cli
 
 
 class CoreTests(unittest.TestCase):
+    def test_runtime_selects_active_environment_pillow(self):
+        import PIL
+        args = argparse.Namespace(kicad_python=sys.executable, packages=[], render_timeout=120)
+        result = cli.runtime(args)
+        self.assertEqual(result['packages'], [str(Path(PIL.__file__).resolve().parent.parent)])
+        self.assertEqual(result['auto_selected_pillow']['version'], PIL.__version__)
+        self.assertEqual(result['controller']['python'], sys.executable)
+        self.assertEqual(result['controller']['venv'], sys.prefix != sys.base_prefix)
+
+    def test_missing_pillow_does_not_fall_back_to_kicad_copy(self):
+        args = argparse.Namespace(kicad_python=sys.executable, packages=[], render_timeout=120)
+        with patch.dict(sys.modules, {'PIL': None}):
+            with self.assertRaisesRegex(ValueError, 'no implicit KiCad Pillow fallback'):
+                cli.runtime(args)
+
     def test_partial_and_quoted_expressions(self):
         for text in [b'', b'(kicad_pcb', b'(kicad_pcb "unterminated)',
                      b'(kicad_pcb))', b'(kicad_pcb) extra', b'(footprint)']:

@@ -2,25 +2,84 @@
 
 KiCadの保存済みPCBから、固定画角のPNGとMP4を作るPython CLI。設計用PCBへの書き込み、GUI操作、DRC、ゾーンの再充填は行わない。Git履歴の取得、リアルタイム記録、動画生成を独立して実行する。
 
-## 実行環境
+## 実行環境と別PCでの構築
 
-CLIはPython 3.11以降を使用する。描画には`pcbnew`を読み込めるKiCad付属PythonとPillow、動画生成にはFFmpegの`libx264`が必要。KiCad 10.0.8、Python 3.11.9／KiCad付属3.11.5、Pillow 12.3.0、FFmpeg 8.0で検証した。3D描画は未実装。
+標準の実行環境はWindows x64のPython 3.11.9で作る専用venvとする。直接依存は[requirements.txt](requirements.txt)の`Pillow==12.3.0`だけ。KiCad付属Pythonで`pcbnew`を実行し、そのプロセスからvenv内のPillowを読み込む。KiCadや他プロジェクトのPythonにはパッケージを追加しない。3D描画は未実装。
 
-PowerShellでリポジトリのルートへ移動し、実行環境と出力先を指定する。
+外部ツールはKiCad、Git、FFmpegを別途用意する。KiCad 10.0.8とその付属Python 3.11.5 x64、Git 2.46.0.windows.1、FFmpeg 8.0の`libx264`で検証した。GitとFFmpegはPATHから呼び出す。FFmpegがPATHにない場合は`video --ffmpeg <実行ファイル>`で指定できる。
+
+PowerShellでリポジトリのルートへ移動し、初回に次を実行する。`py -3.11`が別のパッチ版を指す場合は、会社で承認されたPython 3.11.9 x64の実行ファイルを`$basePython`に指定する。バージョン検査が失敗したまま進めない。
 
 ```powershell
-$env:KICAD_PYTHON = "$env:LOCALAPPDATA/Programs/KiCad/10.0/bin/python.exe"
-$tl = Join-Path (Get-Location) 'tools/pcb_timelapse/cli.py'
-$tlRoot = Join-Path (Get-Location) 'timelapse'
-python $tl --help
+$tlHome = Join-Path (Get-Location) 'tools/pcb_timelapse'
+$tlVenv = Join-Path $tlHome '.venv'
+$basePython = (py -3.11 -c "import sys; print(sys.executable)").Trim()
+& $basePython -c "import sys,platform; assert sys.version_info[:3] == (3,11,9) and platform.machine().upper() == 'AMD64', 'Python 3.11.9 Windows x64 required'; print(sys.version)"
+if ($LASTEXITCODE -ne 0) { throw 'Pythonの版とアーキテクチャを確認してください' }
+if (Test-Path $tlVenv) { throw '既存venvを上書きせず、版と用途を確認してください' }
+& $basePython -m venv $tlVenv
+if ($LASTEXITCODE -ne 0) { throw 'venvの作成に失敗しました' }
+$tlPython = Join-Path $tlVenv 'Scripts/python.exe'
+& $tlPython -m pip --isolated --disable-pip-version-check install --only-binary=:all: -r (Join-Path $tlHome 'requirements.txt')
+if ($LASTEXITCODE -ne 0) { throw '依存パッケージの導入に失敗しました' }
+& $tlPython -m pip check
 ```
 
-CLI側のPythonでPillowを読み込める場合は、そのパッケージフォルダを描画処理に渡す。別の場所にある場合は`--packages <site-packagesのパス>`を指定する。KiCad付属Pythonと互換性のあるPython版・アーキテクチャを使う。必要なら`--kicad-python <python.exe>`で環境変数を上書きできる。
+社内の承認済み配布元を使う場合は、pipへ`--index-url`、または承認済みwheelフォルダを指定する`--no-index --find-links`を追加する。対象wheelはCPython 3.11・Windows x64向けのPillow 12.3.0。venvのコピーによる移設はせず、移植先の同じPython版から作り直す。`.venv/`は既存のGit除外規則で管理対象外となる。venv内の`pyvenv.cfg`には作成したPCのパスが入るが、Gitへは保存しない。
+
+2回目以降はvenvを作り直さず、次の変数設定から実行する。activateは不要。すべてのCLI操作で`$tlPython`を明示する。
+
+```powershell
+$tlHome = Join-Path (Get-Location) 'tools/pcb_timelapse'
+$tlPython = Join-Path $tlHome '.venv/Scripts/python.exe'
+$tl = Join-Path $tlHome 'cli.py'
+$tlRoot = Join-Path (Get-Location) 'timelapse'
+# KiCadの導入先に合わせて選ぶ。以下はユーザー単位インストールの例。
+$env:KICAD_PYTHON = Join-Path $env:LOCALAPPDATA 'Programs/KiCad/10.0/bin/python.exe'
+# 全ユーザー向けインストールなら、例えば次の指定を使う。
+# $env:KICAD_PYTHON = Join-Path $env:ProgramFiles 'KiCad/10.0/bin/python.exe'
+& $tlPython $tl --help
+& $tlPython -c "import sys,PIL; print(sys.executable); print(sys.version); print(sys.prefix != sys.base_prefix); print(PIL.__version__, PIL.__file__)"
+```
+
+`--kicad-python <実行ファイル>`でもKiCad付属Pythonを指定できる。ツールは起動に使ったPythonからPillowの実体を探し、その`site-packages`を描画子プロセスへ渡す。子プロセス内の`sys.path`の先頭にだけ追加し、既存環境のファイル・恒久設定は変更しない。CLI側にPillowがない場合はエラーとし、KiCad側の別バージョンへ暗黙には切り替えない。`--packages`による明示指定も可能だが、通常は専用venvからの自動選択を使う。
+
+Pillowはネイティブ拡張を含むため、KiCad側もCPython 3.11 x64であることを確認する。新しいKiCadが別のPython版を同梱している場合、この構成の互換性は未確認。既存の`pcbnew`を通常Pythonのvenvへコピーせず、KiCad付属Pythonを維持する。
+
+```powershell
+$tlPackages = (& $tlPython -c "import pathlib,PIL; print(pathlib.Path(PIL.__file__).resolve().parent.parent)").Trim()
+& $env:KICAD_PYTHON -B -c "import sys; sys.path.insert(0,sys.argv[1]); import pcbnew,PIL; import PIL._imaging; print(sys.executable); print(sys.version); print(pcbnew.Version(),pcbnew.__file__); print(PIL.__version__,PIL.__file__)" $tlPackages
+```
+
+各セッションの`session.json`には監視側Pythonの実体・版・venv判定、描画側Python、Pillowの選択先を記録する。ローカルの監査情報には絶対パスを保存するが、コードやrequirementsは個人PCの固定パスを使わない。
+
+## 環境切替時の記録再開
+
+旧セッションを`stop`で正常終了し、`status`が`stopped`、`events.jsonl`の終了記録がエラーなしであることを確認する。旧セッションの画像、スナップショット、動画、メタデータは残す。新環境では旧スナップショットの再描画が既存PNGと一致することと、テスト用PCBの監視・動画生成・正常終了を確認する。
+
+```powershell
+$oldSession = '<旧セッションのパス>'
+& $tlPython $tl stop $oldSession --wait 45
+$oldStatus = Get-Content (Join-Path $oldSession 'status.json') -Raw | ConvertFrom-Json
+if ($oldStatus.state -ne 'stopped') { throw '旧セッションの正常終了を確認してください' }
+$oldConfig = Get-Content (Join-Path $oldSession 'session.json') -Raw | ConvertFrom-Json
+$pcb = $oldConfig.source.pcb
+& $tlPython $tl watch $pcb --case $oldConfig.case --root $tlRoot `
+  --profile (Join-Path $oldSession 'profile.json') `
+  --origin ($oldConfig.origin_mm[0]) ($oldConfig.origin_mm[1]) `
+  --interval $oldConfig.interval --settle $oldConfig.settle `
+  --queue-size $oldConfig.queue_size --final-timeout $oldConfig.final_timeout `
+  --render-timeout $oldConfig.runtime.timeout --background
+```
+
+監視対象が設計工程で変わっていないか確認したうえで、旧設定を引き継ぐ。新しいセッションが作成されるため、旧記録を上書きしない。`--background`は起動元のターミナルやCodexのターンから独立したプロセスで動く。起動コマンド終了後、別コマンドで`status`と初回フレームを確認する。OS終了を越える自動再開は行わない。
+
+旧新セッションは同じ案件名・プロファイルなら、後述の`video <旧> <新> --combine`で結合できる。移植検証が失敗した場合は、新環境の失敗内容と出力を保存し、旧環境のPython・KiCad Python・`--packages`を使って別セッションで記録を再開する。
 
 ## Git履歴から生成
 
 ```powershell
-python $tl history --case A-2-redesign --root $tlRoot `
+& $tlPython $tl history --case A-2-redesign --root $tlRoot `
   --branch codex/a2-pcb-redesign `
   --pcb 01_New_Design/kicad_direct/a2_blocks.kicad_pcb `
   --bounds -8 -20 180 135
@@ -49,10 +108,10 @@ python $tl history --case A-2-redesign --root $tlRoot `
 ## 監視の開始・停止
 
 ```powershell
-$pcb = 'C:/Users/hebow/.codex/worktrees/a2-redesign/99_AI_PCB_design_test/01_New_Design/kicad_direct/a2_blocks.kicad_pcb'
-python $tl watch $pcb --case A-2-redesign --root $tlRoot `
+$pcb = '<現在の設計作業用PCBのパス>'
+& $tlPython $tl watch $pcb --case A-2-redesign --root $tlRoot `
   --bounds -8 -20 30 60 --interval 1 --background
-python $tl status --case A-2-redesign --root $tlRoot
+& $tlPython $tl status --case A-2-redesign --root $tlRoot
 ```
 
 `watch`は保存先とPIDを表示する。`--background`ではウィンドウを出さず別プロセスで監視する。指定しなければターミナル内で動作し、Ctrl+Cで正常終了する。フォルダを指定する場合、直下のPCBが1個なら監視できる。複数ある場合は誤選択を避けるためエラーになるので、PCBファイルを明示する。
@@ -60,7 +119,7 @@ python $tl status --case A-2-redesign --root $tlRoot
 正常停止には、開始時に表示されたセッションの絶対パスを指定する。
 
 ```powershell
-python $tl stop '<セッションの絶対パス>' --wait 30
+& $tlPython $tl stop '<セッションの絶対パス>' --wait 30
 ```
 
 `stop`は停止要求を保存し、描画待ちの処理を終えてから最終状態を取得する。待ち時間を過ぎても停止要求は残るので、`status`で結果を確認する。最終状態が既存フレームと同じなら画像を増やさず、終了イベントから既存フレームを参照する。ファイル破損などで最終状態を取得できなければ、正常終了とせず`failed`とする。強制終了、ログオフ、OS終了では最終記録を保証できない。再開時は新しいセッションを作る。
@@ -76,24 +135,24 @@ python $tl stop '<セッションの絶対パス>' --wait 30
 「現時点までのタイムラプスを作成して」と依頼された場合、Codexは対象案件の最新リアルタイム記録について次を実行し、表示されたMP4の保存先を返す。監視や設計を停止する操作は不要。
 
 ```powershell
-python $tl video --case A-2-redesign --root $tlRoot --latest
+& $tlPython $tl video --case A-2-redesign --root $tlRoot --latest
 ```
 
 `--latest`は既定で最新の`live`セッションを選ぶ。Git履歴なら`--mode git`を追加する。開始から現在までとは、選んだ記録セッション内の全完成フレームを指す。別のセッションも含める場合は、保存先を明示して結合する。
 
 ```powershell
 # 完成済みの全フレーム、既定10fps
-python $tl video '<セッションの絶対パス>'
+& $tlPython $tl video '<セッションの絶対パス>'
 
 # 指定フレーム、両端を含む
-python $tl video '<セッションの絶対パス>' --from-frame 10 --to-frame 80 --fps 15
+& $tlPython $tl video '<セッションの絶対パス>' --from-frame 10 --to-frame 80 --fps 15
 
 # 指定期間、タイムゾーン必須、両端を含む
-python $tl video '<セッションの絶対パス>' `
+& $tlPython $tl video '<セッションの絶対パス>' `
   --since '2026-12-09T21:00:00+09:00' --until '2026-12-09T23:00:00+09:00'
 
 # Git履歴と監視記録を指定した順に結合
-python $tl video '<Gitセッション>' '<liveセッション>' --combine
+& $tlPython $tl video '<Gitセッション>' '<liveセッション>' --combine
 ```
 
 動画生成開始時点の完成済みフレームを固定し、一時フォルダへハードリンク、非対応ならコピーしてFFmpegへ渡す。記録中の未完成PNGや、開始後に完成した画像は含めない。フレーム間の補間、フェード、架空の配線状態の生成は行わない。各保存画像を指定fpsで1フレームずつ再生するため、実際の経過時間に比例した動画ではない。
@@ -127,13 +186,13 @@ PNG、完成記録、CSVは一時ファイルから置き換える。動画は�
 ## 検証と制約
 
 ```powershell
-python -m unittest discover -s tools/pcb_timelapse -p 'test_*.py' -v
+& $tlPython -m unittest discover -s tools/pcb_timelapse -p 'test_*.py' -v
 
 # 実際のA-2を読み、変更試験はテスト用コピーに限定する
 $env:TIMELAPSE_KICAD_PYTHON = $env:KICAD_PYTHON
 $env:TIMELAPSE_TEST_PCB = $pcb
 $env:TIMELAPSE_TEST_OUTPUT = Join-Path $tlRoot '_validation/native-check'
-python -m unittest discover -s tools/pcb_timelapse -p 'test_*.py' -v
+& $tlPython -m unittest discover -s tools/pcb_timelapse -p 'test_*.py' -v
 ```
 
 標準テストは不完全なS式、固定プロファイル、フォルダの曖昧性、未完成画像と締切時刻、期間のタイムゾーン、分岐したGit履歴の分離を確認する。ネイティブ統合テストはA-2コピーの実描画、重複抑止、部分保存・ファイル消失・KiCad読み込みエラーからの復帰、原点移動後の画素一致、監視中の動画生成、繰り返し生成、範囲指定、正常終了時の最終記録、元PCBの不変を確認する。

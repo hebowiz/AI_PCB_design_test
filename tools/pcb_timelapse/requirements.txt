@@ -1,0 +1,2 @@
+# Direct runtime dependency. KiCad/pcbnew, Git and FFmpeg are external tools.
+Pillow==12.3.0

@@ -21,7 +21,7 @@ import time
 import uuid
 from datetime import datetime, timezone
 
-VERSION = '1.0.0'
+VERSION = '1.1.0'
 HERE = Path(__file__).resolve().parent
 FIELDS = ['frame', 'recorded_at', 'source_time', 'target_pcb', 'pcb_sha256',
           'git_commit', 'mode', 'branch', 'reason', 'image', 'snapshot', 'published_at']
@@ -226,14 +226,21 @@ def runtime(args):
         except ImportError:
             raise ValueError('Supply --kicad-python or KICAD_PYTHON')
     packages = [str(Path(p).resolve()) for p in args.packages]
+    pillow = None
     if not packages:
         try:
             import PIL
             packages = [str(Path(PIL.__file__).resolve().parent.parent)]
-        except ImportError:
-            pass
+            pillow = {'version': PIL.__version__, 'module': str(Path(PIL.__file__).resolve())}
+        except ImportError as error:
+            raise ValueError('Pillow is missing from the CLI environment. Install '
+                             'tools/pcb_timelapse/requirements.txt with this Python, '
+                             'or supply --packages explicitly; no implicit KiCad Pillow fallback.') from error
     return {'python': str(Path(python).resolve()), 'packages': packages,
-            'timeout': args.render_timeout}
+            'timeout': args.render_timeout, 'controller': {
+                'python': sys.executable, 'version': sys.version,
+                'prefix': sys.prefix, 'base_prefix': sys.base_prefix,
+                'venv': sys.prefix != sys.base_prefix}, 'auto_selected_pillow': pillow}
 
 
 def make_session(args, mode, source):

@@ -833,3 +833,18 @@ PNGは1920×1080、表面視点、表裏の銅箔・保存済みゾーン・パ�
 - 残課題：レジストダム例外、共通制御ビアのB面引出し、ブロック間配線、GND端部の仕上げ、USB SI、発振余裕、VIO最大負荷/温度、筐体操作空間。今回の変更は人間未判定。G1承認までG2へ進まない。
 - 版・成果物：[設計コミット e110bff](https://github.com/hebowiz/AI_PCB_design_test/commit/e110bff5527c91566d01e9c032726a69fb3a009d)、ブランチ`codex/a2-pcb-redesign`。変更は`a2_blocks.kicad_pcb`と`specs/block_layout.md`のみ。日常資料はGit管理外の`reports/A-2/redesign/inspection.html`、`README.md`、比較/表裏画像、PDF、検査JSONへ上書き。前版資料は一時ZIPで保護。未取り込み編集がないことを確認し、`review/A-2-redesign/`の45ファイルとローカル専用モデル2点を確定版へ更新した。
 - 実行：KiCad 10.0.8 Python APIで局所移動・配線・再充填、`kicad-cli sch erc / sch export netlist / pcb drc / pcb export pdf`、既存`run_board_quality.py`・`compare_pcb_state.py`、追加のパッド経由/銅箔角度/接続グラフ検証、`publish_cad.py`を使用。所要約38.4分。使用スキル/検査器はmain `16fddeb2f0cc357de0a51eb5d2ebb20c1e61de46`、pcb-design 0.5.1、electromagnetic-design 0.1.0、管理スキル0.3.0。仕様Excelと共通スキルは変更せず、日本語最終編集にyomiyasuを適用した。添付ZIP SHA256：`44b24de454f278fa91d472944901d49a120ab615ca293e6ea47129f6e304acd9`。
+
+
+## 2026-12-10 00:26 JST — タイムラプス専用venvへの移行とA-2記録再開
+
+ユーザーの指示に基づき、[タイムラプスCLI](../../tools/pcb_timelapse/README.md)をv1.1.0へ更新した。会社環境で再構築できるよう、Python 3.11.9 Windows x64の専用venvと、直接依存を`Pillow==12.3.0`に固定したrequirements.txtを追加した。READMEに構築・KiCad付属Pythonの指定・依存確認・旧記録からの再開手順を記載した。venv本体、画像、動画、スナップショット、メタデータは既存のGit除外規則で管理対象外とする。
+
+旧セッション`20261209T235956_392820_live_9f1e4fd6`を正常停止し、保存2フレーム、描画失敗0、終了エラーなしを確認した。待ち行列を処理後に最終状態を取得し、画像が同一のため終了イベントから既存の第2フレームを参照した。既存画像、スナップショット、動画、記録CSV等のハッシュは一致し、停止に伴う状態・ログ更新以外は保持した。
+
+専用venvはWorktree `7009`の`tools/pcb_timelapse/.venv/`へ作成した。監視側はPython 3.11.9 x64、Pillow 12.3.0。venv作成時のpip 24.0とsetuptools 65.5.0以外に追加パッケージはなく、`pip check`も成功した。描画側は既存のKiCad 10.0.8付属Python 3.11.5 x64でpcbnewを実行し、子プロセスの`sys.path`に専用venvのsite-packagesを追加する。PillowのPythonコードとネイティブ拡張がともにvenvから読み込まれることを確認した。CLIにPillowがない場合は明示的に失敗し、KiCad同梱の別版へ暗黙に切り替えない。監視側Pythonの実体・版・venv判定とPillowの選択先をセッションへ記録する。KiCad付属Python、通常Python、Git、FFmpegの既存環境は変更していない。
+
+自動テスト12件が成功した。A-2のコピーでPNG生成、変更検知、重複抑止、保存途中・消失・KiCad読み込みエラーからの復帰、監視中の動画生成、繰り返し・範囲指定、正常停止と最終取得を確認した。旧スナップショット2点を新環境で再描画し、両方とも全画素とPNGのSHA256が一致した。描画モジュールは変更していない。設計CAD、レビュー用CAD、設計スキル等の保護対象91ファイルのハッシュ不変も確認した。
+
+現在のA-2設計用`a2_blocks.kicad_pcb`、設計HEAD `e110bff5527c91566d01e9c032726a69fb3a009d`を対象に、同じ案件・プロファイル・原点・1秒周期・安定待ち0.5秒で新規記録を開始した。保存先はWorktree `7009`の`timelapse/A-2-redesign/20261210T002422_375322_live_8b820adb/`。初回1フレームは旧最終フレームとPNGが一致し、描画失敗0。起動元コマンド終了後も独立した監視プロセスPID 256128が継続していることを確認した。監視中に旧2枚＋新1枚の結合動画を生成し、FFprobeでH.264、1920×1080、10fps、3フレームを確認した。OS終了後の自動再開は従来どおり対象外。
+
+環境・画像比較・結合動画・保護確認の証跡は同じtimelapseルートの`_validation/venv-migration-20261210T002019/`へ保存し、`ACTIVE.json`を新セッションと専用venvへ更新した。管理基準mainは`9ef52b6`、design-review-records／design-workspace-management 0.3.0を使用し、日本語の最終編集にyomiyasuを適用した。設計ブランチ、実際の設計データ、設計スキルは変更せず、mainの既存プロジェクト設定の未コミット変更も保持した。人間の設計判定を追加していない。
