@@ -48,6 +48,10 @@ AIによる回路・基板設計の実地検証プロジェクト（開始: 2026
 - [AI基板設計スキルの比較調査（2026-12-07時点）](docs/research/ai_pcb_skills_comparison_2026-12-07.md)
 - [A-2中間報告スライド・更新版（PowerPoint、8枚）](docs/presentations/A2_AI_PCB_interim_report_20261208.pptx)
 
+## 設計過程の記録
+
+[PCBタイムラプスCLI](tools/pcb_timelapse/README.md)で、Git履歴と保存中のPCBから固定画角のPNGを記録します。記録を続けながら、現時点まで、指定期間、指定フレーム範囲のMP4を生成できます。出力はGit管理外の`timelapse/`に保存します。
+
 ## スキル・出典
 
 `.agents/skills/pcb-pipeline/` に [nobkat/auto-pcb-skill](https://github.com/nobkat/auto-pcb-skill) の `pcb-pipeline` スキルを、試験用に取り込んでいます（MIT License）。出典、取得リビジョン、ライセンスについては `THIRD_PARTY_NOTICES.md` を参照してください。

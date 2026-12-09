@@ -33,6 +33,7 @@ __pycache__/
 /reports/
 /discussion/
 /temp/
+/timelapse/
 # Old tracked reports remain historical; do not add daily outputs here
 /01_New_Design/*/reports/
 /02_Design_Modification/reports/
