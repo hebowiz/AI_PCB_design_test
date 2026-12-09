@@ -818,3 +818,18 @@ PNGは1920×1080、表面視点、表裏の銅箔・保存済みゾーン・パ�
 稼働対象は `a2-redesign/99_AI_PCB_design_test/01_New_Design/kicad_direct/a2_blocks.kicad_pcb`。設計HEADは`460cc68e08a10c79f910c9461a9ba4eedb75fac6`、開始時PCB SHA256は`41db56af7dedcac84921741163fd39da555469e6b139b45cd2f562f406a4b2db`。Worktree `7009`の`timelapse/A-2-redesign/20261209T235956_392820_live_9f1e4fd6/`で監視を開始し、初回フレーム保存と監視継続を確認した。旧A-2は`timelapse/A-2-legacy/20261209T235434_940956_git_8f2d18f5/`、再設計全3版は`timelapse/A-2-redesign/20261209T235722_588724_git_45074487/`。試験の詳細は同ルート`_validation/native-release-final/verification.json`と`_validation/visual-verification.json`へ保存した。
 
 使用環境はKiCad 10.0.8、CLI Python 3.11.9、KiCad Python 3.11.5、Pillow 12.3.0、FFmpeg 8.0。管理規則の基準mainは`16fddeb2f0cc357de0a51eb5d2ebb20c1e61de46`、design-review-records／design-workspace-management 0.3.0、日本語の最終確認にyomiyasuを適用した。設計ブランチのCAD、レビュー用CAD、設計スキルは無変更。mainにあった既存プロジェクト設定の未コミット変更も保持した。新たな人間の設計OK/NG判定は付けていない。内層・3D・未充填ゾーンの補完・OS再起動後の自動再開は対象外。低優先度でも負荷はゼロにはならず、停止まで監視ツールのWorktreeを保持する。
+
+
+## 2026-12-10 00:06 JST — A-2 G1：電源パッド経由・T字空隙・迂回・隣接端子の再修正
+
+- 指示：`A2_G1_review_feedback.zip`の指示書と説明図4枚を確認し、`460cc68e08a10c79f910c9461a9ba4eedb75fac6`を比較基準に全8ブロックを見直した。ユーザーの暫定評価「80点程度」は正式承認ではない。USBの短距離優先、水晶直下の連続GND、スイッチの位置・向きを維持し、G2は開始しない。
+- 実施：C1/C2/C11/C12を全点確認。C1/C23、C2、FB1/FB2とC11/C12の配置・給電を見直し、電源側パッドを経由する接続へ変更した。C2を迂回していたRESET給電も後段へ移した。C11/C12のDNPは維持。C2のVCCIO/RESET枝とC11/C12について、電源パッドを解析上取り除くと経路が切れることを確認した。J1→C1の幹線はブロック間未配線として残し、後続工程でC1.1へ直接接続する。
+- 実施：残すT字3か所の両側を補強し、実銅箔の空隙を約135°にした。中心線で検出された6閉路は、内部が全て充填された補強三角形で、空洞を持つループではない。R17をテストポイント間へ縦置きし、近接部品を調整してUSB5V_SWの2ビアとB面迂回を廃止した。R11を回転し、Q1–R5、U5電源、U4帰還、U1電源出口も整理した。
+- 実施：U2.1/2はC16の電源パッド、U2.14/15はパッド列外の共通ビアで合流する個別引出しへ変更した。前回U2の隣接端子6候補を例外とする提案は撤回。全ICの隣接同一ネット8組を確認し、U1のGND6組は個別サーマルでGND面へ接続する。
+- 判断・試行：C11入口の補強だけでは空隙を除去できず、部品を移して直線進入へ変更した。R17の横置き案は実装領域が干渉したため縦置きへ変更。配置変更で生じた水晶GNDの未接続と直下GNDの微小欠損は、GNDビアとB面経路を再検討して解消した。3V3の参照面を守る分配と、固定SW1へ向かうFB経路は、単純な最短化より優先した。
+- 検証：58部品・218パッドの属性/形状、回路図197端子のネットが一致。USB/水晶の信号配線はUUID・形状・幅不変。水晶IN/OUTの直下GND欠損0、USBの参照面欠損量は前版と同じ。22×50mm、1.6mm、2層、全部品A面、プロジェクト/DRC設定と既存除外を維持した。公開コピー更新前に175ファイルのハッシュ不変を確認し、mainの既存未コミット設定も保護した。
+- 検証：ERC0、ブロック内/GND未接続0。DRCは既存レジストエラー56と新しい共通制御ビアの片面接続警告1、ブロック間未配線26。銅箔離隔・短絡・穴離隔・実装領域干渉0。非45°、端子外90°以上、疑似直角、非GND鋭角空隙、重複、非GND開放スタブ、狭ピッチパッド間通過は0。全8ブロックの表裏画像、代表箇所の比較拡大図、通常GND幅0.5mm候補の8枚を確認した。
+- 量と制約：総線長303.76476→288.38122mm、線分214→208、ビア60→59。USB5Vの0.3mmネックはU1.40付近1.64461mm、他は0.5mm。通常GND幅0.5mmの検出候補147（端子/サーマル60・その他端部87）とGND空隙候補107は、非GND配線の結果と区別する。細い端部の整理と全断面幅の保証は未完了。数値減少やDRCだけを品質承認とは扱わない。
+- 残課題：レジストダム例外、共通制御ビアのB面引出し、ブロック間配線、GND端部の仕上げ、USB SI、発振余裕、VIO最大負荷/温度、筐体操作空間。今回の変更は人間未判定。G1承認までG2へ進まない。
+- 版・成果物：[設計コミット e110bff](https://github.com/hebowiz/AI_PCB_design_test/commit/e110bff5527c91566d01e9c032726a69fb3a009d)、ブランチ`codex/a2-pcb-redesign`。変更は`a2_blocks.kicad_pcb`と`specs/block_layout.md`のみ。日常資料はGit管理外の`reports/A-2/redesign/inspection.html`、`README.md`、比較/表裏画像、PDF、検査JSONへ上書き。前版資料は一時ZIPで保護。未取り込み編集がないことを確認し、`review/A-2-redesign/`の45ファイルとローカル専用モデル2点を確定版へ更新した。
+- 実行：KiCad 10.0.8 Python APIで局所移動・配線・再充填、`kicad-cli sch erc / sch export netlist / pcb drc / pcb export pdf`、既存`run_board_quality.py`・`compare_pcb_state.py`、追加のパッド経由/銅箔角度/接続グラフ検証、`publish_cad.py`を使用。所要約38.4分。使用スキル/検査器はmain `16fddeb2f0cc357de0a51eb5d2ebb20c1e61de46`、pcb-design 0.5.1、electromagnetic-design 0.1.0、管理スキル0.3.0。仕様Excelと共通スキルは変更せず、日本語最終編集にyomiyasuを適用した。添付ZIP SHA256：`44b24de454f278fa91d472944901d49a120ab615ca293e6ea47129f6e304acd9`。
