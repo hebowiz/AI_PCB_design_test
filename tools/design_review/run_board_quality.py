@@ -10,7 +10,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-VERSION='0.1.0'
+VERSION='0.2.0'
 
 
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -29,12 +29,13 @@ def main():
     a.out.mkdir(parents=True,exist_ok=True);a.scratch.mkdir(parents=True,exist_ok=True)
     source=None;tools=Path(__file__).resolve().parent
     result={'schema_version':2,'execution_status':'running','source_commit':a.source_commit,'board_sha256':source,'tool_version':VERSION,'tools':{},'checks':{},'unscanned':['Electrical ERC/DRC not run by this geometry command','Field/current distribution, electromagnetic/thermal/manufacturing characteristics','Arc tracks, more than two copper layers, non-through/special via stacks unsupported'], 'user_judgment':'not_assigned'}
-    for name in ('via_center','routes','copper','classification','erc','drc'):
+    for name in ('via_center','routes','copper','pad_bridges','classification','erc','drc'):
         result['checks'][name]={'execution_status':'not_run','reason':'Not executed in this run'}
     for p in tools.glob('*.py'):result['tools'][p.name]=sha(p)
     commands=[('via_center','audit_via_center.py',['--board',str(a.board),'--out',str(a.scratch/'via.json'),'--packages',str(a.packages)]),
               ('routes','audit_route_geometry.py',[str(a.board),str(a.scratch/'routes'),a.source_commit,'--packages',str(a.packages)]),
-              ('copper','analyze_copper_style.py',['--board',str(a.board),'--out',str(a.scratch/'style'),'--packages',str(a.packages)])]
+              ('copper','analyze_copper_style.py',['--board',str(a.board),'--out',str(a.scratch/'style'),'--packages',str(a.packages)]),
+              ('pad_bridges','audit_pad_bridges.py',['--board',str(a.board),'--out',str(a.scratch/'pad_bridges.json'),'--packages',str(a.packages)])]
     def execute(name,script,args):
         # KiCad embedded Python may ignore PYTHONPATH. Insert dependencies explicitly.
         cmd=[sys.executable,'-X','utf8','-c',"import sys,runpy; sys.path.insert(0,sys.argv.pop(1)); p=sys.argv[1]; sys.path.insert(0,str(__import__('pathlib').Path(p).parent)); sys.argv=sys.argv[1:]; runpy.run_path(p,run_name='__main__')",str(a.packages),str(tools/script),*args]
@@ -47,7 +48,9 @@ def main():
         via=read(a.scratch/'via.json');style=read(a.scratch/'style/metrics.json')
         routes={p.stem:read(p) for p in (a.scratch/'routes').glob('*.json')}
         if via['board_sha256']!=source or style['board_sha256']!=source or routes['summary']['source_sha256']!=source:raise ValueError('Input hash mismatch')
-        result.update(inventory=via['inventory'],via_center=via,routes=routes,copper=style)
+        bridges=read(a.scratch/'pad_bridges.json')
+        if bridges['board_sha256']!=source:raise ValueError('Pad bridge input hash mismatch')
+        result.update(inventory=via['inventory'],via_center=via,routes=routes,copper=style,pad_bridges=bridges)
         combined={**style,'route_geometry_details':routes}
         extra=[]
         for i,r in enumerate(via['candidates'],1):
@@ -98,9 +101,12 @@ def main():
         result['checks']['drc']={'execution_status':'not_run','reason':'Read-only geometry integration; prior DRC must not be relabelled as current execution'}
         import html
         page=(a.scratch/'classified/inspection.html').read_text(encoding='utf-8')
+        rows=''.join('<tr><td>'+html.escape('/'.join(r['pads']))+'</td><td>'+html.escape(r['net'])+'</td><td>'+html.escape(r['layer'])+'</td><td>'+str(r['zone_bridge'])+'</td><td>'+str(r['copper_bridge'])+'</td></tr>' for r in bridges['records'])
+        page=page.replace('<header>','<header><details><summary>隣接パッド長辺間の銅箔橋絡: '+str(bridges['bridge_candidates'])+'候補 / '+str(bridges['scanned_pairs'])+'組</summary><p>保存済み充填と配線を検査。trueは形状上の橋絡候補で、人間の判定ではありません。対象外 '+str(bridges['outside_scope_pairs'])+'組。</p><table><tr><th>端子</th><th>ネット</th><th>層</th><th>ゾーン</th><th>全銅箔</th></tr>'+rows+'</table></details>',1)
         page=page.replace('<header>', '<header><p>設計 '+html.escape(a.source_commit)+'<br>PCB SHA256 '+source+'<br>検査候補の照合。基板合格・製造承認ではありません。</p>',1)
         (a.out/'inspection.html').write_text(page,encoding='utf-8')
         result['coverage']={
+            'pad_bridges':{'population':bridges['scanned_pairs'],'outside_scope_pairs':bridges['outside_scope_pairs'],'scope':bridges['scope'],'limitations':bridges['limitations']},
             'via_center':{'population':via['summary']['via_layer_pairs'],'unit':'via-layer pairs','all_branches_checked':True},
             'route_graph':{'population':routes['summary']['nets_with_tracks'],'unit':'nets with tracks','zone_edges_modelled':False},
             'terminal_paths':{'population':len(routes['terminal_paths']['pairs']),'unit':'same-net terminal pairs in routed nets','all_pairs_including_below_threshold':True,'image_sampling':'largest excess pair of twenty non-GND nets; all metrics retained'},
