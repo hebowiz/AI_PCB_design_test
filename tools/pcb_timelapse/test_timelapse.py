@@ -211,8 +211,9 @@ class NativeTests(unittest.TestCase):
 import pcbnew as k
 b=k.LoadBoard(sys.argv[1])
 t=k.PCB_TRACK(b)
-t.SetStart(k.VECTOR2I(k.FromMM(-2),k.FromMM(5)))
-t.SetEnd(k.VECTOR2I(k.FromMM(-2),k.FromMM(40)))
+origin=b.GetBoardEdgesBoundingBox().GetOrigin()
+t.SetStart(origin+k.VECTOR2I(k.FromMM(-2),k.FromMM(5)))
+t.SetEnd(origin+k.VECTOR2I(k.FromMM(-2),k.FromMM(40)))
 t.SetWidth(k.FromMM(.4)); t.SetLayer(k.B_Cu); b.Add(t)
 k.SaveBoard(sys.argv[2],b)
 delta=k.VECTOR2I(k.FromMM(100),k.FromMM(80))

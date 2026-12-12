@@ -21,7 +21,9 @@ import time
 import uuid
 from datetime import datetime, timezone
 
-VERSION = '1.1.0'
+from pcb_capture import exclusive
+
+VERSION = '1.2.0'
 HERE = Path(__file__).resolve().parent
 FIELDS = ['frame', 'recorded_at', 'source_time', 'target_pcb', 'pcb_sha256',
           'git_commit', 'mode', 'branch', 'reason', 'image', 'snapshot', 'published_at']
@@ -274,11 +276,12 @@ def completed(session, cutoff=None):
 
 
 class Recorder:
-    def __init__(self, session):
+    def __init__(self, session, *, resume=False):
         # Session files are immutable after completion. Even an accidental second
         # internal _watch invocation must never reuse its numbering or overwrite.
-        with (session / 'RECORDER.lock').open('x', encoding='utf-8') as stream:
-            stream.write(json.dumps({'pid': os.getpid(), 'started_at': now()}))
+        if not resume:
+            with (session / 'RECORDER.lock').open('x', encoding='utf-8') as stream:
+                stream.write(json.dumps({'pid': os.getpid(), 'started_at': now()}))
         self.session = session
         self.config = read_json(session / 'session.json')
         self.rows = []
@@ -308,7 +311,7 @@ class Recorder:
         if not snapshot.exists():
             atomic_bytes(snapshot, data)
         output = self.session / 'frames' / f'{frame:08d}.png'
-        temporary = output.with_suffix('.partial.png')
+        temporary = output.with_suffix('.' + uuid.uuid4().hex + '.partial.png')
         config = self.config
         if digest((self.session / 'profile.json').read_bytes()) != config['profile_sha256']:
             raise ValueError('Session profile was modified; create a new session')
@@ -344,15 +347,91 @@ class Recorder:
             if info.get('content_outside_frame'):
                 self.event('clipping_warning', frame=frame,
                            message='Geometry exceeds fixed frame; use a larger profile in a new session')
-            stream = io.StringIO(newline='')
-            writer = csv.DictWriter(stream, FIELDS, extrasaction='ignore', lineterminator='\n')
-            writer.writeheader()
-            writer.writerows(self.rows)
-            atomic_bytes(self.session / 'frames.csv', stream.getvalue().encode('utf-8'))
+            self.write_csv()
             self.status('recording')
             return frame
         finally:
             temporary.unlink(missing_ok=True)
+
+
+    def write_csv(self):
+        fields = FIELDS + (['sequence', 'decision', 'save_ms'] if self.config['mode']=='dense' else [])
+        stream = io.StringIO(newline='')
+        writer = csv.DictWriter(stream, fields, extrasaction='ignore', lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(self.rows)
+        atomic_bytes(self.session / 'frames.csv', stream.getvalue().encode('utf-8'))
+
+def dense(args):
+    source = source_context(args.target.resolve()) if args.target else {}
+    session = make_session(args, 'dense', source)
+    (session / 'queue').mkdir()
+    (session / 'done').mkdir()
+    print(session)
+
+
+def counts(session, cutoff=None):
+    def visible(folder, field):
+        return sum(1 for path in (session / folder).glob('*.json')
+                   if not cutoff or read_json(path)[field] <= cutoff)
+    done = visible('done', 'finished_at')
+    total = visible('queue', 'recorded_at')
+    return {'captured': total, 'processed': done, 'pending': total-done}
+
+
+def render_queue(args):
+    session = args.session.resolve()
+    if read_json(session / 'session.json')['mode'] != 'dense':
+        raise ValueError('Expected a dense session')
+    with exclusive(session / 'consumer.lock'):
+        rec = Recorder(session, resume=True)
+        rec.rows = completed(session)
+        if rec.rows:
+            rec.last_image_hash = rec.rows[-1]['png_sha256']
+            rec.write_csv()
+        seq = len(list((session / 'done').glob('*.json'))) + 1
+        if seq > 1:
+            rec.last_hash = read_json(session / 'queue' / f'{seq-1:08d}.json')['pcb_sha256']
+        rec.status('rendering')
+        try:
+            while True:
+                item = session / 'queue' / f'{seq:08d}.json'
+                sealed = (session / 'STOP').exists()
+                if not item.exists():
+                    if sealed or not args.follow:
+                        rec.status('stopped' if sealed else 'idle')
+                        return
+                    time.sleep(.2)
+                    continue
+                meta = {**rec.config['source'], **read_json(item)}
+                sha = meta.pop('pcb_sha256')
+                data = (session / 'snapshots' / (sha + '.kicad_pcb')).read_bytes()
+                if meta['sequence'] != seq or digest(data) != sha:
+                    raise ValueError('Snapshot integrity check failed')
+                start = time.monotonic()
+                # A crash can leave a committed PNG record without its acknowledgement.
+                if rec.rows and rec.rows[-1]['sequence'] == seq:
+                    frame = len(rec.rows)
+                    rec.last_hash = sha
+                else:
+                    frame = rec.capture(data, meta)
+                write_json(session / 'done' / item.name, {
+                    'frame': frame, 'finished_at': now(), 'seconds': time.monotonic()-start,
+                    'duplicate': rec.rows[-1]['sequence'] != seq})
+                seq += 1
+        except BaseException as error:
+            rec.failures += 1
+            rec.status('interrupted', sequence=seq, error=str(error))
+            raise
+
+
+def seal(args):
+    session = args.session.resolve()
+    if read_json(session / 'session.json')['mode'] != 'dense':
+        raise ValueError('Expected a dense session')
+    with exclusive(session / 'queue' / 'producer.lock'):
+        atomic_bytes(session / 'STOP', b'sealed')
+    print(json.dumps(counts(session)))
 
 
 def history(args):
@@ -390,12 +469,14 @@ def history(args):
     recorder = Recorder(session)
     recorder.event('start', source=source)
     try:
-        for commit, blob in versions:
+        for index, (commit, blob) in enumerate(versions):
+            write_json(session / 'pending.json', {'pending': len(versions)-index})
             data = git(repo, 'cat-file', 'blob', blob)
             source_time = git(repo, 'show', '-s', '--format=%cI', commit).decode().strip()
             recorder.capture(data, {'recorded_at': now(), 'source_time': source_time,
                              'target_pcb': args.pcb, 'git_commit': commit,
                              'branch': args.branch, 'reason': 'history'})
+        write_json(session / 'pending.json', {'pending': 0})
         recorder.event('end', frame=len(recorder.rows))
         recorder.status('completed')
     except Exception as error:
@@ -441,6 +522,18 @@ def run_watch(session):
     path = Path(config['source']['pcb'])
     stop = threading.Event()
     jobs = queue.Queue(maxsize=config['queue_size'])
+    progress_lock = threading.Lock()
+
+    def report_pending():
+        # Keep progress I/O outside the queue mutex. A failed status write must
+        # never strand the worker and block normal shutdown at jobs.join().
+        with progress_lock:
+            with jobs.all_tasks_done:
+                pending = jobs.unfinished_tasks
+            try:
+                write_json(session / 'pending.json', {'pending': pending})
+            except OSError as error:
+                print(f'Cannot publish pending count: {error}', file=sys.stderr)
     last_error = None
     sentinel = object()
     recorder.event('start', source=config['source'])
@@ -460,6 +553,7 @@ def run_watch(session):
                     recorder.event('render_error', message=str(error), pcb_sha256=digest(data))
             finally:
                 jobs.task_done()
+                report_pending()
 
     thread = threading.Thread(target=worker, name='pcb-render', daemon=True)
     thread.start()
@@ -494,6 +588,7 @@ def run_watch(session):
                         except queue.Full:
                             recorder.event('backpressure', message='Queue full; latest stable state will be retried')
                         else:
+                            report_pending()
                             last_submitted_hash = sha
                             submitted = True
                 if last_error:
@@ -575,6 +670,8 @@ def sessions(args):
 def status(args):
     for path, config in sessions(args):
         state = read_json(path / 'status.json')
+        if config['mode'] == 'dense':
+            state.update(counts(path), frames=len(completed(path)), sealed=(path/'STOP').exists())
         print(json.dumps({'session': str(path), 'case': config['case'], 'mode': config['mode'],
                          **state, 'process_alive': alive(state.get('pid'))}, ensure_ascii=False))
 
@@ -616,8 +713,15 @@ def video(args):
     if args.from_frame and args.to_frame and args.from_frame > args.to_frame:
         raise ValueError('--from-frame must not exceed --to-frame')
     rows = []
-    for path in selected:
-        for row in completed(path, cutoff):
+    progress = []
+    for path, config in zip(selected, configs):
+        ready = completed(path, cutoff)
+        pending = path / 'pending.json'
+        stats = read_json(pending) if pending.exists() else {'pending': None}
+        if config['mode'] == 'dense':
+            stats = counts(path, cutoff)
+        progress.append({'rendered_frames': len(ready), **stats})
+        for row in ready:
             if args.from_frame and row['frame'] < args.from_frame:
                 continue
             if args.to_frame and row['frame'] > args.to_frame:
@@ -627,7 +731,7 @@ def video(args):
                 continue
             rows.append((path, row))
     if not rows:
-        raise ValueError('No completed frames in the selected range')
+        raise ValueError('No completed frames in the selected range: ' + json.dumps(progress))
     ffmpeg = shutil.which(args.ffmpeg)
     if not ffmpeg:
         raise ValueError('FFmpeg is not available; supply --ffmpeg')
@@ -636,7 +740,7 @@ def video(args):
     output = destination / (name + '.mp4')
     partial = destination / (name + '.partial.mp4')
     manifest = {'created_at': now(), 'cutoff': cutoff, 'fps': args.fps, 'tool_version': VERSION,
-                'profile': profiles[0], 'sessions': list(map(str, selected)),
+                'progress': progress, 'profile': profiles[0], 'sessions': list(map(str, selected)),
                 'frames': [{'session': str(p), **r} for p, r in rows]}
     # Hardlinks/copies freeze the completed image set while recording continues.
     with tempfile.TemporaryDirectory(prefix='encode-', dir=destination) as temporary:
@@ -660,7 +764,7 @@ def video(args):
     manifest['output'] = str(output)
     write_json(destination / (name + '.json'), manifest)
     print(json.dumps({'video': str(output), 'frames': len(rows), 'fps': args.fps,
-                      'cutoff': cutoff}, ensure_ascii=False))
+                      'progress': progress, 'cutoff': cutoff}, ensure_ascii=False))
 
 
 def positive(value):
@@ -699,6 +803,17 @@ def parser():
         p.add_argument('--packages', action='append', default=[])
         p.add_argument('--render-timeout', type=positive, default=120)
 
+    p = sub.add_parser('dense', help='Create an API capture session')
+    capture_options(p)
+    p.add_argument('--target', type=Path, help='PCB path for Git context at session start')
+    p.set_defaults(func=dense)
+    p = sub.add_parser('render', help='Drain or resume a dense queue')
+    p.add_argument('session', type=Path)
+    p.add_argument('--follow', action='store_true')
+    p.set_defaults(func=render_queue)
+    p = sub.add_parser('seal', help='Close dense input and let the renderer finish')
+    p.add_argument('session', type=Path)
+    p.set_defaults(func=seal)
     p = sub.add_parser('history', help='Render PCB blobs along one first-parent branch')
     capture_options(p)
     p.add_argument('--repo', type=Path, default=HERE.parents[1])
@@ -725,13 +840,13 @@ def parser():
     p.set_defaults(func=stop_watch)
     p = sub.add_parser('status', help='List sessions and live process state')
     output_options(p, False)
-    p.add_argument('--mode', choices=['git', 'live'])
+    p.add_argument('--mode', choices=['git', 'live', 'dense'])
     p.set_defaults(func=status)
     p = sub.add_parser('video', help='Encode completed frames without stopping recording')
     output_options(p, False)
     p.add_argument('sessions', type=Path, nargs='*')
     p.add_argument('--latest', action='store_true')
-    p.add_argument('--mode', choices=['git', 'live'], default='live')
+    p.add_argument('--mode', choices=['git', 'live', 'dense'], default='live')
     p.add_argument('--combine', action='store_true')
     p.add_argument('--fps', type=positive, default=10)
     p.add_argument('--from-frame', type=positive_int)
